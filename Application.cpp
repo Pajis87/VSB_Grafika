@@ -6,6 +6,7 @@
 #include "CustomObjects/Sun.h"
 #include "CustomObjects/Earth.h"
 #include "CustomObjects/Moon.h"
+#include "CustomObjects/Superman.h"
 #include "CustomObjects/Clock.h"
 #include "Assets/models/sphere.h"
 #include "Assets/models/tree.h"
@@ -13,6 +14,7 @@
 #include "Assets/models/bush.h"
 #include "Assets/models/grass.h"
 #include "Assets/models/earth.h"
+#include "Assets/models/superman.h"
 #include "Assets/models/sun.h"
 #include "Assets/models/moon.h"
 #include "Assets/models/login.h"
@@ -47,6 +49,7 @@ int Application::init(int width, int height, const char* title) {
 
 
 	window = glfwCreateWindow(width, height, title, NULL, NULL);
+	windowAspect = (float)width / (float)height;
 	if (!window) {
 		glfwTerminate();
 		exit(EXIT_FAILURE);
@@ -94,7 +97,7 @@ void Application::setActiveScene(Scene* scene) {
 
 void Application::startFrame() {
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-	glClearColor(0.4f, 0.7f, 1.0f, 1.0f);
+	//glClearColor(0.4f, 0.7f, 1.0f, 1.0f);
 }
 
 void Application::endFrame() {
@@ -149,6 +152,7 @@ void Application::createScenes() {
 
 void Application::setupCameras() {
 	cameras["main"] = new Camera();
+	subscribe(cameras["main"]);
 }
 
 void Application::setupShaders() {
@@ -159,7 +163,12 @@ void Application::setupShaders() {
 	shaderPrograms["tree2"] = new ShaderProgram("Assets/shaders/tree2.vert", "Assets/shaders/basic.frag");
 	shaderPrograms["gray"] = new ShaderProgram("Assets/shaders/basic.vert", "Assets/shaders/gray.frag");
 	shaderPrograms["clock"] = new ShaderProgram("Assets/shaders/clock.vert", "Assets/shaders/basic.frag");
+
+
+	shaderPrograms["ambient"] = new ShaderProgram("Assets/shaders/basic.vert", "Assets/shaders/basic.frag");
+	shaderPrograms["diffuse"] = new ShaderProgram("Assets/shaders/diffuse.vert", "Assets/shaders/diffuse.frag");
 	shaderPrograms["phong"] = new ShaderProgram("Assets/shaders/phong.vert", "Assets/shaders/phong.frag");
+	shaderPrograms["blinnphong"] = new ShaderProgram("Assets/shaders/blinnphong.vert", "Assets/shaders/blinnphong.frag");
 }
 
 void Application::setupModels() {
@@ -170,15 +179,16 @@ void Application::setupModels() {
 	};
 
 	models["triangle"] = new Model(points, { 3, 3 });
-	models["sphere"] = new Model(sphere, { 3, 3 });
+	models["sphere"] = new Model(sphere, { 3, 3, 3 });
 	models["tree"] = new Model(tree, { 3, 3 });
 	models["tree2"] = new Model(tree2, { 3, 3 });
 	models["bush"] = new Model(bush, { 3, 3 });
 	models["grass"] = new Model(grass, { 3, 3 });
 	models["sun"] = new Model(sun, { 3, 3, 3 });
 	models["earth"] = new Model(earth, { 3, 3, 3 });
+	models["superman"] = new Model(superman, { 3, 3, 3 });
 	models["moon"] = new Model(moon, { 3, 3, 3 });
-	models["login"] = new Model(login, { 3, 3 });
+	models["login"] = new Model(login, { 3, 3, 3 });
 	models["clock"] = new Model(clockModel, { 3, 3, 3 });
 
 
@@ -196,7 +206,7 @@ void Application::setupModels() {
 }
 
 void Application::setupDrawableObjects() {
-	DrawableObject* small_login = new DrawableObject(models["login"], shaderPrograms["gray"]);
+	DrawableObject* small_login = new DrawableObject(models["login"], shaderPrograms["phong"]);
 	small_login->transform.add(new Translation(glm::vec3(0.8f, -0.9f, -0.8f)));
 	small_login->transform.add(new Scale(glm::vec3(0.25f, 0.25f, 0.25f)));
 	drawableObjects["login"] = small_login;
@@ -322,18 +332,22 @@ void Application::setupDrawableObjects() {
 	scenes["forest"]->addObject(small_login);
 
 	//Solar system scene
-	DrawableObject* sun = new Sun(models["sun"], shaderPrograms["basic"], -25.0f, -20.0f);
+	DrawableObject* sun = new Sun(models["sun"], shaderPrograms["ambient"], -25.0f, -20.0f);
 	drawableObjects["sun"] = sun;
 	scenes["solar_system"]->addObject(sun);
 
-	DrawableObject* earth = new Earth(models["earth"], shaderPrograms["basic"], (Sun*)sun, 23.5f);
+	DrawableObject* earth = new Earth(models["earth"], shaderPrograms["phong"], (Sun*)sun, 23.5f);
 	drawableObjects["earth"] = earth;
 	scenes["solar_system"]->addObject(earth);
 
-	DrawableObject* moon = new Moon(models["moon"], shaderPrograms["basic"], (Sun*)sun, (Earth*)earth);
+	DrawableObject* moon = new Moon(models["moon"], shaderPrograms["phong"], (Sun*)sun, (Earth*)earth);
 	drawableObjects["moon"] = moon;
 	scenes["solar_system"]->addObject(moon);
 	scenes["solar_system"]->addObject(small_login);
+
+	DrawableObject* superman = new Superman(models["superman"], shaderPrograms["phong"]);
+	drawableObjects["superman"] = superman;
+	scenes["solar_system"]->addObject(superman);
 
 	//Login scene
 	DrawableObject* login = new DrawableObject(models["login"], shaderPrograms["gray"]);
@@ -376,12 +390,17 @@ void cursorPositionCallbackCaller(GLFWwindow* window, double xpos, double ypos) 
 	Application::getInstance()->cursorPositionCallback(window, xpos, ypos);
 }
 
+void windowResizecallbackCaller(GLFWwindow* window, int width, int height) {
+	Application::getInstance()->windowResizeCallback(window, width, height);
+}
+
 
 
 void Application::setupCallbacks() {
 	glfwSetKeyCallback(window, keyCallbackCaller);
 	glfwSetMouseButtonCallback(window, mouseButtonCallbackCaller);
 	glfwSetCursorPosCallback(window, cursorPositionCallbackCaller);
+	glfwSetFramebufferSizeCallback(window, windowResizecallbackCaller);
 }
 
 
@@ -468,3 +487,20 @@ void Application::cursorPositionCallback(GLFWwindow* window, double xpos, double
 }
 
 
+void Application::windowResizeCallback(GLFWwindow* window, int width, int height) {
+	if (width == 0 || height == 0) return;
+
+	glViewport(0, 0, width, height);
+	windowAspect = (float)width / (float)height;
+	notifySubscribers();
+}
+
+void Application::subscribe(Listener* subsriber) {
+	subscribers.push_back(subsriber);
+}
+
+void Application::notifySubscribers() {
+	for (Listener* subscriber : subscribers) {
+		subscriber->update();
+	}
+}

@@ -1,4 +1,5 @@
 #include "Camera.h"
+#include "Application.h"
 
 
 glm::mat4 Camera::getViewMatrix() {
@@ -6,7 +7,7 @@ glm::mat4 Camera::getViewMatrix() {
 }
 
 glm::mat4 Camera::getProjectionMatrix() {
-	return glm::perspective(glm::radians(60.0f), 16.0f / 9.0f, 0.1f, 100.0f);
+	return glm::perspective(glm::radians(60.0f), Application::getInstance()->windowAspect, 0.1f, 100.0f);
 }
 
 
@@ -66,4 +67,8 @@ void Camera::notifySubscribers() {
 	for (Listener* listener : listeners) {
 		listener->update();
 	}
+}
+
+void Camera::update() {
+	notifySubscribers();
 }

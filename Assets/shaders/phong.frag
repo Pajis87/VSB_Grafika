@@ -20,5 +20,5 @@ void main()
 
     float diff = max(dot(lightDir, normalize(worldNorm)), 0.1);
     vec4 ambient = vec4 (0.1, 0.1, 0.1, 1.0);
-    FragColor = ambient + (diff * vertexColor) + (spec * vec4(0.5, 0.5, 1.0, 1.0));
+    FragColor = (ambient + diff) * vertexColor + (spec * vec4(1.0, 1.0, 1.0, 1.0));
 }

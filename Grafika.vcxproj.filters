@@ -117,6 +117,12 @@
     <ClInclude Include="Assets\models\tree2.h">
       <Filter>Assets\models</Filter>
     </ClInclude>
+    <ClInclude Include="Assets\models\superman.h">
+      <Filter>Assets\models</Filter>
+    </ClInclude>
+    <ClInclude Include="CustomObjects\Superman.h">
+      <Filter>Hlavičkové soubory\CustomObjects</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\shaders\basic.frag">
@@ -147,6 +153,24 @@
       <Filter>Assets\shaders</Filter>
     </None>
     <None Include="Assets\shaders\phong.vert">
+      <Filter>Assets\shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\ambient.frag">
+      <Filter>Assets\shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\ambient.vert">
+      <Filter>Assets\shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\blinnphong.frag">
+      <Filter>Assets\shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\blinnphong.vert">
+      <Filter>Assets\shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\diffuse.frag">
+      <Filter>Assets\shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\diffuse.vert">
       <Filter>Assets\shaders</Filter>
     </None>
   </ItemGroup>
@@ -203,6 +227,9 @@
       <Filter>Zdrojové soubory</Filter>
     </ClCompile>
     <ClCompile Include="CustomObjects\Clock.cpp">
+      <Filter>Zdrojové soubory\CustomObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="CustomObjects\Superman.cpp">
       <Filter>Zdrojové soubory\CustomObjects</Filter>
     </ClCompile>
   </ItemGroup>

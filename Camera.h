@@ -7,7 +7,7 @@
 #include "CompositeTransform.h"
 #include "Listener.h"
 
-class Camera {
+class Camera: public Listener {
 public:
 	glm::mat4 getViewMatrix();
 	glm::mat4 getProjectionMatrix();
@@ -23,6 +23,8 @@ public:
 
 	void subscribe(Listener* listener);
 	void notifySubscribers();
+
+	void update() override;
 private:
 	glm::vec3 position = glm::vec3(0.0f, 0.0f, 2.0f);
 	glm::vec3 target = glm::vec3(0.0f, 0.0f, -1.0f);

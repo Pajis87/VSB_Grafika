@@ -153,6 +153,7 @@
     <ClInclude Include="Assets\models\moon.h" />
     <ClInclude Include="Assets\models\sphere.h" />
     <ClInclude Include="Assets\models\sun.h" />
+    <ClInclude Include="Assets\models\superman.h" />
     <ClInclude Include="Assets\models\tree.h" />
     <ClInclude Include="Assets\models\tree2.h" />
     <ClInclude Include="Camera.h" />
@@ -161,6 +162,7 @@
     <ClInclude Include="CustomObjects\Earth.h" />
     <ClInclude Include="CustomObjects\Moon.h" />
     <ClInclude Include="CustomObjects\Sun.h" />
+    <ClInclude Include="CustomObjects\Superman.h" />
     <ClInclude Include="CustomObjects\Triangle.h" />
     <ClInclude Include="CustomObjects\TriangleSwitched.h" />
     <ClInclude Include="DrawableObject.h" />
@@ -175,10 +177,16 @@
     <ClInclude Include="Translation.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Assets\shaders\ambient.frag" />
+    <None Include="Assets\shaders\ambient.vert" />
     <None Include="Assets\shaders\basic.frag" />
     <None Include="Assets\shaders\basic.vert" />
+    <None Include="Assets\shaders\blinnphong.frag" />
+    <None Include="Assets\shaders\blinnphong.vert" />
     <None Include="Assets\shaders\bush.vert" />
     <None Include="Assets\shaders\clock.vert" />
+    <None Include="Assets\shaders\diffuse.frag" />
+    <None Include="Assets\shaders\diffuse.vert" />
     <None Include="Assets\shaders\gray.frag" />
     <None Include="Assets\shaders\green.frag" />
     <None Include="Assets\shaders\phong.frag" />
@@ -194,6 +202,7 @@
     <ClCompile Include="CustomObjects\Earth.cpp" />
     <ClCompile Include="CustomObjects\Moon.cpp" />
     <ClCompile Include="CustomObjects\Sun.cpp" />
+    <ClCompile Include="CustomObjects\Superman.cpp" />
     <ClCompile Include="CustomObjects\Triangle.cpp" />
     <ClCompile Include="CustomObjects\TriangleSwtiched.cpp" />
     <ClCompile Include="DrawableObject.cpp" />

@@ -32,7 +32,12 @@ public:
 	void keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
 	void mouseButtonCallback(GLFWwindow* window, int button, int action, int mods);
 	void cursorPositionCallback(GLFWwindow* window, double xpos, double ypos);
+	void windowResizeCallback(GLFWwindow* window, int width, int height);
 
+	void subscribe(Listener* subscriber);
+	void notifySubscribers();
+
+	float windowAspect = 1.0f;
 private:
 	Application();
 	static Application* instance;
@@ -45,12 +50,15 @@ private:
 	std::map<std::string, Model*> models;
 	std::map<std::string, Camera*> cameras;
 
+	std::vector<Listener*> subscribers = std::vector<Listener*>();
+
 	bool rightMouseButtonDown = false;
 	float forwardSpeed = 0.0f;
 	float rightSpeed = 0.0f;
 
 	float lastCursorX = -1.0f;
 	float lastCursorY = -1.0f;
+
 };
 
 #endif
