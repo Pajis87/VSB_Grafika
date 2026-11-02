@@ -25,6 +25,9 @@
     <Filter Include="Hlavičkové soubory\CustomObjects">
       <UniqueIdentifier>{90dd06d0-40f1-47a0-9fb0-50a02cbe7178}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Assets\textures">
+      <UniqueIdentifier>{9150ccb9-9ae9-432b-8554-15c1e17437f4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Assets\models\gift.h">
@@ -149,6 +152,12 @@
     <None Include="Assets\shaders\phong.vert">
       <Filter>Assets\shaders</Filter>
     </None>
+    <None Include="Assets\shaders\textured.frag">
+      <Filter>Assets\shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\textured.vert">
+      <Filter>Assets\shaders</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Application.cpp">
@@ -205,5 +214,10 @@
     <ClCompile Include="CustomObjects\Clock.cpp">
       <Filter>Zdrojové soubory\CustomObjects</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Assets\textures\wooden_floor.jpg">
+      <Filter>Assets\textures</Filter>
+    </Image>
   </ItemGroup>
 </Project>

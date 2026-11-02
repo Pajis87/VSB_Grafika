@@ -111,7 +111,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)libs\glfw-3.5.1.bin.WIN64\glfw-3.5.1.bin.WIN64\include;$(ProjectDir)libs\glm-1.0.3\glm;$(ProjectDir)libs\glad\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Libs\glfw-3.5.1.bin.WIN64\glfw-3.5.1.bin.WIN64\include;$(ProjectDir)Libs\glm-1.0.3\glm;$(ProjectDir)Libs\glad\include;$(ProjectDir)Libs\stb;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -183,6 +183,8 @@
     <None Include="Assets\shaders\green.frag" />
     <None Include="Assets\shaders\phong.frag" />
     <None Include="Assets\shaders\phong.vert" />
+    <None Include="Assets\shaders\textured.frag" />
+    <None Include="Assets\shaders\textured.vert" />
     <None Include="Assets\shaders\tree.vert" />
     <None Include="Assets\shaders\tree2.vert" />
   </ItemGroup>
@@ -205,6 +207,9 @@
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="ShaderProgram.cpp" />
     <ClCompile Include="Translation.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Assets\textures\wooden_floor.jpg" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
