@@ -171,11 +171,8 @@ void Application::setupShaders() {
 	shaderPrograms["ambient"] = new ShaderProgram("Assets/shaders/basic.vert", "Assets/shaders/basic.frag");
 	shaderPrograms["diffuse"] = new ShaderProgram("Assets/shaders/diffuse.vert", "Assets/shaders/diffuse.frag");
 	shaderPrograms["phong"] = new ShaderProgram("Assets/shaders/phong.vert", "Assets/shaders/phong.frag");
-<<<<<<< HEAD
 	shaderPrograms["blinnphong"] = new ShaderProgram("Assets/shaders/blinnphong.vert", "Assets/shaders/blinnphong.frag");
-=======
 	shaderPrograms["textured"] = new ShaderProgram("Assets/shaders/textured.vert", "Assets/shaders/textured.frag");
->>>>>>> 1bc854873d1c6c59403ac2103ed5dda84ad894ef
 }
 
 void Application::setupModels() {
