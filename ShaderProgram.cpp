@@ -39,6 +39,20 @@ void ShaderProgram::setVariable(const GLchar* name, glm::vec3 vector) {
 	glUseProgram(0);
 }
 
+
+void ShaderProgram::setVariable(const GLchar* name, int num) {
+	glUseProgram(this->shaderProgram);
+	int location = glGetUniformLocation(this->shaderProgram, name);
+	if (location == -1) {
+		std::cout << "Uniform variable " << name << " not found in shader program." << std::endl;
+	}
+	else {
+		glUniform1i(location, num);
+	}
+	glUseProgram(0);
+}
+
+
 void ShaderProgram::useShaderProgram() {
 	glUseProgram(this->shaderProgram);
 }

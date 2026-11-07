@@ -23,5 +23,6 @@
 #include <algorithm>
 #include <time.h>
 
+#include <stb_image.h>
 
 #endif

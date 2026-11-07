@@ -144,6 +144,9 @@ void Application::createScenes() {
 	scenes["login"] = new Scene();
 	scenes["clock"] = new Scene();
 
+
+	scenes["textured_plane"] = new Scene();
+
 	this->setActiveScene(triangle);
 }
 
@@ -160,6 +163,7 @@ void Application::setupShaders() {
 	shaderPrograms["gray"] = new ShaderProgram("Assets/shaders/basic.vert", "Assets/shaders/gray.frag");
 	shaderPrograms["clock"] = new ShaderProgram("Assets/shaders/clock.vert", "Assets/shaders/basic.frag");
 	shaderPrograms["phong"] = new ShaderProgram("Assets/shaders/phong.vert", "Assets/shaders/phong.frag");
+	shaderPrograms["textured"] = new ShaderProgram("Assets/shaders/textured.vert", "Assets/shaders/textured.frag");
 }
 
 void Application::setupModels() {
@@ -193,6 +197,17 @@ void Application::setupModels() {
 
 
 	models["ground"] = new Model(forestGroundPoints, { 3, 3 });
+
+	const float textured_plane_points[] = {
+		1.0f, 0.0f, 1.0f,   0.0f, 1.0f, 0.0f,   0.0f, 0.0f,
+		1.0f, 0.0f,-1.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f,
+	   -1.0f, 0.0f,-1.0f,   0.0f, 1.0f, 0.0f,   1.0f, 1.0f,
+
+	   -1.0f, 0.0f, 1.0f,   0.0f, 1.0f, 0.0f,   0.0f, 1.0f,
+		1.0f, 0.0f, 1.0f,   0.0f, 1.0f, 0.0f,   0.0f, 0.0f,
+	   -1.0f, 0.0f,-1.0f,   0.0f, 1.0f, 0.0f,   1.0f, 1.0f
+	};
+	models["textured_plane"] = new Model(textured_plane_points, { 3, 3, 2 });
 }
 
 void Application::setupDrawableObjects() {
@@ -347,6 +362,38 @@ void Application::setupDrawableObjects() {
 	singleClock->transform.add(new Scale(glm::vec3(-0.8f, 0.8f, 0.8f)));
 	drawableObjects["singleClock"] = singleClock;
 	scenes["clock"]->addObject(singleClock);
+
+
+
+	DrawableObject* textured_plane = new DrawableObject(models["textured_plane"], shaderPrograms["textured"]);
+	textured_plane->transform.add(new Rotation(90, glm::vec3(1.0, 0.0, 0.0)));
+	drawableObjects["textured_plane"] = textured_plane;
+	scenes["textured_plane"]->addObject(textured_plane);
+
+	int text_width, text_height, channels;
+	stbi_set_flip_vertically_on_load(true);
+	unsigned char* data = stbi_load("Assets/textures/wooden_floor.jpg", &text_width, &text_height, &channels, 4);
+	if (!data) {
+		std::cerr << "Error loading texture: Assets/textures/wooden_floor.jpg" << std::endl;
+	}
+	glActiveTexture(GL_TEXTURE0);
+	GLuint tex;
+	glGenTextures(1, &tex);
+	glBindTexture(GL_TEXTURE_2D, tex);
+
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, text_width, text_height, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
+	glGenerateMipmap(GL_TEXTURE_2D);
+
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+	stbi_image_free(data);
+
+	//Set texture unit to fragment shader
+	shaderPrograms["textured"]->setVariable("textureUnitID", 0);
+	
 }
 
 void Application::setupScenes() {
@@ -357,6 +404,7 @@ void Application::setupScenes() {
 	scenes["solar_system"]->setActiveCamera(cameras["main"]);
 	scenes["login"]->setActiveCamera(cameras["main"]);
 	scenes["clock"]->setActiveCamera(cameras["main"]);
+	scenes["textured_plane"]->setActiveCamera(cameras["main"]);
 }
 
 
@@ -417,6 +465,10 @@ void Application::keyCallback(GLFWwindow* window, int key, int scancode, int act
 
 	if (key == GLFW_KEY_7 && action == GLFW_PRESS) {
 		setActiveScene(scenes.at("clock"));
+	}
+
+	if (key == GLFW_KEY_8 && action == GLFW_PRESS) {
+		setActiveScene(scenes.at("textured_plane"));
 	}
 
 	if (key == GLFW_KEY_W && action == GLFW_PRESS) {
