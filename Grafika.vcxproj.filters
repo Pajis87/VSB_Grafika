@@ -25,6 +25,9 @@
     <Filter Include="Hlavičkové soubory\CustomObjects">
       <UniqueIdentifier>{90dd06d0-40f1-47a0-9fb0-50a02cbe7178}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Assets\textures">
+      <UniqueIdentifier>{9150ccb9-9ae9-432b-8554-15c1e17437f4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Assets\models\gift.h">
@@ -155,6 +158,7 @@
     <None Include="Assets\shaders\phong.vert">
       <Filter>Assets\shaders</Filter>
     </None>
+<<<<<<< HEAD
     <None Include="Assets\shaders\ambient.frag">
       <Filter>Assets\shaders</Filter>
     </None>
@@ -171,6 +175,12 @@
       <Filter>Assets\shaders</Filter>
     </None>
     <None Include="Assets\shaders\diffuse.vert">
+=======
+    <None Include="Assets\shaders\textured.frag">
+      <Filter>Assets\shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\textured.vert">
+>>>>>>> 1bc854873d1c6c59403ac2103ed5dda84ad894ef
       <Filter>Assets\shaders</Filter>
     </None>
   </ItemGroup>
@@ -232,5 +242,10 @@
     <ClCompile Include="CustomObjects\Superman.cpp">
       <Filter>Zdrojové soubory\CustomObjects</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Assets\textures\wooden_floor.jpg">
+      <Filter>Assets\textures</Filter>
+    </Image>
   </ItemGroup>
 </Project>
