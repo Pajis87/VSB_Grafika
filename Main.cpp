@@ -5,15 +5,16 @@
 int main() {
     Application* app = Application::getInstance();
 
-	app->init(1600, 900, "ZPG");
-	app->createScenes();
-	app->setupCameras();
-	app->setupShaders();
-	app->setupModels();
-	app->setupDrawableObjects();
-	app->setupScenes();
-	app->setupCallbacks();
-    app->run();
+    try {
+        app->init(1600, 900, "ZPG");
+        app->setupManagers();
+        app->setupCallbacks();
+        app->run();
+    }
+    catch (const std::exception& e) {
+        std::cerr << "Fatal error: " << e.what() << '\n';
+        return EXIT_FAILURE;
+    }
 
-    return 0;
+    return EXIT_SUCCESS;
 }

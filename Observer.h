@@ -1,10 +1,10 @@
 // This file was created by Pavel Brazda - BRA0241
 
-#ifndef LISTENER_H
-#define LISTENER_H
+#ifndef OBSERVER_H
+#define OBSERVER_H
 
 
-class Listener {
+class Observer {
 public:
 	virtual void update() {};
 };

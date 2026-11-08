@@ -59,7 +59,7 @@ void ShaderProgram::useShaderProgram() {
 
 void ShaderProgram::setCamera(Camera* camera) {
 	this->camera = camera;
-	camera->subscribe(this);
+	camera->attach(this);
 	update();
 }
 

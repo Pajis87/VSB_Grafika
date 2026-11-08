@@ -1,5 +1,5 @@
 // This file was created by Pavel Brazda - BRA0241
-
+/*
 #include "Moon.h"
 #include "../Rotation.h"
 #include "../Scale.h"
@@ -50,4 +50,4 @@ void Moon::update() {
 	
 	orbit_rotation_angle += 5.0f;
 	orbit_rotation_transform->setAngle(orbit_rotation_angle);
-}
+}*/

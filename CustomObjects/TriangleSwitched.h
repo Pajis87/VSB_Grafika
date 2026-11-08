@@ -1,5 +1,5 @@
 // This file was created by Pavel Brazda - BRA0241
-
+/*
 #ifndef TRIANGLE_SWITCHED_H
 #define TRIANGLE_SWITCHED_H
 
@@ -17,4 +17,4 @@ private:
 	Rotation* y_rotation_transform;
 };
 
-#endif
+#endif*/

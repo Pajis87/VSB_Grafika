@@ -1,11 +1,11 @@
 // This file was created by Pavel Brazda - BRA0241
-
+/*
 #ifndef MOON_H
 #define MOON_H
 
 #include "../DrawableObject.h"
 #include "../ShaderProgram.h"
-#include "../Rotation.h"
+#include "../Rotate.h"
 #include "Sun.h"
 #include "Earth.h"
 
@@ -25,4 +25,4 @@ private:
 	Rotation* inverse_earth_orbit_rotation_transform;
 };
 
-#endif
+#endif*/

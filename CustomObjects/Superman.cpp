@@ -1,9 +1,9 @@
 // This file was created by Pavel Brazda - BRA0241
-
+/*
 #include "Superman.h"
-#include "../Rotation.h"
+#include "../Rotate.h"
 #include "../Scale.h"
-#include "../Translation.h"
+#include "../Translate.h"
 
 Superman::Superman(Model* model, ShaderProgram* shaderProgram): DrawableObject(model, shaderProgram) {
 	transform.add(new Rotation(25, glm::vec3(0.0f, 0.0f, 1.0f)));
@@ -23,4 +23,4 @@ Superman::Superman(Model* model, ShaderProgram* shaderProgram): DrawableObject(m
 void Superman::update() {
 	orbit_rotation_angle -= 0.8f;
 	orbit_rotation_transform->setAngle(orbit_rotation_angle);
-}
+}*/

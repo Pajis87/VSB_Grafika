@@ -1,5 +1,5 @@
 // This file was created by Pavel Brazda - BRA0241
-
+/*
 #include "Earth.h"
 #include "../Rotation.h"
 #include "../Scale.h"
@@ -45,4 +45,4 @@ void Earth::update() {
 
 	axis_rotation_angle += 20.0f;
 	axis_rotation_transform->setAngle(axis_rotation_angle);
-}
+}*/

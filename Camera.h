@@ -4,10 +4,10 @@
 #define CAMERA_H
 
 #include "gl_includer.h"
-#include "CompositeTransform.h"
-#include "Listener.h"
+#include "Observer.h"
+#include "Subject.h"
 
-class Camera: public Listener {
+class Camera: public Observer, public Subject {
 public:
 	glm::mat4 getViewMatrix();
 	glm::mat4 getProjectionMatrix();
@@ -21,16 +21,11 @@ public:
 	void moveForward(glm::vec3 offset);
 	void addRotationOffset(glm::vec3 offset);
 
-	void subscribe(Listener* listener);
-	void notifySubscribers();
-
 	void update() override;
 private:
 	glm::vec3 position = glm::vec3(0.0f, 0.0f, 2.0f);
 	glm::vec3 target = glm::vec3(0.0f, 0.0f, -1.0f);
 	glm::vec3 up = glm::vec3(0.0f, 1.0f, 0.0f);
-
-	std::vector<Listener*> listeners = std::vector<Listener*>();
 };
 
 #endif

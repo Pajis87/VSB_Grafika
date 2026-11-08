@@ -5,7 +5,6 @@
 Model::Model(std::span<const float> vertexData, std::vector<int> attributeSizes) {
 	this->vao = Model::modelIndex;
 	this->vbo = Model::modelIndex;
-	this->vertexData = vertexData;
 	Model::modelIndex++;
 
 	glGenBuffers(1, &this->vbo);
@@ -38,6 +37,8 @@ Model::Model(std::span<const float> vertexData, std::vector<int> attributeSizes)
 		byteOffset += attributeSizes[i] * sizeof(float);
 	}
 	glBindBuffer(GL_ARRAY_BUFFER, this->vbo);
+
+	this->vertexCount = vertexData.size_bytes() / stride;
 }
 
 
@@ -47,7 +48,7 @@ void Model::setStride(int stride) {
 
 void Model::draw() {
 	glBindVertexArray(vao);
-	glDrawArrays(GL_TRIANGLES, 0, vertexData.size_bytes() / stride);
+	glDrawArrays(GL_TRIANGLES, 0, this->vertexCount);
 }
 
 int Model::modelIndex = 0;

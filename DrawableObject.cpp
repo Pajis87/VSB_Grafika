@@ -2,24 +2,28 @@
 
 #include "DrawableObject.h"
 
-DrawableObject::DrawableObject(Model* model, ShaderProgram* shaderProgram) {
+DrawableObject::DrawableObject(Model* model, Material* material) {
 	this->model = model;
-	this->shaderProgram = shaderProgram;
+	this->material = material;
 }
 
-void DrawableObject::setShaderProgram(ShaderProgram *shaderProgram) {
-	this->shaderProgram = shaderProgram;
+Transform& DrawableObject::getTransform() {
+	return transform;
+}
+
+void DrawableObject::setShaderProgram(Material *material) {
+	this->material = material;
 }
 
 
 void DrawableObject::setCamera(Camera* camera) {
-	this->shaderProgram->setCamera(camera);
+	this->material->getShaderProgram()->setCamera(camera);
 }
 
 void DrawableObject::draw() {
-	this->shaderProgram->setVariable("modelMatrix", transform.getMatrix());
+	this->material->getShaderProgram()->setVariable("modelMatrix", transform.getMatrix());
 
-	this->shaderProgram->useShaderProgram();
+	this->material->use();
 	model->draw();
 	glUseProgram(0);
 }

@@ -1,3 +1,5 @@
+// This file was created by Pavel Brazda - BRA0241
+
 #include "Camera.h"
 #include "Application.h"
 
@@ -29,7 +31,7 @@ glm::vec3 Camera::getRotation() {
 
 void Camera::setPosition(glm::vec3 position) {
 	this->position = position;
-	notifySubscribers();
+	notify();
 }
 
 void Camera::setRotation(glm::vec3 rotation) {
@@ -38,7 +40,7 @@ void Camera::setRotation(glm::vec3 rotation) {
 	target.x = sin(glm::radians(rotation.x)) * cos(glm::radians(rotation.y));
 	target.y = cos(glm::radians(rotation.x));
 	target.z = -sin(glm::radians(rotation.x)) * sin(glm::radians(rotation.y));
-	notifySubscribers();
+	notify();
 }
 
 
@@ -55,20 +57,7 @@ void Camera::addRotationOffset(glm::vec3 offset) {
 	setRotation(getRotation() + offset);
 }
 
-void Camera::subscribe(Listener* listener) {
-	if (std::find(listeners.begin(), listeners.end(), listener) != listeners.end()) {
-		return;
-	}
-	listeners.push_back(listener);
-}
-
-
-void Camera::notifySubscribers() {
-	for (Listener* listener : listeners) {
-		listener->update();
-	}
-}
 
 void Camera::update() {
-	notifySubscribers();
+	notify();
 }

@@ -1,5 +1,5 @@
 // This file was created by Pavel Brazda - BRA0241
-
+/*
 #include "Clock.h"
 #include "../Rotation.h"
 #include "../Translation.h"
@@ -31,4 +31,4 @@ void Clock::update() {
 	shaderProgram->setVariable("secondsMatrix", secondsMatrix);
 	shaderProgram->setVariable("minutesMatrix", minutesMatrix);
 	shaderProgram->setVariable("hoursMatrix", hoursMatrix);
-}
+}*/

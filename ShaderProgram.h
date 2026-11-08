@@ -4,10 +4,10 @@
 #define SHADER_PROGRAM_H
 
 #include "gl_includer.h"
-#include "Listener.h"
+#include "Observer.h"
 #include "Camera.h"
 
-class ShaderProgram : public Listener {
+class ShaderProgram : public Observer {
 public:
 	ShaderProgram(const char* vertexShaderFile, const char* fragmentShaderFile);
 	void setVariable(const GLchar* name, glm::mat4 matrix);

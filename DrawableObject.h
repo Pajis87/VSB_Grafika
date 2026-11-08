@@ -4,23 +4,26 @@
 #define GAME_OBJECT_H
 
 #include "gl_includer.h"
-#include "ShaderProgram.h"
 #include "Model.h"
-#include "CompositeTransform.h"
+#include "Material.h"
+#include "Transform.h"
 
 class DrawableObject {
 public:
-	CompositeTransform transform;
+	DrawableObject(Model* model, Material* material);
+	Transform& getTransform();
 
-	DrawableObject(Model* model, ShaderProgram* shaderProgram);
-	void setShaderProgram(ShaderProgram* shaderProgram);
+	void setShaderProgram(Material* material);
 	void setCamera(Camera* camera);
+
 	void draw();
 	virtual void start();
 	virtual void update();
 
+
 protected:
-	ShaderProgram *shaderProgram;
+	Transform transform;
+	Material* material;
 	Model* model;
 };
 

@@ -5,16 +5,16 @@
 
 #include "../DrawableObject.h"
 #include "../ShaderProgram.h"
-#include "../Rotation.h"
+#include "../Rotate.h"
 
 class Triangle : public DrawableObject {
 public:
-	Triangle(Model* model, ShaderProgram* shaderProgram);
+	Triangle(Model* model, Material* material);
 
 	void update() override;
 private:
-	float y_rotation_angle = 0.0f;
-	Rotation* y_rotation_transform;
+	float y_rotate_angle = 0.0f;
+	Rotate* y_rotate_transform;
 };
 
 #endif

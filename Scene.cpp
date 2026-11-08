@@ -27,6 +27,8 @@ void Scene::setActiveCamera(Camera* camera) {
 	for (DrawableObject* object : objects) {
 		object->setCamera(camera);
 	}
+	if (this->skybox == nullptr) return;
+	this->skybox->setCamera(camera);
 }
 
 void Scene::updateGameObjects() {
@@ -47,3 +49,8 @@ void Scene::draw() {
 	}
 }
 
+
+void Scene::draw_skybox() {
+	if (this->skybox == nullptr) return;
+	this->skybox->draw();
+}

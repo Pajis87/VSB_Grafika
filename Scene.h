@@ -10,6 +10,9 @@
 class Scene {
 public:
 	Scene();
+
+	DrawableObject* skybox = nullptr;
+
 	void addObject(DrawableObject* object);
 	void addCamera(Camera* object);
 
@@ -20,6 +23,7 @@ public:
 
 	void startGameObjects();
 	void draw();
+	void draw_skybox();
 private:
 	Camera* activeCamera = nullptr;
 	std::vector<DrawableObject*> objects = std::vector<DrawableObject*>();

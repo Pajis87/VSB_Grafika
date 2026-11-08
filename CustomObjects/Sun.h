@@ -1,11 +1,11 @@
 // This file was created by Pavel Brazda - BRA0241
-
+/*
 #ifndef SUN_H
 #define SUN_H
 
 #include "../DrawableObject.h"
 #include "../ShaderProgram.h"
-#include "../Rotation.h"
+#include "../Rotate.h"
 
 class Sun : public DrawableObject {
 public:
@@ -20,4 +20,4 @@ private:
 	Rotation* axis_rotation_transform;
 };
 
-#endif
+#endif*/

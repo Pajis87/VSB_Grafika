@@ -1,5 +1,5 @@
 // This file was created by Pavel Brazda - BRA0241
-
+/*
 #include "TriangleSwitched.h"
 #include "../Rotation.h"
 #include "../Translation.h"
@@ -14,4 +14,4 @@ TriangleSwitched::TriangleSwitched(Model* model, ShaderProgram* shaderProgram) :
 void TriangleSwitched::update() {
 	y_rotation_angle += 0.5f;
 	y_rotation_transform->setAngle(y_rotation_angle);
-}
+}*/

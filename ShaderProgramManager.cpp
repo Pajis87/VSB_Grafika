@@ -1,0 +1,24 @@
+// This file was created by Pavel Brazda - BRA0241
+
+#include "ShaderProgramManager.h"
+
+
+ShaderProgram* ShaderProgramManager::getShaderProgram(const std::string& name) {
+	auto it = this->shaderPrograms.find(name);
+	if (it != this->shaderPrograms.end()) {
+		return it->second.get();
+	}
+	throw std::invalid_argument("Trying to reference ShaderProgram that does not exist. Called getShaderProgram with invalid name.");
+}
+
+ShaderProgram* ShaderProgramManager::addShaderProgram(const std::string& name, std::unique_ptr<ShaderProgram> object) {
+	this->shaderPrograms[name] = std::move(object);
+	return this->shaderPrograms[name].get();
+}
+
+
+void ShaderProgramManager::setupShaderPrograms() {
+	addShaderProgram("basic", std::make_unique<ShaderProgram>("Assets/shaders/basic.vert", "Assets/shaders/basic.frag"));
+	addShaderProgram("textured", std::make_unique<ShaderProgram>("Assets/shaders/textured.vert", "Assets/shaders/textured.frag"));
+	addShaderProgram("skybox", std::make_unique<ShaderProgram>("Assets/shaders/skybox.vert", "Assets/shaders/skybox.frag"));
+}

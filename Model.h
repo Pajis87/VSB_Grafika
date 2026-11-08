@@ -13,9 +13,9 @@ public:
 
 protected:
 	static int modelIndex;
+	int vertexCount;
 	GLuint vao;
 	GLuint vbo;
-	std::span<const float> vertexData;
 	int stride;
 };
 

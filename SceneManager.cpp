@@ -1,0 +1,82 @@
+// This file was created by Pavel Brazda - BRA0241
+
+#include "SceneManager.h"
+
+SceneManager::SceneManager(ObjectManager* objectManager, CameraManager* cameraManager) {
+	this->objectManager = objectManager;
+	this->cameraManager = cameraManager;
+	this->activeScene = nullptr;
+}
+
+void SceneManager::setActiveScene(const std::string& name) {
+	this->activeScene = getScene(name);
+	std::cout << name << " set as an active scene" << std::endl;
+}
+
+Scene* SceneManager::getActiveScene() {
+	return this->activeScene;
+}
+
+Scene* SceneManager::getScene(const std::string& name) {
+	auto it = scenes.find(name);
+	if (it != scenes.end()) {
+		return it->second.get();
+	}
+	throw std::invalid_argument("Trying to reference Scene that does not exist. Called getScene with invalid name.");
+}
+
+Scene* SceneManager::addScene(const std::string& name, std::unique_ptr<Scene> scene) {
+	this->scenes[name] = std::move(scene);
+	return this->scenes[name].get();
+}
+
+
+void SceneManager::setupScenes() {
+	Scene* triangle = addScene("triangle", std::make_unique<Scene>());
+	triangle->addObject(objectManager->getObject("triangle"));
+	triangle->setActiveCamera(cameraManager->getCamera("main"));
+
+	Scene* triangle_switched = addScene("triangle_switched", std::make_unique<Scene>());
+
+	Scene* spheres = addScene("spheres", std::make_unique<Scene>());
+
+	Scene* forest = addScene("forest", std::make_unique<Scene>());
+
+	Scene* solar_system = addScene("solar_system", std::make_unique<Scene>());
+
+	Scene* clock = addScene("clock", std::make_unique<Scene>());
+
+	Scene* textured_plane = addScene("textured_plane", std::make_unique<Scene>());
+	textured_plane->addObject(objectManager->getObject("textured_plane"));
+	textured_plane->setActiveCamera(cameraManager->getCamera("main"));
+
+	Scene* eb408 = addScene("eb408", std::make_unique<Scene>());
+	eb408->addObject(objectManager->getObject("shrek"));
+	eb408->addObject(objectManager->getObject("eb408"));
+	eb408->addObject(objectManager->getObject("whiteboard"));
+
+	eb408->addObject(objectManager->getObject("table1"));
+	eb408->addObject(objectManager->getObject("table2"));
+	eb408->addObject(objectManager->getObject("table3"));
+	eb408->addObject(objectManager->getObject("table4"));
+	eb408->addObject(objectManager->getObject("table5"));
+	eb408->addObject(objectManager->getObject("table6"));
+	eb408->addObject(objectManager->getObject("table7"));
+
+	eb408->addObject(objectManager->getObject("chair1"));
+	eb408->addObject(objectManager->getObject("chair2"));
+	eb408->addObject(objectManager->getObject("chair3"));
+	eb408->addObject(objectManager->getObject("chair4"));
+	eb408->addObject(objectManager->getObject("chair5"));
+	eb408->addObject(objectManager->getObject("chair6"));
+	eb408->addObject(objectManager->getObject("chair7"));
+	eb408->addObject(objectManager->getObject("chair8"));
+	eb408->addObject(objectManager->getObject("chair9"));
+	eb408->addObject(objectManager->getObject("chair10"));
+	eb408->addObject(objectManager->getObject("chair11"));
+	eb408->addObject(objectManager->getObject("chair12"));
+	eb408->addObject(objectManager->getObject("chair13"));
+
+	eb408->skybox = objectManager->getObject("skybox");
+	eb408->setActiveCamera(cameraManager->getCamera("main"));
+}

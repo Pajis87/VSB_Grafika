@@ -4,11 +4,11 @@
 #define ROTATION_H
 
 #include "gl_includer.h"
-#include "Transform.h"
+#include "TransformComponent.h"
 
-class Rotation : public Transform {
+class Rotate : public TransformComponent {
 public:
-    Rotation(float angle, const glm::vec3& axis);
+    Rotate(float angle, const glm::vec3& axis);
     void setAngle(float angle);
     glm::mat4 getMatrix() override;
 private:

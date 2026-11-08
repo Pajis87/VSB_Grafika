@@ -4,9 +4,9 @@
 #define SCALE_H
 
 #include "gl_includer.h"
-#include "Transform.h"
+#include "TransformComponent.h"
 
-class Scale : public Transform {
+class Scale : public TransformComponent {
 public:
     Scale(const glm::vec3& factors);
     void setFactors(const glm::vec3& factors);

@@ -1,13 +1,17 @@
 // This file was created by Pavel Brazda - BRA0241
 
-#ifndef TRANSFORMATION_H
-#define TRANSFORMATION_H
+#ifndef TRANSFORM_H
+#define TRANSFORM_H
 
 #include "gl_includer.h"
+#include "TransformComponent.h"
 
 class Transform {
+private:
+    std::unique_ptr<TransformComponent> root;
 public:
-	virtual glm::mat4 getMatrix() = 0;
+	TransformComponent* add(std::unique_ptr<TransformComponent> child);
+	glm::mat4 getMatrix();
 };
 
 #endif

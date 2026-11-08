@@ -1,11 +1,11 @@
 // This file was created by Pavel Brazda - BRA0241
 
-#include "Translation.h"
+#include "Translate.h"
 
-Translation::Translation(const glm::vec3& offset) {
+Translate::Translate(const glm::vec3& offset) {
     this->translation = offset;
 }
 
-glm::mat4 Translation::getMatrix() {
+glm::mat4 Translate::getMatrix() {
     return glm::translate(glm::mat4(1.0f), translation);
 }

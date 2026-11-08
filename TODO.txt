@@ -1,5 +1,0 @@
-Prejmenovat Listener na Observer !!!, z wikipedie udelat Subject - attach. detach a Observer - update
-
-u objektu by melo by Transform ne CompositeTransform, at mu muzu primo nastavit transformaci a ne jenom tu kompozitni slozku, obecne to chce lepe popsat composite tak jak je na wiki
-
-pridat material - dedicnost a light tridu

@@ -1,11 +1,11 @@
 // This file was created by Pavel Brazda - BRA0241
-
+/*
 #ifndef EARTH_H
 #define EARTH_H
 
 #include "../DrawableObject.h"
 #include "../ShaderProgram.h"
-#include "../Rotation.h"
+#include "../Rotate.h"
 #include "Sun.h"
 
 class Earth : public DrawableObject {
@@ -23,4 +23,4 @@ private:
 	Rotation* inverse_orbit_rotation_transform;
 };
 
-#endif
+#endif*/
