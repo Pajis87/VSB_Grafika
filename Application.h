@@ -38,6 +38,10 @@ private:
 	static Application* instance;
 	GLFWwindow* window;
 
+	int windowResolutionX;
+	int windowResolutionY;
+
+	bool leftMouseButtonDown = false;
 	bool rightMouseButtonDown = false;
 	float forwardSpeed = 0.0f;
 	float rightSpeed = 0.0f;

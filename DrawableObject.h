@@ -11,6 +11,7 @@
 class DrawableObject {
 public:
 	DrawableObject(Model* model, Material* material);
+	DrawableObject(Model* model, Material* material, int id);
 	Transform& getTransform();
 
 	void setShaderProgram(Material* material);
@@ -20,11 +21,14 @@ public:
 	virtual void start();
 	virtual void update();
 
+	int getID();
 
 protected:
 	Transform transform;
 	Material* material;
 	Model* model;
+
+	int id = -1;
 };
 
 #endif

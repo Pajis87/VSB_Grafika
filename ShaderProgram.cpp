@@ -19,7 +19,7 @@ void ShaderProgram::setVariable(const GLchar* name, glm::mat4 matrix) {
 	glUseProgram(this->shaderProgram);
 	int location = glGetUniformLocation(this->shaderProgram, name);
 	if (location == -1) {
-		std::cout << "Uniform variable " << name << " not found in shader program." << std::endl;
+		//std::cout << "Uniform variable " << name << " not found in shader program." << std::endl;
 	}
 	else {
 		glUniformMatrix4fv(location, 1, GL_FALSE, &matrix[0][0]);
@@ -31,7 +31,7 @@ void ShaderProgram::setVariable(const GLchar* name, glm::vec3 vector) {
 	glUseProgram(this->shaderProgram);
 	int location = glGetUniformLocation(this->shaderProgram, name);
 	if (location == -1) {
-		std::cout << "Uniform variable " << name << " not found in shader program." << std::endl;
+		//std::cout << "Uniform variable " << name << " not found in shader program." << std::endl;
 	}
 	else {
 		glUniform3f(location, vector.x, vector.y, vector.z);
@@ -44,7 +44,7 @@ void ShaderProgram::setVariable(const GLchar* name, int num) {
 	glUseProgram(this->shaderProgram);
 	int location = glGetUniformLocation(this->shaderProgram, name);
 	if (location == -1) {
-		std::cout << "Uniform variable " << name << " not found in shader program." << std::endl;
+		//std::cout << "Uniform variable " << name << " not found in shader program." << std::endl;
 	}
 	else {
 		glUniform1i(location, num);

@@ -1,6 +1,9 @@
 // This file was created by Pavel Brazda - BRA0241
 
 #include "Application.h"
+#include "Translate.h"
+
+int test = 2;
 
 Application* Application::instance = nullptr;
 Application* Application::getInstance() {
@@ -29,6 +32,8 @@ int Application::init(int width, int height, const char* title) {
 
 
 	window = glfwCreateWindow(width, height, title, NULL, NULL);
+	windowResolutionX = width;
+	windowResolutionY = height;
 	windowAspect = (float)width / (float)height;
 	if (!window) {
 		glfwTerminate();
@@ -54,6 +59,8 @@ int Application::init(int width, int height, const char* title) {
 
 
 	glEnable(GL_DEPTH_TEST);
+	glEnable(GL_STENCIL_TEST);
+	glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
 	return 0;
 }
 
@@ -192,10 +199,54 @@ void Application::keyCallback(GLFWwindow* window, int key, int scancode, int act
 }
 
 void Application::mouseButtonCallback(GLFWwindow* window, int button, int action, int mods) {
-	if (button == GLFW_MOUSE_BUTTON_RIGHT && action == GLFW_PRESS) {
+	if (button == GLFW_MOUSE_BUTTON_LEFT && action == GLFW_PRESS) {
+		leftMouseButtonDown = true;GLbyte color[4];
+		GLfloat depth;
+		GLuint index;
+
+		GLint x = (GLint)lastCursorX;
+		GLint y = (GLint)lastCursorY;
+
+		int newy = windowResolutionY - y;
+
+		glReadPixels(x, newy, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, color);
+		glReadPixels(x, newy, 1, 1, GL_DEPTH_COMPONENT, GL_FLOAT, &depth);
+		glReadPixels(x, newy, 1, 1, GL_STENCIL_INDEX, GL_UNSIGNED_INT, &index);
+
+		printf("Clicked on pixel %d, %d, color %02hhx%02hhx%02hhx%02hhx, depth %f, stencil index %u\n", x, y, color[0], color[1], color[2], color[3], depth, index);
+		std::string name = "shrek" + std::to_string(index);
+
+		if (index > 0) {
+			sceneManager.getActiveScene()->removeObject(objectManager.getObject(name));
+		}
+		else {
+			name = "shrek" + std::to_string(test);
+			glm::vec3 screenX = glm::vec3(x, newy, depth);
+			glm::mat4 view = sceneManager.getActiveScene()->getActiveCamera()->getViewMatrix();
+			glm::mat4 projection = sceneManager.getActiveScene()->getActiveCamera()->getProjectionMatrix();
+			glm::vec4 viewPort = glm::vec4(0, 0, windowResolutionX, windowResolutionY);
+			glm::vec3 pos = glm::unProject(screenX, view, projection, viewPort);
+
+			printf("unProject [%f,%f,%f]\n", pos.x, pos.y, pos.z);
+			
+			printf("Adding new shrek with id %d\n", test);
+
+			//TODO: ids have to be recycled
+			DrawableObject* shrek = objectManager.addObject(name.c_str(), std::make_unique<DrawableObject>(modelManager.getModel("shrek"), materialManager.getMaterial("shrek"), test));
+			shrek->getTransform().add(std::make_unique<Translate>(glm::vec3(pos.x, pos.y, pos.z)));
+			sceneManager.getActiveScene()->addObject(shrek);
+			test++;
+			puts("created");
+		}
+	}
+	else if (button == GLFW_MOUSE_BUTTON_LEFT && action == GLFW_RELEASE) {
+		leftMouseButtonDown = false;
+	}
+
+	else if (button == GLFW_MOUSE_BUTTON_RIGHT && action == GLFW_PRESS) {
 		rightMouseButtonDown = true;
 	}
-	if (button == GLFW_MOUSE_BUTTON_RIGHT && action == GLFW_RELEASE) {
+	else if (button == GLFW_MOUSE_BUTTON_RIGHT && action == GLFW_RELEASE) {
 		rightMouseButtonDown = false;
 	}
 }
@@ -217,6 +268,8 @@ void Application::windowResizeCallback(GLFWwindow* window, int width, int height
 	if (width == 0 || height == 0) return;
 
 	glViewport(0, 0, width, height);
+	windowResolutionX = width;
+	windowResolutionY = height;
 	windowAspect = (float)width / (float)height;
 	notify();
 }

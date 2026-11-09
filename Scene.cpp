@@ -8,6 +8,12 @@ Scene::Scene() {
 
 void Scene::addObject(DrawableObject* object) {
 	objects.push_back(object);
+	if (activeCamera == nullptr) return;
+	object->setCamera(getActiveCamera());
+}
+void Scene::removeObject(DrawableObject* object) {
+	auto it = std::find(objects.begin(), objects.end(), object);
+	objects.erase(it);
 }
 
 void Scene::addCamera(Camera* camera) {
@@ -45,6 +51,7 @@ void Scene::startGameObjects() {
 
 void Scene::draw() {
 	for (DrawableObject* object : objects) {
+		glStencilFunc(GL_ALWAYS, object->getID(), 0xFF);
 		object->draw();
 	}
 }
