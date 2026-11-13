@@ -51,7 +51,7 @@ void SceneManager::setupScenes() {
 	textured_plane->setActiveCamera(cameraManager->getCamera("main"));
 
 	Scene* eb408 = addScene("eb408", std::make_unique<Scene>());
-	eb408->addObject(objectManager->getObject("shrek"));
+	eb408->addObject(objectManager->getObject("shrek1"));
 	eb408->addObject(objectManager->getObject("eb408"));
 	eb408->addObject(objectManager->getObject("whiteboard"));
 

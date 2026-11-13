@@ -14,6 +14,7 @@ public:
 	DrawableObject* skybox = nullptr;
 
 	void addObject(DrawableObject* object);
+	void removeObject(DrawableObject* object);
 	void addCamera(Camera* object);
 
 	Camera* getActiveCamera();

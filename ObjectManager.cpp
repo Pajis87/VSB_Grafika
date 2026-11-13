@@ -39,9 +39,10 @@ void ObjectManager::setupObjects() {
 	));
 	texturedPlane->getTransform().add(std::make_unique<Rotate>(-90.0f, glm::vec3(1.0f, 0.0f, 0.0f)));
 
-	DrawableObject* shrek = addObject("shrek", std::make_unique<DrawableObject>(
+	DrawableObject* shrek = addObject("shrek1", std::make_unique<DrawableObject>(
 		this->modelManager->getModel("shrek"),
-		this->materialManager->getMaterial("shrek")
+		this->materialManager->getMaterial("shrek"),
+		1
 	));
 	shrek->getTransform().add(std::make_unique<Translate>(glm::vec3(-3.0f, -1.5f, 4.0f)));
 	shrek->getTransform().add(std::make_unique<Rotate>(90, glm::vec3(0.0f, 1.0f, 0.0f)));

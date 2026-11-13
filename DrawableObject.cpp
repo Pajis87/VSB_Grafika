@@ -7,6 +7,12 @@ DrawableObject::DrawableObject(Model* model, Material* material) {
 	this->material = material;
 }
 
+DrawableObject::DrawableObject(Model* model, Material* material, int id) {
+	this->model = model;
+	this->material = material;
+	this->id = id;
+}
+
 Transform& DrawableObject::getTransform() {
 	return transform;
 }
@@ -26,6 +32,10 @@ void DrawableObject::draw() {
 	this->material->use();
 	model->draw();
 	glUseProgram(0);
+}
+
+int DrawableObject::getID() {
+	return this->id;
 }
 
 
