@@ -17,7 +17,7 @@ Transform& DrawableObject::getTransform() {
 	return transform;
 }
 
-void DrawableObject::setShaderProgram(Material *material) {
+void DrawableObject::setMaterial(Material *material) {
 	this->material = material;
 }
 

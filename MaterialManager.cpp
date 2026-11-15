@@ -40,4 +40,5 @@ void MaterialManager::setupMaterials() {
 		"Assets/textures/skybox/negz.jpg"
 	};
 	addMaterial("skybox", std::make_unique<SkyBoxMaterial>(this->shaderProgramManager->getShaderProgram("skybox"), faces));
+	addMaterial("selected", std::make_unique<Material>(this->shaderProgramManager->getShaderProgram("selected")));
 }

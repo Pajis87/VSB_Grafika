@@ -2,8 +2,15 @@
 
 #include "Application.h"
 #include "Translate.h"
+#include "CustomObjects/MovingSuperman.h"
 
 int test = 2;
+int last_index = 2;
+std::string last = "";
+DrawableObject *selectedObject = nullptr;
+glm::vec3 pointA(0.0f, 0.0f, 0.0f);
+glm::vec3 pointB(0.0f, 0.0f, 0.0f);
+std::string mode = "PLACE";
 
 Application* Application::instance = nullptr;
 Application* Application::getInstance() {
@@ -196,11 +203,34 @@ void Application::keyCallback(GLFWwindow* window, int key, int scancode, int act
 	if (key == GLFW_KEY_A && action == GLFW_RELEASE) {
 		rightSpeed += 0.05f;
 	}
+
+	if (key == GLFW_KEY_BACKSPACE && action == GLFW_PRESS) {
+		if (selectedObject != nullptr) {
+			sceneManager.getActiveScene()->removeObject(selectedObject);
+			selectedObject = nullptr;
+		}
+	}
+	if (key == GLFW_KEY_Z && action == GLFW_PRESS) {
+		mode = "POINT_A";
+	}
+	if (key == GLFW_KEY_X && action == GLFW_PRESS) {
+		mode = "POINT_B";
+	}
+	if (key == GLFW_KEY_P && action == GLFW_PRESS) {
+		mode = "PLACE_STATIONARY";
+	}
+	if (key == GLFW_KEY_O && action == GLFW_PRESS) {
+		mode = "PLACE_MOVING";
+	}
+	if (key == GLFW_KEY_I && action == GLFW_PRESS) {
+		mode = "SELECT";
+	}
 }
 
 void Application::mouseButtonCallback(GLFWwindow* window, int button, int action, int mods) {
 	if (button == GLFW_MOUSE_BUTTON_LEFT && action == GLFW_PRESS) {
-		leftMouseButtonDown = true;GLbyte color[4];
+		leftMouseButtonDown = true;
+		GLbyte color[4];
 		GLfloat depth;
 		GLuint index;
 
@@ -216,11 +246,26 @@ void Application::mouseButtonCallback(GLFWwindow* window, int button, int action
 		printf("Clicked on pixel %d, %d, color %02hhx%02hhx%02hhx%02hhx, depth %f, stencil index %u\n", x, y, color[0], color[1], color[2], color[3], depth, index);
 		std::string name = "shrek" + std::to_string(index);
 
-		if (index > 0) {
-			sceneManager.getActiveScene()->removeObject(objectManager.getObject(name));
+		if (mode == "SELECT") {
+			if (index > 0) {
+				selectedObject = objectManager.getObject(name);
+				if (last != "") {
+					if (last_index > 100) {
+						objectManager.getObject(last)->setMaterial(materialManager.getMaterial("basic"));
+					}
+					else {
+						objectManager.getObject(last)->setMaterial(materialManager.getMaterial("shrek"));
+					}
+					objectManager.getObject(last)->setCamera(cameraManager.getCamera("main"));
+				}
+				objectManager.getObject(name)->setMaterial(materialManager.getMaterial("selected"));
+				objectManager.getObject(name)->setCamera(cameraManager.getCamera("main"));
+				last = name;
+				last_index = index;
+			}
 		}
 		else {
-			name = "shrek" + std::to_string(test);
+			
 			glm::vec3 screenX = glm::vec3(x, newy, depth);
 			glm::mat4 view = sceneManager.getActiveScene()->getActiveCamera()->getViewMatrix();
 			glm::mat4 projection = sceneManager.getActiveScene()->getActiveCamera()->getProjectionMatrix();
@@ -228,15 +273,29 @@ void Application::mouseButtonCallback(GLFWwindow* window, int button, int action
 			glm::vec3 pos = glm::unProject(screenX, view, projection, viewPort);
 
 			printf("unProject [%f,%f,%f]\n", pos.x, pos.y, pos.z);
-			
-			printf("Adding new shrek with id %d\n", test);
+			if (mode == "PLACE_STATIONARY") {
+				name = "shrek" + std::to_string(test);
+				printf("Adding new shrek with id %d\n", test);
 
-			//TODO: ids have to be recycled
-			DrawableObject* shrek = objectManager.addObject(name.c_str(), std::make_unique<DrawableObject>(modelManager.getModel("shrek"), materialManager.getMaterial("shrek"), test));
-			shrek->getTransform().add(std::make_unique<Translate>(glm::vec3(pos.x, pos.y, pos.z)));
-			sceneManager.getActiveScene()->addObject(shrek);
-			test++;
-			puts("created");
+				//TODO: ids should be recycled
+				DrawableObject* shrek = objectManager.addObject(name.c_str(), std::make_unique<DrawableObject>(modelManager.getModel("shrek"), materialManager.getMaterial("shrek"), test));
+				shrek->getTransform().add(std::make_unique<Translate>(glm::vec3(pos.x, pos.y, pos.z)));
+				sceneManager.getActiveScene()->addObject(shrek);
+				test++;
+			}
+			if (mode == "PLACE_MOVING") {
+				name = "shrek" + std::to_string(test + 100);
+				printf("Adding new moving superman with id %d\n", test);
+				DrawableObject* movingSuperman = objectManager.addObject(name.c_str(), std::make_unique<MovingSuperman>(modelManager.getModel("superman"), materialManager.getMaterial("basic"), pointA, pointB, test + 100));
+				sceneManager.getActiveScene()->addObject(movingSuperman);
+				test++;
+			}
+			else if (mode == "POINT_A") {
+				pointA = pos;
+			}
+			else if (mode == "POINT_B") {
+				pointB = pos;
+			}
 		}
 	}
 	else if (button == GLFW_MOUSE_BUTTON_LEFT && action == GLFW_RELEASE) {

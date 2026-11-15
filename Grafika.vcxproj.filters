@@ -91,6 +91,9 @@
     <ClCompile Include="Material.cpp">
       <Filter>SourceFiles</Filter>
     </ClCompile>
+    <ClCompile Include="CustomObjects\MovingSuperman.cpp">
+      <Filter>SourceFiles\CustomObjects</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Application.h">
@@ -238,6 +241,12 @@
       <Filter>Assets\Models</Filter>
     </ClInclude>
     <ClInclude Include="Assets\models\table.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="CustomObjects\MovingSuperman.h">
+      <Filter>HeaderFiles\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\rocket.h">
       <Filter>Assets\Models</Filter>
     </ClInclude>
   </ItemGroup>

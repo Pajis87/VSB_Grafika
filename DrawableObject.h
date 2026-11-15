@@ -14,7 +14,7 @@ public:
 	DrawableObject(Model* model, Material* material, int id);
 	Transform& getTransform();
 
-	void setShaderProgram(Material* material);
+	void setMaterial(Material* material);
 	void setCamera(Camera* camera);
 
 	void draw();
