@@ -78,7 +78,7 @@ void ModelManager::setupModels() {
 	addModel("superman", std::make_unique<Model>(superman, three));
 	addModel("login", std::make_unique<Model>(login_points, three));
 	addModel("clock", std::make_unique<Model>(clockModel, three));
-	addModel("ground", std::make_unique<Model>(forest_ground_points, two));
+	addModel("ground", std::make_unique<Model>(textured_plane_points, tex));
 	addModel("textured_plane", std::make_unique<Model>(textured_plane_points, tex));
 	addModel("shrek", std::make_unique<Model>(shrek, tex));
 	addModel("eb408", std::make_unique<Model>(eb408, tex));
@@ -86,4 +86,5 @@ void ModelManager::setupModels() {
 	addModel("table", std::make_unique<Model>(table, tex));
 	addModel("chair", std::make_unique<Model>(chair, tex));
 	addModel("skybox", std::make_unique<Model>(skybox, one));
+	addModel("sphere", std::make_unique<Model>(sphere, three));
 }

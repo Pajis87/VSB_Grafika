@@ -22,4 +22,5 @@ void ShaderProgramManager::setupShaderPrograms() {
 	addShaderProgram("textured", std::make_unique<ShaderProgram>("Assets/shaders/textured.vert", "Assets/shaders/textured.frag"));
 	addShaderProgram("skybox", std::make_unique<ShaderProgram>("Assets/shaders/skybox.vert", "Assets/shaders/skybox.frag"));
 	addShaderProgram("selected", std::make_unique<ShaderProgram>("Assets/shaders/basic.vert", "Assets/shaders/green.frag"));
+	addShaderProgram("phong", std::make_unique<ShaderProgram>("Assets/shaders/phong.vert", "Assets/shaders/phong.frag"));
 }

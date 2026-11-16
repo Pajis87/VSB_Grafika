@@ -17,11 +17,11 @@ public:
 	void setCamera(Camera* camera);
 
 	void update() override;
+	GLuint shaderProgram; // TODO: move back to private
 private:
 	Camera* camera;
 	GLuint vertexShader;
 	GLuint fragmentShader;
-	GLuint shaderProgram;
 	GLuint createShaderFromFile(GLenum shaderType, const char* shaderFile);
 };
 

@@ -41,6 +41,9 @@ void SceneManager::setupScenes() {
 	Scene* spheres = addScene("spheres", std::make_unique<Scene>());
 
 	Scene* forest = addScene("forest", std::make_unique<Scene>());
+	forest->addObject(objectManager->getObject("ground"));
+	forest->skybox = objectManager->getObject("skybox");
+	forest->setActiveCamera(cameraManager->getCamera("main"));
 
 	Scene* solar_system = addScene("solar_system", std::make_unique<Scene>());
 
@@ -76,6 +79,9 @@ void SceneManager::setupScenes() {
 	eb408->addObject(objectManager->getObject("chair11"));
 	eb408->addObject(objectManager->getObject("chair12"));
 	eb408->addObject(objectManager->getObject("chair13"));
+
+	eb408->addObject(objectManager->getObject("sphere1"));
+	eb408->addObject(objectManager->getObject("sphere2"));
 
 	eb408->skybox = objectManager->getObject("skybox");
 	eb408->setActiveCamera(cameraManager->getCamera("main"));

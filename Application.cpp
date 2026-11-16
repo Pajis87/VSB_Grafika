@@ -4,6 +4,14 @@
 #include "Translate.h"
 #include "CustomObjects/MovingSuperman.h"
 
+struct Light {
+	glm::vec4 position;
+	glm::vec4 diffuse;
+	glm::vec4 specular;
+};
+
+#define MAX_LIGHTS 4
+
 int test = 2;
 int last_index = 2;
 std::string last = "";
@@ -68,6 +76,7 @@ int Application::init(int width, int height, const char* title) {
 	glEnable(GL_DEPTH_TEST);
 	glEnable(GL_STENCIL_TEST);
 	glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
+
 	return 0;
 }
 
@@ -80,6 +89,28 @@ void Application::setupManagers() {
 	sceneManager.setupScenes();
 
 	attach(cameraManager.getCamera("main"));
+
+
+	std::vector<Light> lights = {
+		{ glm::vec4(-3.0f, 1.0f, 5.0f, 0.0f), glm::vec4(1.0f), glm::vec4(1.0f) },
+		{ glm::vec4(5.0f, -1.0f, -5.0f, 0.0f), glm::vec4(1.0f), glm::vec4(1.0f) }
+	};
+
+	int count = (int)lights.size();
+
+	GLuint lightUBO;
+	glGenBuffers(1, &lightUBO);
+	glBindBuffer(GL_UNIFORM_BUFFER, lightUBO);
+	glBufferData(GL_UNIFORM_BUFFER, sizeof(Light) * MAX_LIGHTS, lights.data(), GL_DYNAMIC_DRAW);
+	glBindBufferBase(GL_UNIFORM_BUFFER, 0, lightUBO);
+
+	this->shaderProgramManager.getShaderProgram("phong")->setVariable("numberOfLights", count);
+	int id = this->shaderProgramManager.getShaderProgram("phong")->shaderProgram;
+	int location = glGetUniformLocation(id, "numberOfLights");
+	glUniform1i(location, count);
+
+	GLuint blockIndex = glGetUniformBlockIndex(id, "LightBuffer");
+	glUniformBlockBinding(id, blockIndex, 0);
 }
 
 
@@ -168,6 +199,10 @@ void Application::keyCallback(GLFWwindow* window, int key, int scancode, int act
 
 	if (key == GLFW_KEY_1 && action == GLFW_PRESS) {
 		sceneManager.setActiveScene("triangle");
+	}
+
+	if (key == GLFW_KEY_7 && action == GLFW_PRESS) {
+		sceneManager.setActiveScene("forest");
 	}
 
 	if (key == GLFW_KEY_8 && action == GLFW_PRESS) {

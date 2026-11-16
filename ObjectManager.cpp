@@ -230,10 +230,35 @@ void ObjectManager::setupObjects() {
 	chair13->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
 
 
+	DrawableObject* sphere1 = addObject("sphere1", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("sphere"),
+		this->materialManager->getMaterial("phong")
+	));
+	sphere1->getTransform().add(std::make_unique<Translate>(glm::vec3(0.0f, -0.5f, 3.3f)));
+	sphere1->getTransform().add(std::make_unique<Scale>(glm::vec3(0.7f, 0.7f, 0.7f)));
+
+	DrawableObject* sphere2 = addObject("sphere2", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("sphere"),
+		this->materialManager->getMaterial("phong")
+	));
+	sphere2->getTransform().add(std::make_unique<Translate>(glm::vec3(1.0f, -0.2f, 4.3f)));
+	sphere2->getTransform().add(std::make_unique<Scale>(glm::vec3(0.7f, 0.7f, 0.7f)));
+
 
 
 	addObject("skybox", std::make_unique<DrawableObject>(
 		this->modelManager->getModel("skybox"),
 		this->materialManager->getMaterial("skybox")
 	));
+
+
+
+
+
+
+	DrawableObject* ground = addObject("ground", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("ground"),
+		this->materialManager->getMaterial("textured")
+	));
+	ground->getTransform().add(std::make_unique<Scale>(glm::vec3(2.0f, 2.0f, 2.0f)));
 }
