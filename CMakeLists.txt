@@ -1,0 +1,34 @@
+cmake_minimum_required(VERSION 3.20)
+project(VSB_Grafika LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# 1. Find system-installed libraries on Fedora
+find_package(OpenGL REQUIRED)
+find_package(glfw3 REQUIRED)
+find_package(glm REQUIRED)
+
+file(GLOB PROJECT_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/CustomObjects/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/CustomObjects/*.h"
+    "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/*.h"
+)
+
+add_executable(${PROJECT_NAME} ${PROJECT_SOURCES})
+
+# 3. Point CMake (and CLion's indexer) to your headers
+target_include_directories(${PROJECT_NAME} PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/CustomObjects
+    ${CMAKE_CURRENT_SOURCE_DIR}/libs/
+    ${CMAKE_CURRENT_SOURCE_DIR}/libs/glad/include
+)
+
+# 4. Link libraries to your executable
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    OpenGL::GL
+    glfw
+    glm::glm
+)

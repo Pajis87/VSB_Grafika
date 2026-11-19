@@ -23,6 +23,7 @@
 #include <functional>
 #include <algorithm>
 #include <time.h>
+#include <memory>
 
 #include <stb_image.h>
 

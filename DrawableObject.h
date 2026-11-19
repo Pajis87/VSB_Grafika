@@ -10,6 +10,8 @@
 
 class DrawableObject {
 public:
+	virtual ~DrawableObject() = default;
+
 	DrawableObject(Model* model, Material* material);
 	DrawableObject(Model* model, Material* material, int id);
 	Transform& getTransform();
