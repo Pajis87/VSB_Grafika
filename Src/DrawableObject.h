@@ -6,15 +6,12 @@
 #include "gl_includer.h"
 #include "Model.h"
 #include "Material.h"
-#include "Transform.h"
+#include "SceneObject.h"
 
-class DrawableObject {
+class DrawableObject : public SceneObject {
 public:
-	virtual ~DrawableObject() = default;
-
 	DrawableObject(Model* model, Material* material);
 	DrawableObject(Model* model, Material* material, int id);
-	Transform& getTransform();
 
 	void setMaterial(Material* material);
 	void setCamera(Camera* camera);
@@ -26,7 +23,6 @@ public:
 	int getID();
 
 protected:
-	Transform transform;
 	Material* material;
 	Model* model;
 

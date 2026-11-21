@@ -3,7 +3,7 @@
 #include "MovingSuperman.h"
 
 MovingSuperman::MovingSuperman(Model* model, Material* material, glm::vec3 pointA, glm::vec3 pointB, int id) : DrawableObject(model, material, id), pointA(pointA), pointB(pointB) {
-	this->currentPos = pointA;
+	/*this->currentPos = pointA;
 	this->pointA = pointA;
 	this->pointB = pointB;
 	this->direction = glm::normalize(pointB - pointA);
@@ -16,7 +16,7 @@ MovingSuperman::MovingSuperman(Model* model, Material* material, glm::vec3 point
 	yawRotate = static_cast<Rotate*>(getTransform().add(std::make_unique<Rotate>(yaw, glm::vec3(0.0f, 1.0f, 0.0f))));
 	pitchRotate = static_cast<Rotate*>(getTransform().add(std::make_unique<Rotate>(pitch, glm::vec3(1.0f, 0.0f, 0.0f))));
 
-	getTransform().add(std::make_unique<Rotate>(180.0f, glm::vec3(0.0f, 1.0f, 0.0f)));
+	getTransform().add(std::make_unique<Rotate>(180.0f, glm::vec3(0.0f, 1.0f, 0.0f)));*/
 }
 
 void MovingSuperman::update() {

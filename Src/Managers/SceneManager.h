@@ -3,10 +3,10 @@
 #ifndef SCENE_MANAGER_H
 #define SCENE_MANAGER_H
 
-#include "gl_includer.h"
-#include "Scene.h"
-#include "Managers/ObjectManager.h"
-#include "Managers/CameraManager.h"
+#include "../gl_includer.h"
+#include "../Scene.h"
+#include "ObjectManager.h"
+#include "CameraManager.h"
 
 class SceneManager {
 public:

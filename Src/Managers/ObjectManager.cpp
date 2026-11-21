@@ -1,6 +1,8 @@
 // This file was created by Pavel Brazda - BRA0241
 
 #include "ObjectManager.h"
+
+#include "TriangleSwitched.h"
 #include "../Rotate.h"
 #include "../Translate.h"
 #include "../Scale.h"
@@ -33,7 +35,12 @@ void ObjectManager::setupObjects() {
 		this->materialManager->getMaterial("basic")
 	));
 
-	DrawableObject* texturedPlane = addObject("textured_plane", std::make_unique<DrawableObject>(
+	addObject("triangle_switched", std::make_unique<TriangleSwitched>(
+		this->modelManager->getModel("triangle"),
+		this->materialManager->getMaterial("basic")
+	));
+
+	/*DrawableObject* texturedPlane = addObject("textured_plane", std::make_unique<DrawableObject>(
 		this->modelManager->getModel("textured_plane"),
 		this->materialManager->getMaterial("textured")
 	));
@@ -260,5 +267,5 @@ void ObjectManager::setupObjects() {
 		this->modelManager->getModel("ground"),
 		this->materialManager->getMaterial("textured")
 	));
-	ground->getTransform().add(std::make_unique<Scale>(glm::vec3(2.0f, 2.0f, 2.0f)));
+	ground->getTransform().add(std::make_unique<Scale>(glm::vec3(2.0f, 2.0f, 2.0f)));*/
 }

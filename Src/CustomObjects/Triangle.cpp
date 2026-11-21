@@ -1,12 +1,20 @@
 // This file was created by Pavel Brazda - BRA0241
 
 #include "Triangle.h"
+
+#include "TransformComposite.h"
 #include "../Rotate.h"
 #include "../Translate.h"
 
 Triangle::Triangle(Model* model, Material* material) : DrawableObject(model, material) {
-	getTransform().add(std::make_unique<Translate>(glm::vec3(0.4f, 0.0f, 0.0f)));
-	y_rotate_transform = static_cast<Rotate*>(getTransform().add(std::make_unique<Rotate>(0.0f, glm::vec3(0.0f, 0.0f, 1.0f))));
+	auto* t = new TransformComposite();
+
+	t->add(new Translate(glm::vec3(0.4f, 0.0f, 0.0f)));
+
+	y_rotate_transform = new Rotate(0.0f, glm::vec3(0.0f, 0.0f, 1.0f));
+	t->add(y_rotate_transform);
+
+	this->transform = t;
 }
 
 void Triangle::update() {

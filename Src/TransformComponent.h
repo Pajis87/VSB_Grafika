@@ -7,6 +7,9 @@
 
 class TransformComponent {
 public:
+	TransformComponent() = default;
+	virtual ~TransformComponent() = default;
+
 	virtual glm::mat4 getMatrix() = 0;
 };
 

@@ -13,10 +13,6 @@ DrawableObject::DrawableObject(Model* model, Material* material, int id) {
 	this->id = id;
 }
 
-Transform& DrawableObject::getTransform() {
-	return transform;
-}
-
 void DrawableObject::setMaterial(Material *material) {
 	this->material = material;
 }
@@ -27,7 +23,7 @@ void DrawableObject::setCamera(Camera* camera) {
 }
 
 void DrawableObject::draw() {
-	this->material->getShaderProgram()->setVariable("modelMatrix", transform.getMatrix());
+	this->material->getShaderProgram()->setVariable("modelMatrix", transform->getMatrix());
 
 	this->material->use();
 	model->draw();

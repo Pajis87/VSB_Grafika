@@ -7,10 +7,9 @@
 #include "TransformComponent.h"
 
 class TransformComposite : public TransformComponent {
-private:
-    std::vector<std::unique_ptr<TransformComponent>> transformations;
+    std::vector<TransformComponent*> transformations;
 public:
-    TransformComponent* add(std::unique_ptr<TransformComponent> transform);
+    TransformComponent* add(TransformComponent* transform);
     glm::mat4 getMatrix() override;
 };
 

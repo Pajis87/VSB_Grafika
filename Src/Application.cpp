@@ -201,6 +201,10 @@ void Application::keyCallback(GLFWwindow* window, int key, int scancode, int act
 		sceneManager.setActiveScene("triangle");
 	}
 
+	if (key == GLFW_KEY_2 && action == GLFW_PRESS) {
+		sceneManager.setActiveScene("triangle_switched");
+	}
+
 	if (key == GLFW_KEY_7 && action == GLFW_PRESS) {
 		sceneManager.setActiveScene("forest");
 	}
@@ -314,7 +318,7 @@ void Application::mouseButtonCallback(GLFWwindow* window, int button, int action
 
 				//TODO: ids should be recycled
 				DrawableObject* shrek = objectManager.addObject(name.c_str(), std::make_unique<DrawableObject>(modelManager.getModel("shrek"), materialManager.getMaterial("shrek"), test));
-				shrek->getTransform().add(std::make_unique<Translate>(glm::vec3(pos.x, pos.y, pos.z)));
+				//shrek->getTransform().add(std::make_unique<Translate>(glm::vec3(pos.x, pos.y, pos.z)));
 				sceneManager.getActiveScene()->addObject(shrek);
 				test++;
 			}

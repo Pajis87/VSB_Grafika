@@ -5,7 +5,7 @@
 
 #include "../Scene.h"
 #include "../Subject.h"
-#include "../SceneManager.h"
+#include "Managers/SceneManager.h"
 #include "ObjectManager.h"
 #include "Managers/ModelManager.h"
 #include "Managers/ShaderProgramManager.h"

@@ -2,14 +2,14 @@
 
 #include "TransformComposite.h"
 
-TransformComponent* TransformComposite::add(std::unique_ptr<TransformComponent> transform) {
-    transformations.push_back(std::move(transform));
-    return transformations.back().get();
+TransformComponent* TransformComposite::add(TransformComponent* transform) {
+    transformations.push_back(transform);
+    return transformations.back();
 }
 
 glm::mat4 TransformComposite::getMatrix() {
     glm::mat4 result = glm::mat4(1.0f);
-    for (const std::unique_ptr<TransformComponent>& t : transformations) {
+    for (TransformComponent* t : transformations) {
         result = result * t->getMatrix();
     }
     return result;

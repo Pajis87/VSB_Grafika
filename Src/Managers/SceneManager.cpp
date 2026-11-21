@@ -37,8 +37,10 @@ void SceneManager::setupScenes() {
 	triangle->setActiveCamera(cameraManager->getCamera("main"));
 
 	Scene* triangle_switched = addScene("triangle_switched", std::make_unique<Scene>());
+	triangle_switched->addObject(objectManager->getObject("triangle_switched"));
+	triangle_switched->setActiveCamera(cameraManager->getCamera("main"));
 
-	Scene* spheres = addScene("spheres", std::make_unique<Scene>());
+	/*Scene* spheres = addScene("spheres", std::make_unique<Scene>());
 
 	Scene* forest = addScene("forest", std::make_unique<Scene>());
 	forest->addObject(objectManager->getObject("ground"));
@@ -84,5 +86,5 @@ void SceneManager::setupScenes() {
 	eb408->addObject(objectManager->getObject("sphere2"));
 
 	eb408->skybox = objectManager->getObject("skybox");
-	eb408->setActiveCamera(cameraManager->getCamera("main"));
+	eb408->setActiveCamera(cameraManager->getCamera("main"));*/
 }
