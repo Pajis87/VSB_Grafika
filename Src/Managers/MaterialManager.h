@@ -4,7 +4,7 @@
 #define MATERIAL_MANAGER_H
 
 #include "../gl_includer.h"
-#include "../Material.h"
+#include "../Materials/Material.h"
 #include "ShaderProgramManager.h"
 
 class MaterialManager {

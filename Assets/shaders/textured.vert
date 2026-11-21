@@ -8,10 +8,11 @@ uniform mat4 modelMatrix = mat4(1.0);
 uniform mat4 viewMatrix = mat4(1.0);
 uniform mat4 projectionMatrix = mat4(1.0);
 
-out vec2 uvv;
+uniform float uvScale;
+out vec2 texCoord;
 
 void main()
 {
-    uvv = uv;
+    texCoord = uv * uvScale;
     gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0);
 }

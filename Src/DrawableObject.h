@@ -5,7 +5,7 @@
 
 #include "gl_includer.h"
 #include "Model.h"
-#include "Material.h"
+#include "Materials/Material.h"
 #include "SceneObject.h"
 
 class DrawableObject : public SceneObject {

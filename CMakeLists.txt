@@ -12,8 +12,16 @@ find_package(glm REQUIRED)
 file(GLOB PROJECT_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/Src/CustomObjects/*.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Src/CustomObjects/*.h"
+
     "${CMAKE_CURRENT_SOURCE_DIR}/Src/Managers/*.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Src/Managers/*.h"
+
+    "${CMAKE_CURRENT_SOURCE_DIR}/Src/Materials/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Src/Materials/*.h"
+
+    "${CMAKE_CURRENT_SOURCE_DIR}/Src/Lights/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Src/Lights/*.h"
+
     "${CMAKE_CURRENT_SOURCE_DIR}/Src/*.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Src/*.h"
 )
@@ -25,6 +33,8 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/Src
     ${CMAKE_CURRENT_SOURCE_DIR}/Src/CustomObjects
     ${CMAKE_CURRENT_SOURCE_DIR}/Src/Managers
+    ${CMAKE_CURRENT_SOURCE_DIR}/Src/Materials
+    ${CMAKE_CURRENT_SOURCE_DIR}/Src/Lights
     ${CMAKE_CURRENT_SOURCE_DIR}/libs/
     ${CMAKE_CURRENT_SOURCE_DIR}/libs/glad/include
 )

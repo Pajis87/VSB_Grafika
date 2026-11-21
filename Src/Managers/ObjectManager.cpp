@@ -67,6 +67,13 @@ void ObjectManager::setupObjects() {
 	mainCamera->setTransform(mainCameraTransform);
 	mainCameraTransform->attach(mainCamera);
 
+
+	addObject("skybox", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("skybox"),
+		this->materialManager->getMaterial("skybox")
+	));
+
+
 	addObject("triangle", std::make_unique<Triangle>(
 		this->modelManager->getModel("triangle"),
 		this->materialManager->getMaterial("basic")
@@ -76,6 +83,24 @@ void ObjectManager::setupObjects() {
 		this->modelManager->getModel("triangle"),
 		this->materialManager->getMaterial("basic")
 	));
+
+
+
+
+	DrawableObject* ground = addObject("ground", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("ground"),
+		this->materialManager->getMaterial("ground")
+	));
+	auto *groundTransform  = new TransformComposite();
+	groundTransform->add(new Translate(glm::vec3(0.0f, -1.0f, 0.0f)));
+	groundTransform->add(new Scale(glm::vec3(50.0f, 50.0f, 50.0f)));
+	ground->setTransform(groundTransform);
+
+	addObject("sphere1", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("sphere"),
+		this->materialManager->getMaterial("phong")
+	));
+
 
 	/*DrawableObject* texturedPlane = addObject("textured_plane", std::make_unique<DrawableObject>(
 		this->modelManager->getModel("textured_plane"),
@@ -290,19 +315,9 @@ void ObjectManager::setupObjects() {
 
 
 
-	addObject("skybox", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("skybox"),
-		this->materialManager->getMaterial("skybox")
-	));
 
 
 
 
-
-
-	DrawableObject* ground = addObject("ground", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("ground"),
-		this->materialManager->getMaterial("textured")
-	));
-	ground->getTransform().add(std::make_unique<Scale>(glm::vec3(2.0f, 2.0f, 2.0f)));*/
+	*/
 }

@@ -3,8 +3,8 @@
 out vec4 FragColor;
 uniform sampler2D textureUnitID;
 
-in vec2 uvv;
+in vec2 texCoord;
 
 void main () {
-     FragColor = texture(textureUnitID, uvv);
+     FragColor = texture(textureUnitID, texCoord);
 }

@@ -1,8 +1,8 @@
 // This file was created by Pavel Brazda - BRA0241
 
 #include "MaterialManager.h"
-#include "../TexturedMaterial.h"
-#include "../SkyBoxMaterial.h"
+#include "../Materials/TexturedMaterial.h"
+#include "../Materials/SkyBoxMaterial.h"
 
 MaterialManager::MaterialManager(ShaderProgramManager* shaderProgramManager) {
 	this->shaderProgramManager = shaderProgramManager;
@@ -30,6 +30,7 @@ void MaterialManager::setupMaterials() {
 	addMaterial("whiteboard", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured"), "Assets/textures/whiteboard.png"));
 	addMaterial("table", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured"), "Assets/textures/table.png"));
 	addMaterial("chair", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured"), "Assets/textures/chair.png"));
+	addMaterial("ground", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured_phong"), "Assets/textures/ground.jpg", 30.0f));
 
 	std::vector<std::string> faces = {
 		"Assets/textures/skybox/posx.jpg",

@@ -2,7 +2,9 @@
 
 #include "TexturedMaterial.h"
 
-TexturedMaterial::TexturedMaterial(ShaderProgram* shaderProgram, const char* texturePath) : Material(shaderProgram) {
+TexturedMaterial::TexturedMaterial(ShaderProgram* shaderProgram, const char* texturePath, const float uvScale) : Material(shaderProgram) {
+	this->uvScale = uvScale;
+
 	int text_width, text_height, channels;
 	stbi_set_flip_vertically_on_load(true);
 	unsigned char* data = stbi_load(texturePath, &text_width, &text_height, &channels, 4);
@@ -26,6 +28,7 @@ TexturedMaterial::TexturedMaterial(ShaderProgram* shaderProgram, const char* tex
 }
 
 void TexturedMaterial::use() {
+	this->shaderProgram->setVariable("uvScale", this->uvScale);
 	this->shaderProgram->useShaderProgram();
 
 	glActiveTexture(GL_TEXTURE0);

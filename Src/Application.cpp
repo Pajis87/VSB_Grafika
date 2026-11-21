@@ -5,12 +5,14 @@
 #include "CustomObjects/MovingSuperman.h"
 
 struct GLLight {
-	glm::vec4 position;
-	glm::vec4 diffuse;
-	glm::vec4 specular;
+	glm::vec4 position_type;
+	glm::vec4 direction_intensity;
+	glm::vec4 color;
+	glm::vec4 attenuation;
+	glm::vec4 spotySize;
 };
 
-#define MAX_LIGHTS 4
+#define MAX_LIGHTS 10
 
 int test = 2;
 int last_index = 2;
@@ -89,17 +91,30 @@ void Application::setupManagers() {
 	attach(objectManager.getCamera("main"));
 
 
-	std::vector<GLLight> lights = {
-		{ glm::vec4(-3.0f, 1.0f, 5.0f, 0.0f), glm::vec4(1.0f), glm::vec4(1.0f) },
-		{ glm::vec4(5.0f, -1.0f, -5.0f, 0.0f), glm::vec4(1.0f), glm::vec4(1.0f) }
+	const std::vector<GLLight> lights = {
+		{
+			glm::vec4(-3.0f, 3.0f, 5.0f, 1.0f),
+			glm::vec4(0.0f, 0.0f, 0.0f, 20.0f),
+			glm::vec4(1.0f, 1.0f, 1.0f, 0.0f),
+			glm::vec4(1.0f, 1.0f, 1.0f, 0.0f),
+			glm::vec4(0.0f, 0.0f, 0.0f, 0.0f),
+		},
+		{
+			glm::vec4(5.0f, 2.0f, -5.0f, 1.0f),
+			glm::vec4(0.0f, 0.0f, 0.0f, 20.0f),
+			glm::vec4(1.0f, 0.0f, 0.0f, 0.0f),
+			glm::vec4(1.0f, 1.0f, 1.0f, 0.0f),
+			glm::vec4(0.0f, 0.0f, 0.0f, 0.0f),
+		}
 	};
 
-	int count = (int)lights.size();
+	const int count = static_cast<int>(lights.size());
 
 	GLuint lightUBO;
 	glGenBuffers(1, &lightUBO);
 	glBindBuffer(GL_UNIFORM_BUFFER, lightUBO);
-	glBufferData(GL_UNIFORM_BUFFER, sizeof(GLLight) * MAX_LIGHTS, lights.data(), GL_DYNAMIC_DRAW);
+	glBufferData(GL_UNIFORM_BUFFER, sizeof(GLLight) * MAX_LIGHTS, nullptr, GL_DYNAMIC_DRAW);
+	glBufferSubData(GL_UNIFORM_BUFFER, 0, sizeof(GLLight) * count, lights.data());
 	glBindBufferBase(GL_UNIFORM_BUFFER, 0, lightUBO);
 
 	this->shaderProgramManager.getShaderProgram("phong")->setVariable("numberOfLights", count);
@@ -109,6 +124,19 @@ void Application::setupManagers() {
 
 	GLuint blockIndex = glGetUniformBlockIndex(id, "LightBuffer");
 	glUniformBlockBinding(id, blockIndex, 0);
+
+
+
+	this->shaderProgramManager.getShaderProgram("textured_phong")->setVariable("numberOfLights", count);
+	int id2 = this->shaderProgramManager.getShaderProgram("textured_phong")->shaderProgram;
+	int location2 = glGetUniformLocation(id2, "numberOfLights");
+	glUniform1i(location2, count);
+
+	GLuint blockIndex2 = glGetUniformBlockIndex(id2, "LightBuffer");
+	glUniformBlockBinding(id2, blockIndex2, 0);
+
+
+
 }
 
 

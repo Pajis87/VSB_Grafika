@@ -4,7 +4,7 @@
 #define TRIANGLE_SWITCHED_H
 
 #include "../DrawableObject.h"
-#include "../Material.h"
+#include "../Materials//Material.h"
 #include "../Rotate.h"
 
 class TriangleSwitched : public DrawableObject {

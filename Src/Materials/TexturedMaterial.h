@@ -8,10 +8,11 @@
 
 class TexturedMaterial : public Material {
 public:
-	TexturedMaterial(ShaderProgram* shaderProgram, const char* texturePath);
+	TexturedMaterial(ShaderProgram* shaderProgram, const char* texturePath, float uvScale = 1.0f);
 	void use() override;
 private:
 	GLuint textureID = 0;
+	float uvScale;
 };
 
 #endif

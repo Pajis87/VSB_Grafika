@@ -39,14 +39,15 @@ void SceneManager::setupScenes() {
 	triangle_switched->addObject(objectManager->getObject("triangle_switched"));
 	triangle_switched->setActiveCamera(objectManager->getCamera("main"));
 
-	/*Scene* spheres = addScene("spheres", std::make_unique<Scene>());
+	/*Scene* spheres = addScene("spheres", std::make_unique<Scene>());*/
 
 	Scene* forest = addScene("forest", std::make_unique<Scene>());
 	forest->addObject(objectManager->getObject("ground"));
+	forest->addObject(objectManager->getObject("sphere1"));
 	forest->skybox = objectManager->getObject("skybox");
-	forest->setActiveCamera(cameraManager->getCamera("main"));
+	forest->setActiveCamera(objectManager->getCamera("main"));
 
-	Scene* solar_system = addScene("solar_system", std::make_unique<Scene>());
+	/*Scene* solar_system = addScene("solar_system", std::make_unique<Scene>());
 
 	Scene* clock = addScene("clock", std::make_unique<Scene>());
 
