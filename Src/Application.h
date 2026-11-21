@@ -10,7 +10,6 @@
 #include "Managers/ModelManager.h"
 #include "Managers/ShaderProgramManager.h"
 #include "Managers/MaterialManager.h"
-#include "Managers/CameraManager.h"
 
 class Application: public Subject {
 public:
@@ -54,7 +53,6 @@ private:
 	ModelManager modelManager;
 	ShaderProgramManager shaderProgramManager;
 	MaterialManager materialManager;
-	CameraManager cameraManager;
 };
 
 #endif

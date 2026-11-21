@@ -9,3 +9,6 @@ TransformComponent* SceneObject::getTransform() {
 void SceneObject::setTransform(TransformComponent* transform) {
     this->transform = transform;
 }
+
+void SceneObject::start() {}
+void SceneObject::update() {}

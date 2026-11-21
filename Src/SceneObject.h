@@ -5,14 +5,21 @@
 
 
 #include "TransformComponent.h"
+#include "NoTransform.h"
 
 class SceneObject {
 public:
     virtual ~SceneObject() = default;
+
     TransformComponent* getTransform();
     void setTransform(TransformComponent*);
+
+    virtual void start();
+    virtual void update();
 protected:
-    TransformComponent *transform = nullptr;
+    TransformComponent *transform = &no_transform;
+private:
+    inline static NoTransform no_transform{};
 };
 
 #endif

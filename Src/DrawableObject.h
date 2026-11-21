@@ -17,11 +17,7 @@ public:
 	void setCamera(Camera* camera);
 
 	void draw();
-	virtual void start();
-	virtual void update();
-
 	int getID();
-
 protected:
 	Material* material;
 	Model* model;

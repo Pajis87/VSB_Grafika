@@ -2,9 +2,8 @@
 
 #include "SceneManager.h"
 
-SceneManager::SceneManager(ObjectManager* objectManager, CameraManager* cameraManager) {
+SceneManager::SceneManager(ObjectManager* objectManager) {
 	this->objectManager = objectManager;
-	this->cameraManager = cameraManager;
 	this->activeScene = nullptr;
 }
 
@@ -34,11 +33,11 @@ Scene* SceneManager::addScene(const std::string& name, std::unique_ptr<Scene> sc
 void SceneManager::setupScenes() {
 	Scene* triangle = addScene("triangle", std::make_unique<Scene>());
 	triangle->addObject(objectManager->getObject("triangle"));
-	triangle->setActiveCamera(cameraManager->getCamera("main"));
+	triangle->setActiveCamera(objectManager->getCamera("main"));
 
 	Scene* triangle_switched = addScene("triangle_switched", std::make_unique<Scene>());
 	triangle_switched->addObject(objectManager->getObject("triangle_switched"));
-	triangle_switched->setActiveCamera(cameraManager->getCamera("main"));
+	triangle_switched->setActiveCamera(objectManager->getCamera("main"));
 
 	/*Scene* spheres = addScene("spheres", std::make_unique<Scene>());
 

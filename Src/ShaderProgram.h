@@ -16,7 +16,7 @@ public:
 	void useShaderProgram();
 	void setCamera(Camera* camera);
 
-	void update() override;
+	void updateObserver() override;
 	GLuint shaderProgram; // TODO: move back to private
 private:
 	Camera* camera;

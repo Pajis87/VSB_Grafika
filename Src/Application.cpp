@@ -4,7 +4,7 @@
 #include "../Translate.h"
 #include "CustomObjects/MovingSuperman.h"
 
-struct Light {
+struct GLLight {
 	glm::vec4 position;
 	glm::vec4 diffuse;
 	glm::vec4 specular;
@@ -31,12 +31,11 @@ Application* Application::getInstance() {
 Application::Application() {
 	this->window = nullptr;
 
-	this->cameraManager = CameraManager();
 	this->modelManager = ModelManager();
 	this->shaderProgramManager = ShaderProgramManager();
 	this->materialManager = MaterialManager(&this->shaderProgramManager);
 	this->objectManager = ObjectManager(&this->modelManager, &this->materialManager);
-	this->sceneManager = SceneManager(&this->objectManager, &this->cameraManager);
+	this->sceneManager = SceneManager(&this->objectManager);
 }
 
 int Application::init(int width, int height, const char* title) {
@@ -81,17 +80,16 @@ int Application::init(int width, int height, const char* title) {
 }
 
 void Application::setupManagers() {
-	cameraManager.setupCameras();
 	modelManager.setupModels();
 	shaderProgramManager.setupShaderPrograms();
 	materialManager.setupMaterials();
 	objectManager.setupObjects();
 	sceneManager.setupScenes();
 
-	attach(cameraManager.getCamera("main"));
+	attach(objectManager.getCamera("main"));
 
 
-	std::vector<Light> lights = {
+	std::vector<GLLight> lights = {
 		{ glm::vec4(-3.0f, 1.0f, 5.0f, 0.0f), glm::vec4(1.0f), glm::vec4(1.0f) },
 		{ glm::vec4(5.0f, -1.0f, -5.0f, 0.0f), glm::vec4(1.0f), glm::vec4(1.0f) }
 	};
@@ -101,7 +99,7 @@ void Application::setupManagers() {
 	GLuint lightUBO;
 	glGenBuffers(1, &lightUBO);
 	glBindBuffer(GL_UNIFORM_BUFFER, lightUBO);
-	glBufferData(GL_UNIFORM_BUFFER, sizeof(Light) * MAX_LIGHTS, lights.data(), GL_DYNAMIC_DRAW);
+	glBufferData(GL_UNIFORM_BUFFER, sizeof(GLLight) * MAX_LIGHTS, lights.data(), GL_DYNAMIC_DRAW);
 	glBindBufferBase(GL_UNIFORM_BUFFER, 0, lightUBO);
 
 	this->shaderProgramManager.getShaderProgram("phong")->setVariable("numberOfLights", count);
@@ -153,12 +151,22 @@ void Application::run() {
 	while (this->running()) {
 		this->startFrame();
 
-		if (forwardSpeed != 0.0) {
-			cameraManager.getCamera("main")->moveForward(glm::vec3(0.0, 0.0, forwardSpeed));
+		auto* transform = objectManager.getCamera("main")->getTransform();
+		glm::mat4 mat = transform->getMatrix();
+
+		glm::vec3 forward = -glm::normalize(glm::vec3(mat[2]));
+		forward.y = 0.0f;
+		glm::vec3 right   =  glm::normalize(glm::vec3(mat[0]));
+
+		transform->modifyTranslate(0, forward * forwardSpeed, true);
+		transform->modifyTranslate(0, right * rightSpeed, true);
+
+		/*if (forwardSpeed != 0.0) {
+			objectManager.getCamera("main")->getTransform()->modifyTranslate(0, glm::vec3(0.0, 0.0, -forwardSpeed), true);
 		}
 		if (rightSpeed != 0.0) {
-			cameraManager.getCamera("main")->moveForward(glm::vec3(rightSpeed, 0.0, 0.0));
-		}
+			objectManager.getCamera("main")->getTransform()->modifyTranslate(0, glm::vec3(rightSpeed, 0.0, 0.0), true);
+		}*/
 
 		this->endFrame();
 	}
@@ -295,10 +303,10 @@ void Application::mouseButtonCallback(GLFWwindow* window, int button, int action
 					else {
 						objectManager.getObject(last)->setMaterial(materialManager.getMaterial("shrek"));
 					}
-					objectManager.getObject(last)->setCamera(cameraManager.getCamera("main"));
+					objectManager.getObject(last)->setCamera(objectManager.getCamera("main"));
 				}
 				objectManager.getObject(name)->setMaterial(materialManager.getMaterial("selected"));
-				objectManager.getObject(name)->setCamera(cameraManager.getCamera("main"));
+				objectManager.getObject(name)->setCamera(objectManager.getCamera("main"));
 				last = name;
 				last_index = index;
 			}
@@ -350,11 +358,12 @@ void Application::mouseButtonCallback(GLFWwindow* window, int button, int action
 }
 
 void Application::cursorPositionCallback(GLFWwindow* window, double xpos, double ypos) {
-	float offsetX = lastCursorX - xpos;
-	float offsetY = lastCursorY - ypos;
+	const float offsetX = lastCursorX - xpos;
+	const float offsetY = lastCursorY - ypos;
 
 	if (rightMouseButtonDown) {
-		cameraManager.getCamera("main")->addRotationOffset(glm::vec3(-offsetY * 0.1f, offsetX * 0.1f, 0.0f));
+		objectManager.getCamera("main")->getTransform()->modifyRotate(1, offsetX * 0.1f, true);
+		objectManager.getCamera("main")->getTransform()->modifyRotate(2, offsetY * 0.1f, true);
 	}
 
 	lastCursorX = xpos;

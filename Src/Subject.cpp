@@ -19,6 +19,6 @@ void Subject::detach(Observer* observer) {
 
 void Subject::notify() {
 	for (Observer* observer : this->observers) {
-		observer->update();
+		observer->updateObserver();
 	}
 }

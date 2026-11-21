@@ -10,7 +10,8 @@ class Translate : public TransformComponent {
 public:
     Translate(const glm::vec3& offset);
     glm::mat4 getMatrix() override;
-    void setTranslation(const glm::vec3& offset);
+
+    void modifyTranslate(glm::vec3 translation, bool offset) override;
 private:
     glm::vec3 translation;
 };

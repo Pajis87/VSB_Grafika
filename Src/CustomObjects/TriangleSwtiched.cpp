@@ -18,5 +18,5 @@ TriangleSwitched::TriangleSwitched(Model* model, Material* material) : DrawableO
 
 void TriangleSwitched::update() {
 	y_rotation_angle += 0.5f;
-	y_rotation_transform->setAngle(y_rotation_angle);
+	y_rotation_transform->modifyRotate(y_rotation_angle, false);
 }

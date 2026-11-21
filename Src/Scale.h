@@ -9,8 +9,9 @@
 class Scale : public TransformComponent {
 public:
     Scale(const glm::vec3& factors);
-    void setFactors(const glm::vec3& factors);
     glm::mat4 getMatrix() override;
+
+    void modifyScale(glm::vec3 factors, bool offset) override;
 private:
     glm::vec3 factors;
 };

@@ -33,7 +33,3 @@ void DrawableObject::draw() {
 int DrawableObject::getID() {
 	return this->id;
 }
-
-
-void DrawableObject::start() {}
-void DrawableObject::update() {}

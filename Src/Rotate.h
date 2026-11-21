@@ -9,8 +9,9 @@
 class Rotate : public TransformComponent {
 public:
     Rotate(float angle, const glm::vec3& axis);
-    void setAngle(float angle);
     glm::mat4 getMatrix() override;
+
+    void modifyRotate(float angle, bool offset) override;
 private:
     float angleDegrees;
     glm::vec3 axis;

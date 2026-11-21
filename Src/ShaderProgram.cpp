@@ -60,10 +60,10 @@ void ShaderProgram::useShaderProgram() {
 void ShaderProgram::setCamera(Camera* camera) {
 	this->camera = camera;
 	camera->attach(this);
-	update();
+	updateObserver();
 }
 
-void ShaderProgram::update() {
+void ShaderProgram::updateObserver() {
 	setVariable("viewMatrix", camera->getViewMatrix());
 	setVariable("projectionMatrix", camera->getProjectionMatrix());
 	setVariable("cameraPosition", camera->getPosition());

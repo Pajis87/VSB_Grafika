@@ -4,21 +4,23 @@
 #include "Application.h"
 
 
-glm::mat4 Camera::getViewMatrix() {
+glm::mat4 Camera::getViewMatrix() const {
+	const glm::vec3 target = -glm::normalize(glm::vec3(transform->getMatrix()[2]));
+	const glm::vec3 position = getPosition();
 	return glm::lookAt(position, position + target, up);
 }
 
-glm::mat4 Camera::getProjectionMatrix() {
-	return glm::perspective(glm::radians(60.0f), Application::getInstance()->windowAspect, 0.1f, 100.0f);
+glm::mat4 Camera::getProjectionMatrix() const {
+	return glm::perspective(glm::radians(fov), Application::getInstance()->windowAspect, 0.1f, 100.0f);
 }
 
 
-glm::vec3 Camera::getPosition() {
-	return position;
+glm::vec3 Camera::getPosition() const {
+	return glm::vec3(transform->getMatrix()[3]);
 }
 
-
-glm::vec3 Camera::getRotation() {
+/*
+glm::vec3 Camera::getRotation() const {
 	float rotX = glm::degrees(acos(target.y));
 	float rotY = glm::degrees(atan2(-target.z, target.x));
 
@@ -29,10 +31,6 @@ glm::vec3 Camera::getRotation() {
 }
 
 
-void Camera::setPosition(glm::vec3 position) {
-	this->position = position;
-	notify();
-}
 
 void Camera::setRotation(glm::vec3 rotation) {
 	rotation.x = std::clamp(rotation.x, 10.0f, 170.0f);
@@ -48,7 +46,7 @@ void Camera::moveForward(glm::vec3 offset) {
 	glm::vec3 front = glm::vec3(target.x, 0.0f, target.z);
 	glm::vec3 right = glm::cross(front, glm::vec3(0.0f, 1.0f, 0.0f));
 
-	glm::vec3 newPosition = position + (front * offset.z) + (right * offset.x);
+	glm::vec3 newPosition = getPosition() + (front * offset.z) + (right * offset.x);
 
 	setPosition(newPosition);
 }
@@ -56,8 +54,8 @@ void Camera::moveForward(glm::vec3 offset) {
 void Camera::addRotationOffset(glm::vec3 offset) {
 	setRotation(getRotation() + offset);
 }
+*/
 
-
-void Camera::update() {
+void Camera::updateObserver() {
 	notify();
 }

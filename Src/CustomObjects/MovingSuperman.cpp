@@ -20,7 +20,7 @@ MovingSuperman::MovingSuperman(Model* model, Material* material, glm::vec3 point
 }
 
 void MovingSuperman::update() {
-    bool turned = false;
+    /*bool turned = false;
 
     if (glm::distance(currentPos, pointB) < 0.01f) {
         direction = glm::normalize(pointA - pointB);
@@ -39,5 +39,5 @@ void MovingSuperman::update() {
     }
 
     currentPos += direction * 0.02f;
-    translate->setTranslation(currentPos);
+    translate->setTranslation(currentPos);*/
 }

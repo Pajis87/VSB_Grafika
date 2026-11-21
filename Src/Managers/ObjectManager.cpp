@@ -2,6 +2,7 @@
 
 #include "ObjectManager.h"
 
+#include "TransformComposite.h"
 #include "TriangleSwitched.h"
 #include "../Rotate.h"
 #include "../Translate.h"
@@ -23,13 +24,49 @@ DrawableObject* ObjectManager::getObject(const std::string& name) {
 	throw std::invalid_argument("Trying to reference DrawableObject that does not exist. Called getObject with invalid name.");
 }
 
+Camera* ObjectManager::getCamera(const std::string& name) {
+	auto it = this->cameras.find(name);
+	if (it != this->cameras.end()) {
+		return it->second.get();
+	}
+	throw std::invalid_argument("Trying to reference Camera that does not exist. Called getCamera with invalid name.");
+}
+
+Light* ObjectManager::getLight(const std::string& name) {
+	auto it = this->lights.find(name);
+	if (it != this->lights.end()) {
+		return it->second.get();
+	}
+	throw std::invalid_argument("Trying to reference Light that does not exist. Called getLight with invalid name.");
+}
+
+
 DrawableObject* ObjectManager::addObject(const std::string& name, std::unique_ptr<DrawableObject> object) {
 	this->objects[name] = std::move(object);
 	return this->objects[name].get();
 }
 
+Camera* ObjectManager::addCamera(const std::string& name, std::unique_ptr<Camera> camera) {
+	this->cameras[name] = std::move(camera);
+	return this->cameras[name].get();
+}
+
+Light* ObjectManager::addLight(const std::string& name, std::unique_ptr<Light> light) {
+	this->lights[name] = std::move(light);
+	return this->lights[name].get();
+}
+
 
 void ObjectManager::setupObjects() {
+	auto* mainCameraTransform = new TransformComposite();
+	mainCameraTransform->add(new Translate(glm::vec3(0.0f, 0.0f, 1.0f)));
+	mainCameraTransform->add(new Rotate(0.0f, glm::vec3(0.0f, 1.0f, 0.0f)));
+	mainCameraTransform->add(new Rotate(0.0f, glm::vec3(1.0f, 0.0f, 0.0f)));
+
+	Camera* mainCamera = addCamera("main", std::make_unique<Camera>());
+	mainCamera->setTransform(mainCameraTransform);
+	mainCameraTransform->attach(mainCamera);
+
 	addObject("triangle", std::make_unique<Triangle>(
 		this->modelManager->getModel("triangle"),
 		this->materialManager->getMaterial("basic")

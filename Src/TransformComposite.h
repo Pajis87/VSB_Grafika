@@ -11,6 +11,10 @@ class TransformComposite : public TransformComponent {
 public:
     TransformComponent* add(TransformComponent* transform);
     glm::mat4 getMatrix() override;
+
+    void modifyTranslate(int index, glm::vec3 translation, bool offset) override;
+    void modifyRotate(int index, float angle, bool offset) override;
+    void modifyScale(int index, glm::vec3 factors, bool offset) override;
 };
 
 #endif

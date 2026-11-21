@@ -5,27 +5,19 @@
 
 #include "../gl_includer.h"
 #include "Observer.h"
+#include "SceneObject.h"
 #include "../Subject.h"
 
-class Camera: public Observer, public Subject {
+class Camera: public Observer, public Subject, public SceneObject {
 public:
-	glm::mat4 getViewMatrix();
-	glm::mat4 getProjectionMatrix();
+	glm::mat4 getViewMatrix() const;
+	glm::mat4 getProjectionMatrix() const;
+	glm::vec3 getPosition() const;
 
-	glm::vec3 getPosition();
-	glm::vec3 getRotation();
-
-	void setPosition(glm::vec3 position);
-	void setRotation(glm::vec3 rotation);
-
-	void moveForward(glm::vec3 offset);
-	void addRotationOffset(glm::vec3 offset);
-
-	void update() override;
+	void updateObserver() override;
 private:
-	glm::vec3 position = glm::vec3(0.0f, 0.0f, 2.0f);
-	glm::vec3 target = glm::vec3(0.0f, 0.0f, -1.0f);
 	glm::vec3 up = glm::vec3(0.0f, 1.0f, 0.0f);
+	float fov = 60.0f;
 };
 
 #endif

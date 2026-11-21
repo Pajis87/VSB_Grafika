@@ -15,9 +15,10 @@ Triangle::Triangle(Model* model, Material* material) : DrawableObject(model, mat
 	t->add(y_rotate_transform);
 
 	this->transform = t;
+
 }
 
 void Triangle::update() {
 	y_rotate_angle += 0.5f;
-	y_rotate_transform->setAngle(y_rotate_angle);
+	y_rotate_transform->modifyRotate(y_rotate_angle, false);
 }
