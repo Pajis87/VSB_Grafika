@@ -3,7 +3,7 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 
-#include "../gl_includer.h"
+#include "../includer.h"
 #include "Observer.h"
 #include "SceneObject.h"
 #include "../Subject.h"

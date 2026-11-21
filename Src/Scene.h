@@ -3,32 +3,44 @@
 #ifndef SCENE_H
 #define SCENE_H
 
-#include "gl_includer.h"
+#include "includer.h"
 #include "DrawableObject.h"
 #include "Camera.h"
+#include "Light.h"
 
-class Scene {
+class Scene : public Observer {
 public:
 	Scene();
 
 	DrawableObject* skybox = nullptr;
 
 	void addObject(DrawableObject* object);
-	void removeObject(DrawableObject* object);
-	void addCamera(Camera* object);
+	void removeObject(DrawableObject* camera);
+	void addCamera(Camera* camera);
+	void addLight(Light* light);
 
 	Camera* getActiveCamera();
 	void setActiveCamera(Camera* camera);
 
 	void updateGameObjects();
 
+	void updateLights(bool start = false);
+
 	void startGameObjects();
 	void draw();
 	void draw_skybox();
+
+	void updateObserver() override;
 private:
 	Camera* activeCamera = nullptr;
 	std::vector<DrawableObject*> objects = std::vector<DrawableObject*>();
 	std::vector<Camera*> cameras = std::vector<Camera*>();
+	std::vector<Light*> lights = std::vector<Light*>();
+	GLuint lightsUbo;
+	std::array<GLLight, MAX_LIGHTS> gpuBuffer{};
+	bool lightsChanged = false;
+
+	std::vector<ShaderProgram*> shaderPrograms = std::vector<ShaderProgram*>();
 };
 
 #endif

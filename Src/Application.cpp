@@ -4,15 +4,6 @@
 #include "../Translate.h"
 #include "CustomObjects/MovingSuperman.h"
 
-struct GLLight {
-	glm::vec4 position_type;
-	glm::vec4 direction_intensity;
-	glm::vec4 color;
-	glm::vec4 attenuation;
-	glm::vec4 spotySize;
-};
-
-#define MAX_LIGHTS 10
 
 int test = 2;
 int last_index = 2;
@@ -91,7 +82,7 @@ void Application::setupManagers() {
 	attach(objectManager.getCamera("main"));
 
 
-	const std::vector<GLLight> lights = {
+	/*const std::vector<GLLight> lights = {
 		{
 			glm::vec4(-3.0f, 3.0f, 5.0f, 1.0f),
 			glm::vec4(0.0f, 0.0f, 0.0f, 20.0f),
@@ -133,7 +124,7 @@ void Application::setupManagers() {
 	glUniform1i(location2, count);
 
 	GLuint blockIndex2 = glGetUniformBlockIndex(id2, "LightBuffer");
-	glUniformBlockBinding(id2, blockIndex2, 0);
+	glUniformBlockBinding(id2, blockIndex2, 0);*/
 
 
 

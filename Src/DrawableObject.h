@@ -3,7 +3,7 @@
 #ifndef GAME_OBJECT_H
 #define GAME_OBJECT_H
 
-#include "gl_includer.h"
+#include "includer.h"
 #include "Model.h"
 #include "Materials/Material.h"
 #include "SceneObject.h"
@@ -13,13 +13,13 @@ public:
 	DrawableObject(Model* model, Material* material);
 	DrawableObject(Model* model, Material* material, int id);
 
-	void setMaterial(Material* material);
+	void setMaterial(Material* material); // TODO: I can just use the public attribute, no need for this method
 	void setCamera(Camera* camera);
 
 	void draw();
 	int getID();
-protected:
 	Material* material;
+protected:
 	Model* model;
 
 	int id = -1;

@@ -3,8 +3,8 @@
 #ifndef OBJECT_MANAGER_H
 #define OBJECT_MANAGER_H
 
-#include "Light.h"
-#include "../gl_includer.h"
+#include "../Light.h"
+#include "../includer.h"
 #include "ModelManager.h"
 #include "MaterialManager.h"
 #include "../DrawableObject.h"
@@ -22,6 +22,7 @@ public:
 
 	Light* getLight(const std::string& name);
 	Light* addLight(const std::string& name, std::unique_ptr<Light> light);
+
 
 	void setupObjects();
 private:

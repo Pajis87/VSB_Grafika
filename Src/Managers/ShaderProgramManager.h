@@ -3,7 +3,7 @@
 #ifndef SHADER_PROGRAM_MANAGER_H
 #define SHADER_PROGRAM_MANAGER_H
 
-#include "../gl_includer.h"
+#include "../includer.h"
 #include "../ShaderProgram.h"
 
 class ShaderProgramManager {

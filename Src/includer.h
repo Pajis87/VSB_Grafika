@@ -27,4 +27,6 @@
 
 #include <stb_image.h>
 
+#include "config.h"
+
 #endif

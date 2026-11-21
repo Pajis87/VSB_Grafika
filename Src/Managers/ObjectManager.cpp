@@ -57,6 +57,8 @@ Light* ObjectManager::addLight(const std::string& name, std::unique_ptr<Light> l
 }
 
 
+
+
 void ObjectManager::setupObjects() {
 	auto* mainCameraTransform = new TransformComposite();
 	mainCameraTransform->add(new Translate(glm::vec3(0.0f, 0.0f, 1.0f)));
@@ -66,6 +68,17 @@ void ObjectManager::setupObjects() {
 	Camera* mainCamera = addCamera("main", std::make_unique<Camera>());
 	mainCamera->setTransform(mainCameraTransform);
 	mainCameraTransform->attach(mainCamera);
+
+	Light* flashlight = addLight("flashlight", std::make_unique<Light>(SPOT, 2.0));
+	flashlight->spotSize = glm::vec2(10.0f, 25.0f);
+	flashlight->setTransform(mainCameraTransform);
+
+
+	Light* light = addLight("light", std::make_unique<Light>(POINT, glm::vec3(1.0f, 0.8f, 0.0f)));
+	auto* lightTransform = new TransformComposite();
+	lightTransform->add(new Translate(glm::vec3(0.0f, 1.0f, 1.0f)));
+	lightTransform->add(new Rotate(15.0f, glm::vec3(0.0f, 1.0f, 1.0f)));
+	light->setTransform(lightTransform);
 
 
 	addObject("skybox", std::make_unique<DrawableObject>(
@@ -96,10 +109,13 @@ void ObjectManager::setupObjects() {
 	groundTransform->add(new Scale(glm::vec3(50.0f, 50.0f, 50.0f)));
 	ground->setTransform(groundTransform);
 
-	addObject("sphere1", std::make_unique<DrawableObject>(
+	DrawableObject* sphere1 = addObject("sphere1", std::make_unique<DrawableObject>(
 		this->modelManager->getModel("sphere"),
 		this->materialManager->getMaterial("phong")
 	));
+	auto* sphereTransform = new TransformComposite();
+	sphereTransform->add(new Translate(glm::vec3(3.0f, 0.0f, 0.0f)));
+	sphere1->setTransform(sphereTransform);
 
 
 	/*DrawableObject* texturedPlane = addObject("textured_plane", std::make_unique<DrawableObject>(

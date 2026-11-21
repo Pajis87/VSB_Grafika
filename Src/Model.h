@@ -3,7 +3,7 @@
 #ifndef MODEL_H
 #define MODEL_H
 
-#include "../gl_includer.h"
+#include "../includer.h"
 
 class Model {
 public:

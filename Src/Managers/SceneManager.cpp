@@ -9,6 +9,8 @@ SceneManager::SceneManager(ObjectManager* objectManager) {
 
 void SceneManager::setActiveScene(const std::string& name) {
 	this->activeScene = getScene(name);
+	this->activeScene->updateLights(true);
+
 	std::cout << name << " set as an active scene" << std::endl;
 }
 
@@ -44,6 +46,13 @@ void SceneManager::setupScenes() {
 	Scene* forest = addScene("forest", std::make_unique<Scene>());
 	forest->addObject(objectManager->getObject("ground"));
 	forest->addObject(objectManager->getObject("sphere1"));
+
+	forest->addLight(objectManager->getLight("flashlight")); // TODO: extract to variable
+	objectManager->getLight("flashlight")->getTransform()->attach(objectManager->getLight("flashlight"));
+	objectManager->getLight("flashlight")->attach(forest);
+	forest->addLight(objectManager->getLight("light"));
+	objectManager->getLight("light")->getTransform()->attach(forest);
+
 	forest->skybox = objectManager->getObject("skybox");
 	forest->setActiveCamera(objectManager->getCamera("main"));
 
