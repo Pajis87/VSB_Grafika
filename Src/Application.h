@@ -3,14 +3,14 @@
 #ifndef EASY_GL_H
 #define EASY_GL_H
 
-#include "Scene.h"
-#include "Subject.h"
-#include "SceneManager.h"
+#include "../Scene.h"
+#include "../Subject.h"
+#include "../SceneManager.h"
 #include "ObjectManager.h"
-#include "ModelManager.h"
-#include "ShaderProgramManager.h"
-#include "MaterialManager.h"
-#include "CameraManager.h"
+#include "Managers/ModelManager.h"
+#include "Managers/ShaderProgramManager.h"
+#include "Managers/MaterialManager.h"
+#include "Managers/CameraManager.h"
 
 class Application: public Subject {
 public:

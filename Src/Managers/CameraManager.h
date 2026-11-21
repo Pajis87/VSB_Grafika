@@ -3,7 +3,7 @@
 #ifndef CAMERA_MANAGER_H
 #define CAMERA_MANAGER_H
 
-#include "gl_includer.h"
+#include "../gl_includer.h"
 #include "Camera.h"
 
 class CameraManager {

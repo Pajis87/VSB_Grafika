@@ -3,8 +3,8 @@
 #ifndef MATERIAL_MANAGER_H
 #define MATERIAL_MANAGER_H
 
-#include "gl_includer.h"
-#include "Material.h"
+#include "../gl_includer.h"
+#include "../Material.h"
 #include "ShaderProgramManager.h"
 
 class MaterialManager {

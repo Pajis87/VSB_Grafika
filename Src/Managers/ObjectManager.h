@@ -3,10 +3,10 @@
 #ifndef OBJECT_MANAGER_H
 #define OBJECT_MANAGER_H
 
-#include "gl_includer.h"
+#include "../gl_includer.h"
 #include "ModelManager.h"
 #include "MaterialManager.h"
-#include "DrawableObject.h"
+#include "../DrawableObject.h"
 
 class ObjectManager {
 public:

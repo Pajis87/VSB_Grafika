@@ -3,8 +3,8 @@
 #ifndef MATERIAL_H
 #define MATERIAL_H
 
-#include "gl_includer.h"
-#include "ShaderProgram.h"
+#include "../gl_includer.h"
+#include "../ShaderProgram.h"
 
 class Material {
 public:

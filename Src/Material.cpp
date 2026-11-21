@@ -1,7 +1,7 @@
 // This file was created by Pavel Brazda - BRA0241
 
 
-#include "Material.h"
+#include "../Material.h"
 
 
 Material::Material(ShaderProgram* shaderProgram) {

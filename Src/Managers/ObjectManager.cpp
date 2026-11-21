@@ -1,11 +1,11 @@
 // This file was created by Pavel Brazda - BRA0241
 
 #include "ObjectManager.h"
-#include "Rotate.h"
-#include "Translate.h"
-#include "Scale.h"
+#include "../Rotate.h"
+#include "../Translate.h"
+#include "../Scale.h"
 
-#include "CustomObjects/Triangle.h"
+#include "../CustomObjects/Triangle.h"
 //#include "CustomObjects/TriangleSwiched.h"
 
 ObjectManager::ObjectManager(ModelManager* modelManager, MaterialManager* materialManager) {

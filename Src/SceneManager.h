@@ -5,8 +5,8 @@
 
 #include "gl_includer.h"
 #include "Scene.h"
-#include "ObjectManager.h"
-#include "CameraManager.h"
+#include "Managers/ObjectManager.h"
+#include "Managers/CameraManager.h"
 
 class SceneManager {
 public:

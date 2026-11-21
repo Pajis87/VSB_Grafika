@@ -3,8 +3,8 @@
 #ifndef MODEL_MANAGER_H
 #define MODEL_MANAGER_H
 
-#include "gl_includer.h"
-#include "Model.h"
+#include "../gl_includer.h"
+#include "../Model.h"
 
 class ModelManager {
 public:

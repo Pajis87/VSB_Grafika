@@ -1,8 +1,8 @@
 // This file was created by Pavel Brazda - BRA0241
 
 #include "MaterialManager.h"
-#include "TexturedMaterial.h"
-#include "SkyBoxMaterial.h"
+#include "../TexturedMaterial.h"
+#include "../SkyBoxMaterial.h"
 
 MaterialManager::MaterialManager(ShaderProgramManager* shaderProgramManager) {
 	this->shaderProgramManager = shaderProgramManager;
