@@ -1,5 +1,5 @@
 #version 330 core
-#define MAX_LIGHTS 10
+#define MAX_LIGHTS 20
 
 in vec3 worldPos;
 in vec3 worldNorm;
@@ -77,7 +77,7 @@ void main() {
         totalSpecular += spec * lightColor * attenuation;
     }
 
-    vec3 ambient = vec3(0.01);
+    vec3 ambient = vec3(0.02);
     vec3 result = (ambient + totalDiffuse * 0.7) * texColor.rgb + (totalSpecular * 0.5);
     FragColor = vec4(result, 1.0);
 }

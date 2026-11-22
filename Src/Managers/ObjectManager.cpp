@@ -3,6 +3,7 @@
 #include "ObjectManager.h"
 
 #include "Firefly.h"
+#include "Reflector.h"
 #include "TransformComposite.h"
 #include "TriangleSwitched.h"
 #include "../Rotate.h"
@@ -10,7 +11,6 @@
 #include "../Scale.h"
 
 #include "../CustomObjects/Triangle.h"
-//#include "CustomObjects/TriangleSwiched.h"
 
 ObjectManager::ObjectManager(ModelManager* modelManager, MaterialManager* materialManager) {
 	this->modelManager = modelManager;
@@ -62,7 +62,7 @@ Light* ObjectManager::addLight(const std::string& name, std::unique_ptr<Light> l
 
 void ObjectManager::setupObjects() {
 	auto* mainCameraTransform = new TransformComposite();
-	mainCameraTransform->add(new Translate(glm::vec3(0.0f, 1.0f, 0.0f)));
+	mainCameraTransform->add(new Translate(glm::vec3(0.0f, 1.5f, 0.0f)));
 	mainCameraTransform->add(new Rotate(0.0f, glm::vec3(0.0f, 1.0f, 0.0f)));
 	mainCameraTransform->add(new Rotate(0.0f, glm::vec3(1.0f, 0.0f, 0.0f)));
 
@@ -75,8 +75,11 @@ void ObjectManager::setupObjects() {
 	flashlight->spotSize = glm::vec2(10.0f, 25.0f);
 	flashlight->setTransform(mainCameraTransform);
 
-	Light * sun = addLight("sun", std::make_unique<Light>(DIRECTIONAL));
-	sun->setTransform(new Rotate(-60, glm::vec3(1.0f, 0.0f, 0.0f)));
+	Light * sun = addLight("sun", std::make_unique<Light>(DIRECTIONAL, 0.6f));
+	sun->setTransform(new Rotate(-120, glm::vec3(1.0f, 0.0f, 0.0f)));
+
+	Light * sun2 = addLight("sun2", std::make_unique<Light>(DIRECTIONAL, 0.6f));
+	sun2->setTransform(new Rotate(80, glm::vec3(1.0f, 0.0f, 0.5f)));
 
 	for (int i = 0; i < 9; i++) {
 		Firefly* firefly = dynamic_cast<Firefly*>(addObject("firefly" + std::to_string(i), std::make_unique<Firefly>(
@@ -131,8 +134,12 @@ void ObjectManager::setupObjects() {
 
 	// Trees
 	for (int i = 0; i < 500; i++) {
-		float tree_randomX = (rand() % 10000 - 5000) / 100.0f;
-		float tree_randomZ = (rand() % 10000 - 5000) / 100.0f;
+		float tree_randomX, tree_randomZ;
+		const float holeHalfSize = 10.0f;
+		do {
+			tree_randomX = (rand() % 10000 - 5000) / 100.0f;
+			tree_randomZ = (rand() % 10000 - 5000) / 100.0f;
+		} while (std::abs(tree_randomX) < holeHalfSize && std::abs(tree_randomZ) < holeHalfSize);
 		float tree_randomRotY = rand() % 360;
 		float tree_randomRotZ = rand() % 10;
 		float tree_randomScale = (rand() % 100 + 40) / 100.0f;
@@ -150,6 +157,40 @@ void ObjectManager::setupObjects() {
 
 		tree->setTransform(treeTransform);
 	}
+
+	auto* stage = addObject("stage", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("stage"),
+		this->materialManager->getMaterial("phong")
+	));
+
+	auto* stageTransform = new TransformComposite();
+	stageTransform->add(new Translate(glm::vec3(0.0f, -1.0f, 4.8f)));
+	stageTransform->add(new Rotate(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
+	stageTransform->add(new Scale(glm::vec3(0.8f)));
+	stage->setTransform(stageTransform);
+
+
+	for (int i = 0; i < 8; i++) {
+		auto* reflector = addObject("reflector" + std::to_string(i), std::make_unique<Reflector>(
+			this->modelManager->getModel("light"),
+			this->materialManager->getMaterial("phong"),
+			i
+		));
+
+		const float r = (rand() % 100) / 100.0f;
+		const float g = (rand() % 100) / 100.0f;
+		const float b = (rand() % 100) / 100.0f;
+
+		glm::vec3 color = glm::vec3(r, g, b);
+		color = glm::normalize(color);
+
+		Light* reflectorLight = addLight("reflector_light" + std::to_string(i), std::make_unique<Light>(SPOT, color, 20.0f));
+		reflectorLight->spotSize = glm::vec2(15, 16);
+		reflectorLight->setTransform(reflector->getTransform());
+		reflectorLight->getTransform()->attach(reflectorLight);
+	}
+
+
 
 
 

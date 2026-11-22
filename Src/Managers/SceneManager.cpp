@@ -69,6 +69,19 @@ void SceneManager::setupScenes() {
 	forest_day->addLight(objectManager->getLight("sun"));
 	objectManager->getLight("sun")->getTransform()->attach(objectManager->getLight("sun"));
 	objectManager->getLight("sun")->attach(forest_day);
+	forest_day->addLight(objectManager->getLight("sun2"));
+	objectManager->getLight("sun2")->getTransform()->attach(objectManager->getLight("sun2"));
+	objectManager->getLight("sun2")->attach(forest_day);
+
+	for (int i = 0; i < 8; i++) {
+		forest_day->addObject(objectManager->getObject("reflector" + std::to_string(i)));
+		forest->addObject(objectManager->getObject("reflector" + std::to_string(i)));
+
+		forest->addLight(objectManager->getLight("reflector_light" + std::to_string(i)));
+		objectManager->getLight("reflector_light" + std::to_string(i))->attach(forest);
+	}
+	forest_day->addObject(objectManager->getObject("stage"));
+	forest->addObject(objectManager->getObject("stage"));
 
 
 	forest->setActiveCamera(objectManager->getCamera("main"));

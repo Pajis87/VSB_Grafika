@@ -19,6 +19,8 @@
 #include "../../Assets/models/table.h"
 #include "../../Assets/models/chair.h"
 #include "../../Assets/models/skybox.h"
+#include "../../Assets/models/light.h"
+#include "../../Assets/models/stage.h"
 
 
 Model* ModelManager::getModel(const std::string& name) {
@@ -89,4 +91,6 @@ void ModelManager::setupModels() {
 	addModel("chair", std::make_unique<Model>(chair, tex));
 	addModel("skybox", std::make_unique<Model>(skybox, one));
 	addModel("sphere", std::make_unique<Model>(sphere, three));
+	addModel("light", std::make_unique<Model>(light, three));
+	addModel("stage", std::make_unique<Model>(stage, three));
 }

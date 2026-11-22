@@ -57,3 +57,15 @@ void TransformComposite::modifyScale(const int index, const glm::vec3 factors, c
     scale->modifyScale(factors, offset);
     this->notify();
 }
+
+TransformComposite * TransformComposite::getComposite(int index) {
+    if (index > transformations.size() - 1) {
+        throw std::invalid_argument("Index out of range. Called getComposite with index greater than transformations size.");
+    }
+
+    auto* scale = dynamic_cast<TransformComposite*>(transformations[index]);
+    if (scale == nullptr) {
+        throw std::invalid_argument("Invalid transformation type. Called getComposite on non composite transformation.");
+    }
+    return scale;
+}

@@ -4,7 +4,6 @@
 
 #include "Scale.h"
 #include "TransformComposite.h"
-#include "../Rotate.h"
 #include "../Translate.h"
 
 Firefly::Firefly(Model* model, Material* material) : DrawableObject(model, material) {
@@ -17,9 +16,9 @@ Firefly::Firefly(Model* model, Material* material) : DrawableObject(model, mater
 
 void Firefly::update() {
 	if (t >= 1.0f || t < 0.0f) {
-		float randomX = (rand() % 2000 - 1000) / 100.0f;
-		float randomY = (rand() % 200) / 100.0f;
-		float randomZ = (rand() % 2000 - 1000) / 100.0f;
+		const float randomX = (rand() % 2000 - 1000) / 100.0f;
+		const float randomY = (rand() % 200) / 100.0f;
+		const float randomZ = (rand() % 2000 - 1000) / 100.0f;
 
 		pointA = pointB;
         pointB = glm::vec3(randomX, randomY, randomZ);

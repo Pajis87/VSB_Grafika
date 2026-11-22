@@ -15,6 +15,8 @@ public:
     void modifyTranslate(int index, glm::vec3 translation, bool offset) override;
     void modifyRotate(int index, float angle, bool offset) override;
     void modifyScale(int index, glm::vec3 factors, bool offset) override;
+
+    TransformComposite* getComposite(int index) override;
 };
 
 #endif

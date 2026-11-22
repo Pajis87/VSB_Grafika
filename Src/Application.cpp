@@ -202,29 +202,29 @@ void Application::keyCallback(GLFWwindow* window, int key, int scancode, int act
 	}
 
 	if (key == GLFW_KEY_W && action == GLFW_PRESS) {
-		forwardSpeed += 0.05f;
+		forwardSpeed += 0.08f;
 	}
 	if (key == GLFW_KEY_S && action == GLFW_PRESS) {
-		forwardSpeed -= 0.05f;
+		forwardSpeed -= 0.08f;
 	}
 	if (key == GLFW_KEY_D && action == GLFW_PRESS) {
-		rightSpeed += 0.05f;
+		rightSpeed += 0.08f;
 	}
 	if (key == GLFW_KEY_A && action == GLFW_PRESS) {
-		rightSpeed -= 0.05f;
+		rightSpeed -= 0.08f;
 	}
 
 	if (key == GLFW_KEY_W && action == GLFW_RELEASE) {
-		forwardSpeed -= 0.05f;
+		forwardSpeed -= 0.08f;
 	}
 	if (key == GLFW_KEY_S && action == GLFW_RELEASE) {
-		forwardSpeed += 0.05f;
+		forwardSpeed += 0.08f;
 	}
 	if (key == GLFW_KEY_D && action == GLFW_RELEASE) {
-		rightSpeed -= 0.05f;
+		rightSpeed -= 0.08f;
 	}
 	if (key == GLFW_KEY_A && action == GLFW_RELEASE) {
-		rightSpeed += 0.05f;
+		rightSpeed += 0.08f;
 	}
 
 	if (key == GLFW_KEY_BACKSPACE && action == GLFW_PRESS) {
