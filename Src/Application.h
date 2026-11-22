@@ -3,10 +3,10 @@
 #ifndef EASY_GL_H
 #define EASY_GL_H
 
-#include "../Scene.h"
-#include "../Subject.h"
+#include "Scene.h"
+#include "Subject.h"
 #include "Managers/SceneManager.h"
-#include "ObjectManager.h"
+#include "Managers/ObjectManager.h"
 #include "Managers/ModelManager.h"
 #include "Managers/ShaderProgramManager.h"
 #include "Managers/MaterialManager.h"

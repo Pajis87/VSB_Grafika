@@ -24,7 +24,7 @@ enum LightType {
 class Light : public SceneObject, public Subject, public Observer {
 public:
 	LightType type;
-	glm::vec3 color = glm::vec3(1.0f, 1.0f, 1.0f); // TODO: changing this could be done only by methods, that would also set changed
+	glm::vec3 color = glm::vec3(1.0f, 1.0f, 1.0f);
 	float intensity = 1.0f;
 	glm::vec3 attenuation = glm::vec3(0.3f, 0.3f, 0.7f);
 	glm::vec2 spotSize = glm::vec2(10.0f, 30.0f);

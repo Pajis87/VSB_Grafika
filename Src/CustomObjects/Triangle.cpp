@@ -2,7 +2,7 @@
 
 #include "Triangle.h"
 
-#include "TransformComposite.h"
+#include "../TransformComposite.h"
 #include "../Rotate.h"
 #include "../Translate.h"
 

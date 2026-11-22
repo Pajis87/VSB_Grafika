@@ -1,5 +1,5 @@
 #version 330 core
-#define MAX_LIGHTS 20
+#define MAX_LIGHTS 30
 
 in vec3 worldPos;
 in vec3 worldNorm;

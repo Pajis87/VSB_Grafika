@@ -3,8 +3,8 @@
 #ifndef ROTATION_H
 #define ROTATION_H
 
-#include "../includer.h"
-#include "../TransformComponent.h"
+#include "includer.h"
+#include "TransformComponent.h"
 
 class Rotate : public TransformComponent {
 public:

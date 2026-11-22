@@ -24,6 +24,8 @@
 #include <algorithm>
 #include <time.h>
 #include <memory>
+#include <utility>
+#include <array>
 
 #include <stb_image.h>
 

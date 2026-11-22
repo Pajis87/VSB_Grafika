@@ -1,6 +1,6 @@
 // This file was created by Pavel Brazda - BRA0241
 
-#include "TransformComposite.h"
+#include "../TransformComposite.h"
 #include "TriangleSwitched.h"
 #include "../Translate.h"
 

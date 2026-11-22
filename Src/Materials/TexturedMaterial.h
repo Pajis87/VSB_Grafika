@@ -3,7 +3,7 @@
 #ifndef TEXTURE_MATERIAL_H
 #define TEXTURE_MATERIAL_H
 
-#include "includer.h"
+#include "../includer.h"
 #include "Material.h"
 
 class TexturedMaterial : public Material {

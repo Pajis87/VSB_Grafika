@@ -2,8 +2,8 @@
 
 #include "Reflector.h"
 
-#include "Scale.h"
-#include "TransformComposite.h"
+#include "../Scale.h"
+#include "../TransformComposite.h"
 #include "../Rotate.h"
 #include "../Translate.h"
 

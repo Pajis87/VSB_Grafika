@@ -1,131 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="Application.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="Camera.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="CustomObjects\Clock.cpp">
-      <Filter>SourceFiles\CustomObjects</Filter>
-    </ClCompile>
-    <ClCompile Include="TransformComposite.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="DrawableObject.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="CustomObjects\Earth.cpp">
-      <Filter>SourceFiles\CustomObjects</Filter>
-    </ClCompile>
-    <ClCompile Include="glad.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="Main.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="Model.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="CustomObjects\Moon.cpp">
-      <Filter>SourceFiles\CustomObjects</Filter>
-    </ClCompile>
-    <ClCompile Include="Rotation.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="ShaderProgram.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="Scale.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="Scene.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="CustomObjects\Sun.cpp">
-      <Filter>SourceFiles\CustomObjects</Filter>
-    </ClCompile>
-    <ClCompile Include="CustomObjects\Superman.cpp">
-      <Filter>SourceFiles\CustomObjects</Filter>
-    </ClCompile>
-    <ClCompile Include="Translate.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="CustomObjects\Triangle.cpp">
-      <Filter>SourceFiles\CustomObjects</Filter>
-    </ClCompile>
-    <ClCompile Include="CustomObjects\TriangleSwtiched.cpp">
-      <Filter>SourceFiles\CustomObjects</Filter>
-    </ClCompile>
-    <ClCompile Include="Subject.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="SceneManager.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="ObjectManager.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="ModelManager.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="ShaderProgramManager.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="CameraManager.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="MaterialManager.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="Transform.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="TexturedMaterial.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="SkyBoxMaterial.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="Material.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-    <ClCompile Include="CustomObjects\MovingSuperman.cpp">
-      <Filter>SourceFiles\CustomObjects</Filter>
-    </ClCompile>
-    <ClCompile Include="Light.cpp">
-      <Filter>SourceFiles</Filter>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Application.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="Camera.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="TransformComposite.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="DrawableObject.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="Observer.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="CustomObjects\Clock.h">
-      <Filter>HeaderFiles\CustomObjects</Filter>
-    </ClInclude>
-    <ClInclude Include="CustomObjects\Earth.h">
-      <Filter>HeaderFiles\CustomObjects</Filter>
-    </ClInclude>
-    <ClInclude Include="Model.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="Rotate.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
     <ClInclude Include="Assets\models\bush.h">
       <Filter>Assets\Models</Filter>
     </ClInclude>
@@ -138,9 +13,6 @@
     <ClInclude Include="Assets\models\earth.h">
       <Filter>Assets\Models</Filter>
     </ClInclude>
-    <ClInclude Include="gl_includer.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
     <ClInclude Include="Assets\models\grass.h">
       <Filter>Assets\Models</Filter>
     </ClInclude>
@@ -150,80 +22,20 @@
     <ClInclude Include="Assets\models\moon.h">
       <Filter>Assets\Models</Filter>
     </ClInclude>
-    <ClInclude Include="CustomObjects\Moon.h">
-      <Filter>HeaderFiles\CustomObjects</Filter>
-    </ClInclude>
-    <ClInclude Include="CustomObjects\TriangleSwitched.h">
-      <Filter>HeaderFiles\CustomObjects</Filter>
-    </ClInclude>
-    <ClInclude Include="Scale.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="Scene.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="ShaderProgram.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
     <ClInclude Include="Assets\models\sphere.h">
       <Filter>Assets\Models</Filter>
     </ClInclude>
     <ClInclude Include="Assets\models\sun.h">
       <Filter>Assets\Models</Filter>
     </ClInclude>
-    <ClInclude Include="CustomObjects\Sun.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
     <ClInclude Include="Assets\models\superman.h">
       <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="CustomObjects\Superman.h">
-      <Filter>HeaderFiles\CustomObjects</Filter>
-    </ClInclude>
-    <ClInclude Include="TransformComponent.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="Translate.h">
-      <Filter>HeaderFiles</Filter>
     </ClInclude>
     <ClInclude Include="Assets\models\tree.h">
       <Filter>Assets\Models</Filter>
     </ClInclude>
     <ClInclude Include="Assets\models\tree2.h">
       <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="CustomObjects\Triangle.h">
-      <Filter>HeaderFiles\CustomObjects</Filter>
-    </ClInclude>
-    <ClInclude Include="Subject.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="Transform.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="SceneManager.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="ObjectManager.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="ModelManager.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="ShaderProgramManager.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="CameraManager.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="Material.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="TexturedMaterial.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
-    <ClInclude Include="MaterialManager.h">
-      <Filter>HeaderFiles</Filter>
     </ClInclude>
     <ClInclude Include="Assets\models\shrek.h">
       <Filter>Assets\Models</Filter>
@@ -234,9 +46,6 @@
     <ClInclude Include="Assets\models\skybox.h">
       <Filter>Assets\Models</Filter>
     </ClInclude>
-    <ClInclude Include="SkyBoxMaterial.h">
-      <Filter>HeaderFiles</Filter>
-    </ClInclude>
     <ClInclude Include="Assets\models\whiteboard.h">
       <Filter>Assets\Models</Filter>
     </ClInclude>
@@ -246,14 +55,125 @@
     <ClInclude Include="Assets\models\table.h">
       <Filter>Assets\Models</Filter>
     </ClInclude>
-    <ClInclude Include="CustomObjects\MovingSuperman.h">
-      <Filter>HeaderFiles\CustomObjects</Filter>
-    </ClInclude>
     <ClInclude Include="Assets\models\rocket.h">
       <Filter>Assets\Models</Filter>
     </ClInclude>
-    <ClInclude Include="Light.h">
-      <Filter>HeaderFiles</Filter>
+    <ClInclude Include="Assets\models\light.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\stage.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\tree3.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Camera.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\config.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\DrawableObject.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\includer.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Light.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Model.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\NoTransform.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Observer.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Rotate.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Scale.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Scene.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\SceneObject.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\ShaderProgram.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Subject.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\TransformComponent.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\TransformComposite.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Translate.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Managers\MaterialManager.h">
+      <Filter>Src\Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Managers\ModelManager.h">
+      <Filter>Src\Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Managers\ObjectManager.h">
+      <Filter>Src\Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Managers\SceneManager.h">
+      <Filter>Src\Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Managers\ShaderProgramManager.h">
+      <Filter>Src\Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Clock.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Earth.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Firefly.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Moon.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\MovingSuperman.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Reflector.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Sun.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Superman.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Triangle.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\TriangleSwitched.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Materials\Material.h">
+      <Filter>Src\Materials</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Materials\SkyBoxMaterial.h">
+      <Filter>Src\Materials</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Materials\TexturedMaterial.h">
+      <Filter>Src\Materials</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -317,20 +237,14 @@
     <None Include="Assets\shaders\skybox.frag">
       <Filter>Assets\Shaders</Filter>
     </None>
+    <None Include="Assets\shaders\textured_phong.frag">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\textured_phong.vert">
+      <Filter>Assets\Shaders</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
-    <Filter Include="HeaderFiles">
-      <UniqueIdentifier>{df251445-f3fa-4744-b8e2-1d29740abd14}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="HeaderFiles\CustomObjects">
-      <UniqueIdentifier>{68c2dd7f-7aea-4815-b41f-6c5a89233193}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="SourceFiles">
-      <UniqueIdentifier>{9f7cc465-dd78-4285-9d1d-782ec006c34c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="SourceFiles\CustomObjects">
-      <UniqueIdentifier>{7093329e-4847-4c86-bdde-dfd67bd88291}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Assets">
       <UniqueIdentifier>{78a97e9b-0982-4f6e-8a2e-9a858b3fbe01}</UniqueIdentifier>
     </Filter>
@@ -342,6 +256,24 @@
     </Filter>
     <Filter Include="Assets\Textures">
       <UniqueIdentifier>{6b585833-7f67-497f-84c5-7e6ee6206940}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Assets\Textures\skybox">
+      <UniqueIdentifier>{a4ad75c7-b0ba-45e0-9efe-d6df4e3d10a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Assets\Textures\skybox_dark">
+      <UniqueIdentifier>{a9c9ec7f-8173-453e-9a98-bf6d48371987}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src">
+      <UniqueIdentifier>{b2beb3c2-5a99-4152-9ed7-8ac193c3742f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Managers">
+      <UniqueIdentifier>{4ca5e75a-7387-4f4f-aa9d-589965e9ffec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\CustomObjects">
+      <UniqueIdentifier>{8f01789d-a6c4-4334-9c85-d9b2c699c129}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Materials">
+      <UniqueIdentifier>{e7c243a5-5a31-41b4-8c18-0379dfc144fa}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -363,5 +295,154 @@
     <Image Include="Assets\textures\table.png">
       <Filter>Assets\Textures</Filter>
     </Image>
+    <Image Include="Assets\textures\ground.jpg">
+      <Filter>Assets\Textures</Filter>
+    </Image>
+    <Image Include="Assets\textures\tree3.png">
+      <Filter>Assets\Textures</Filter>
+    </Image>
+    <Image Include="Assets\textures\skybox\negx.jpg">
+      <Filter>Assets\Textures\skybox</Filter>
+    </Image>
+    <Image Include="Assets\textures\skybox\negy.jpg">
+      <Filter>Assets\Textures\skybox</Filter>
+    </Image>
+    <Image Include="Assets\textures\skybox\negz.jpg">
+      <Filter>Assets\Textures\skybox</Filter>
+    </Image>
+    <Image Include="Assets\textures\skybox\posx.jpg">
+      <Filter>Assets\Textures\skybox</Filter>
+    </Image>
+    <Image Include="Assets\textures\skybox\posy.jpg">
+      <Filter>Assets\Textures\skybox</Filter>
+    </Image>
+    <Image Include="Assets\textures\skybox\posz.jpg">
+      <Filter>Assets\Textures\skybox</Filter>
+    </Image>
+    <Image Include="Assets\textures\skybox_dark\skybox-rift-444-nx.png">
+      <Filter>Assets\Textures\skybox_dark</Filter>
+    </Image>
+    <Image Include="Assets\textures\skybox_dark\skybox-rift-444-ny.png">
+      <Filter>Assets\Textures\skybox_dark</Filter>
+    </Image>
+    <Image Include="Assets\textures\skybox_dark\skybox-rift-444-nz.png">
+      <Filter>Assets\Textures\skybox_dark</Filter>
+    </Image>
+    <Image Include="Assets\textures\skybox_dark\skybox-rift-444-px.png">
+      <Filter>Assets\Textures\skybox_dark</Filter>
+    </Image>
+    <Image Include="Assets\textures\skybox_dark\skybox-rift-444-py.png">
+      <Filter>Assets\Textures\skybox_dark</Filter>
+    </Image>
+    <Image Include="Assets\textures\skybox_dark\skybox-rift-444-pz.png">
+      <Filter>Assets\Textures\skybox_dark</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Src\Application.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Camera.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\DrawableObject.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\glad.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Light.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Main.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Model.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\NoTransform.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Rotate.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Scale.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Scene.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\SceneObject.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\ShaderProgram.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Subject.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\TransformComponent.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\TransformComposite.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Translate.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Managers\MaterialManager.cpp">
+      <Filter>Src\Managers</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Managers\ModelManager.cpp">
+      <Filter>Src\Managers</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Managers\ObjectManager.cpp">
+      <Filter>Src\Managers</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Managers\SceneManager.cpp">
+      <Filter>Src\Managers</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Managers\ShaderProgramManager.cpp">
+      <Filter>Src\Managers</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\CustomObjects\Clock.cpp">
+      <Filter>Src\CustomObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\CustomObjects\Earth.cpp">
+      <Filter>Src\CustomObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\CustomObjects\Firefly.cpp">
+      <Filter>Src\CustomObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\CustomObjects\Moon.cpp">
+      <Filter>Src\CustomObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\CustomObjects\MovingSuperman.cpp">
+      <Filter>Src\CustomObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\CustomObjects\Reflector.cpp">
+      <Filter>Src\CustomObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\CustomObjects\Sun.cpp">
+      <Filter>Src\CustomObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\CustomObjects\Superman.cpp">
+      <Filter>Src\CustomObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\CustomObjects\Triangle.cpp">
+      <Filter>Src\CustomObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\CustomObjects\TriangleSwtiched.cpp">
+      <Filter>Src\CustomObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Materials\Material.cpp">
+      <Filter>Src\Materials</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Materials\SkyBoxMaterial.cpp">
+      <Filter>Src\Materials</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Materials\TexturedMaterial.cpp">
+      <Filter>Src\Materials</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

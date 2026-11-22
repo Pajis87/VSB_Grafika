@@ -2,10 +2,10 @@
 
 #include "ObjectManager.h"
 
-#include "Firefly.h"
-#include "Reflector.h"
-#include "TransformComposite.h"
-#include "TriangleSwitched.h"
+#include "../CustomObjects/Firefly.h"
+#include "../CustomObjects/Reflector.h"
+#include "../TransformComposite.h"
+#include "../CustomObjects/TriangleSwitched.h"
 #include "../Rotate.h"
 #include "../Translate.h"
 #include "../Scale.h"
@@ -81,7 +81,7 @@ void ObjectManager::setupObjects() {
 	Light * sun2 = addLight("sun2", std::make_unique<Light>(DIRECTIONAL, 0.6f));
 	sun2->setTransform(new Rotate(80, glm::vec3(1.0f, 0.0f, 0.5f)));
 
-	for (int i = 0; i < 9; i++) {
+	for (int i = 0; i < 20; i++) {
 		Firefly* firefly = dynamic_cast<Firefly*>(addObject("firefly" + std::to_string(i), std::make_unique<Firefly>(
 			this->modelManager->getModel("sphere"),
 			this->materialManager->getMaterial("basic")

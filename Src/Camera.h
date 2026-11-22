@@ -3,10 +3,10 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 
-#include "../includer.h"
+#include "includer.h"
 #include "Observer.h"
 #include "SceneObject.h"
-#include "../Subject.h"
+#include "Subject.h"
 
 class Camera: public Observer, public Subject, public SceneObject {
 public:
