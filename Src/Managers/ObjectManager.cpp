@@ -61,7 +61,7 @@ Light* ObjectManager::addLight(const std::string& name, std::unique_ptr<Light> l
 
 void ObjectManager::setupObjects() {
 	auto* mainCameraTransform = new TransformComposite();
-	mainCameraTransform->add(new Translate(glm::vec3(0.0f, 0.0f, 1.0f)));
+	mainCameraTransform->add(new Translate(glm::vec3(0.0f, 1.0f, 0.0f)));
 	mainCameraTransform->add(new Rotate(0.0f, glm::vec3(0.0f, 1.0f, 0.0f)));
 	mainCameraTransform->add(new Rotate(0.0f, glm::vec3(1.0f, 0.0f, 0.0f)));
 
@@ -69,7 +69,7 @@ void ObjectManager::setupObjects() {
 	mainCamera->setTransform(mainCameraTransform);
 	mainCameraTransform->attach(mainCamera);
 
-	Light* flashlight = addLight("flashlight", std::make_unique<Light>(SPOT, 2.0));
+	Light* flashlight = addLight("flashlight", std::make_unique<Light>(SPOT, 3.0));
 	flashlight->spotSize = glm::vec2(10.0f, 25.0f);
 	flashlight->setTransform(mainCameraTransform);
 
@@ -84,6 +84,10 @@ void ObjectManager::setupObjects() {
 	addObject("skybox", std::make_unique<DrawableObject>(
 		this->modelManager->getModel("skybox"),
 		this->materialManager->getMaterial("skybox")
+		));
+	addObject("skybox_dark", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("skybox"),
+		this->materialManager->getMaterial("skybox_dark")
 	));
 
 
@@ -104,10 +108,7 @@ void ObjectManager::setupObjects() {
 		this->modelManager->getModel("ground"),
 		this->materialManager->getMaterial("ground")
 	));
-	auto *groundTransform  = new TransformComposite();
-	groundTransform->add(new Translate(glm::vec3(0.0f, -1.0f, 0.0f)));
-	groundTransform->add(new Scale(glm::vec3(50.0f, 50.0f, 50.0f)));
-	ground->setTransform(groundTransform);
+	ground->setTransform(new Scale(glm::vec3(50.0f, 50.0f, 50.0f)));
 
 	DrawableObject* sphere1 = addObject("sphere1", std::make_unique<DrawableObject>(
 		this->modelManager->getModel("sphere"),
@@ -116,6 +117,30 @@ void ObjectManager::setupObjects() {
 	auto* sphereTransform = new TransformComposite();
 	sphereTransform->add(new Translate(glm::vec3(3.0f, 0.0f, 0.0f)));
 	sphere1->setTransform(sphereTransform);
+
+
+	// Trees
+	for (int i = 0; i < 500; i++) {
+		float tree_randomX = (rand() % 10000 - 5000) / 100.0f;
+		float tree_randomZ = (rand() % 10000 - 5000) / 100.0f;
+		float tree_randomRotY = rand() % 360;
+		float tree_randomRotZ = rand() % 10;
+		float tree_randomScale = (rand() % 100 + 40) / 100.0f;
+
+		auto* treeTransform = new TransformComposite();
+		treeTransform->add(new Translate(glm::vec3(tree_randomX, 0.0f, tree_randomZ)));
+		treeTransform->add(new Rotate(tree_randomRotY, glm::vec3(0.0f, 1.0f, 0.0f)));
+		treeTransform->add(new Rotate(tree_randomRotZ, glm::vec3(1.0f, 0.0f, 0.0f)));
+		treeTransform->add(new Scale(glm::vec3(tree_randomScale)));
+
+		DrawableObject* tree = addObject("tree" + std::to_string(i), std::make_unique<DrawableObject>(
+			this->modelManager->getModel("tree3"),
+			this->materialManager->getMaterial("tree3")
+		));
+
+		tree->setTransform(treeTransform);
+	}
+
 
 
 	/*DrawableObject* texturedPlane = addObject("textured_plane", std::make_unique<DrawableObject>(

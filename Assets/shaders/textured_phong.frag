@@ -11,7 +11,7 @@ uniform sampler2D textureUnitID;
 struct Light {
     vec4 position_type;
     vec4 direction_intensity;
-    vec4 color;
+    vec4 color_enabled;
     vec4 attenuation;
     vec4 spotySize;
 };
@@ -25,6 +25,9 @@ uniform vec3 cameraPosition;
 
 void main() {
     vec4 texColor = texture(textureUnitID, texCoord);
+    if (texColor.a < 0.1) {
+        discard;
+    }
 
     vec3 norm = normalize(worldNorm);
     vec3 viewDir = normalize(cameraPosition - worldPos);
@@ -33,8 +36,11 @@ void main() {
     vec3 totalSpecular = vec3(0.0);
 
     for (int i = 0; i < numberOfLights; i++) {
+        if (lights[i].color_enabled.w < 0.5) {
+            continue;
+        }
         int type = int(lights[i].position_type.w + 0.5);
-        vec3 lightColor = lights[i].color.rgb * lights[i].direction_intensity.w;
+        vec3 lightColor = lights[i].color_enabled.rgb * lights[i].direction_intensity.w;
 
         vec3 lightDir;
         float attenuation = 1.0;
@@ -71,7 +77,7 @@ void main() {
         totalSpecular += spec * lightColor * attenuation;
     }
 
-    vec3 ambient = vec3(0.1);
+    vec3 ambient = vec3(0.01);
     vec3 result = (ambient + totalDiffuse * 0.7) * texColor.rgb + (totalSpecular * 0.5);
     FragColor = vec4(result, 1.0);
 }

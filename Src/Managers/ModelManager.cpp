@@ -4,6 +4,7 @@
 #include "../../Assets/models/sphere.h"
 #include "../../Assets/models/tree.h"
 #include "../../Assets/models/tree2.h"
+#include "../../Assets/models/tree3.h"
 #include "../../Assets/models/bush.h"
 #include "../../Assets/models/grass.h"
 #include "../../Assets/models/sun.h"
@@ -70,6 +71,7 @@ void ModelManager::setupModels() {
 	addModel("sphere", std::make_unique<Model>(sphere, three));
 	addModel("tree", std::make_unique<Model>(tree, two));
 	addModel("tree2", std::make_unique<Model>(tree2, two));
+	addModel("tree3", std::make_unique<Model>(tree3, tex));
 	addModel("bush", std::make_unique<Model>(bush, two));
 	addModel("grass", std::make_unique<Model>(grass, two));
 	addModel("sun", std::make_unique<Model>(sun, three));

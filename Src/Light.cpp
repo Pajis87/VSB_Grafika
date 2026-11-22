@@ -33,7 +33,7 @@ GLLight Light::toGLLight() const {
 	GLLight gpuLight{};
 	gpuLight.position_type = glm::vec4(worldPos, static_cast<float>(this->type));
 	gpuLight.direction_intensity = glm::vec4(dir, this->intensity);
-	gpuLight.color = glm::vec4(this->color, 0.0f);
+	gpuLight.color_enabled = glm::vec4(this->color, enabled ? 1.0f : 0.0f);
 	gpuLight.attenuation = glm::vec4(this->attenuation, 0.0f);
 	gpuLight.spotSize = glm::vec4(
 		glm::cos(glm::radians(this->spotSize.x)),

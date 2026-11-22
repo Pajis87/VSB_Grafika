@@ -65,6 +65,7 @@ int Application::init(int width, int height, const char* title) {
 	printf("Using GLFW %i.%i.%i\n", major, minor, revision);
 
 
+	glEnable(GL_ALPHA);
 	glEnable(GL_DEPTH_TEST);
 	glEnable(GL_STENCIL_TEST);
 	glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
@@ -246,6 +247,22 @@ void Application::keyCallback(GLFWwindow* window, int key, int scancode, int act
 	}
 	if (key == GLFW_KEY_I && action == GLFW_PRESS) {
 		mode = "SELECT";
+	}
+
+
+	if (key == GLFW_KEY_F && action == GLFW_PRESS) {
+		objectManager.getLight("flashlight")->enabled = !objectManager.getLight("flashlight")->enabled;
+		objectManager.getLight("flashlight")->changed = true;
+	}
+	if (key == GLFW_KEY_G && action == GLFW_PRESS) {
+		if (objectManager.getLight("flashlight")->enabled) {
+			if (objectManager.getLight("flashlight")->intensity == 10.0f) {
+				objectManager.getLight("flashlight")->intensity = 3.0f;
+			} else {
+				objectManager.getLight("flashlight")->intensity = 10.0f;
+			}
+			objectManager.getLight("flashlight")->changed = true;
+		}
 	}
 }
 

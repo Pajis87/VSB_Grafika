@@ -31,8 +31,9 @@ void MaterialManager::setupMaterials() {
 	addMaterial("table", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured"), "Assets/textures/table.png"));
 	addMaterial("chair", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured"), "Assets/textures/chair.png"));
 	addMaterial("ground", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured_phong"), "Assets/textures/ground.jpg", 30.0f));
+	addMaterial("tree3", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured_phong"), "Assets/textures/tree3.png"));
 
-	std::vector<std::string> faces = {
+	std::vector<std::string> skybox_faces = {
 		"Assets/textures/skybox/posx.jpg",
 		"Assets/textures/skybox/negx.jpg",
 		"Assets/textures/skybox/posy.jpg",
@@ -40,7 +41,16 @@ void MaterialManager::setupMaterials() {
 		"Assets/textures/skybox/posz.jpg",
 		"Assets/textures/skybox/negz.jpg"
 	};
-	addMaterial("skybox", std::make_unique<SkyBoxMaterial>(this->shaderProgramManager->getShaderProgram("skybox"), faces));
+	std::vector<std::string> skybox_dark_faces = {
+		"Assets/textures/skybox_dark/skybox-rift-444-px.png",
+		"Assets/textures/skybox_dark/skybox-rift-444-nx.png",
+		"Assets/textures/skybox_dark/skybox-rift-444-py.png",
+		"Assets/textures/skybox_dark/skybox-rift-444-ny.png",
+		"Assets/textures/skybox_dark/skybox-rift-444-pz.png",
+		"Assets/textures/skybox_dark/skybox-rift-444-nz.png"
+	};
+	addMaterial("skybox", std::make_unique<SkyBoxMaterial>(this->shaderProgramManager->getShaderProgram("skybox"), skybox_faces));
+	addMaterial("skybox_dark", std::make_unique<SkyBoxMaterial>(this->shaderProgramManager->getShaderProgram("skybox"), skybox_dark_faces));
 	addMaterial("selected", std::make_unique<Material>(this->shaderProgramManager->getShaderProgram("selected")));
 	addMaterial("phong", std::make_unique<Material>(this->shaderProgramManager->getShaderProgram("phong")));
 }
