@@ -24,6 +24,7 @@ public:
 
 	void updateGameObjects();
 
+	void setupLights();
 	void updateLights(bool start = false);
 
 	void startGameObjects();
@@ -36,7 +37,7 @@ private:
 	std::vector<DrawableObject*> objects = std::vector<DrawableObject*>();
 	std::vector<Camera*> cameras = std::vector<Camera*>();
 	std::vector<Light*> lights = std::vector<Light*>();
-	GLuint lightsUbo;
+	inline static GLuint lightsUbo = -1;
 	std::array<GLLight, MAX_LIGHTS> gpuBuffer{};
 	bool lightsChanged = false;
 

@@ -28,7 +28,7 @@ void Firefly::update() {
 
 	float distance = glm::distance(pointA, pointB);
 	if (distance > 0.001f) {
-		t += static_cast<float>(0.01 / distance);
+		t += static_cast<float>(0.1 / distance);
 		t = glm::clamp(t, 0.0f, 1.0f);
 	} else {
 		t = 1.0f;

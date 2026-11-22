@@ -9,6 +9,7 @@ SceneManager::SceneManager(ObjectManager* objectManager) {
 
 void SceneManager::setActiveScene(const std::string& name) {
 	this->activeScene = getScene(name);
+	this->activeScene->setupLights();
 	this->activeScene->updateLights(true);
 
 	std::cout << name << " set as an active scene" << std::endl;
@@ -41,14 +42,18 @@ void SceneManager::setupScenes() {
 	triangle_switched->addObject(objectManager->getObject("triangle_switched"));
 	triangle_switched->setActiveCamera(objectManager->getCamera("main"));
 
-	/*Scene* spheres = addScene("spheres", std::make_unique<Scene>());*/
-
 	Scene* forest = addScene("forest", std::make_unique<Scene>());
+	Scene* forest_day = addScene("forest_day", std::make_unique<Scene>());
+
 	forest->addObject(objectManager->getObject("ground"));
-	forest->addObject(objectManager->getObject("sphere1"));
+	forest_day->addObject(objectManager->getObject("ground"));
+
+	forest->skybox = objectManager->getObject("skybox_dark");
+	forest_day->skybox = objectManager->getObject("skybox");
 
 	for (int i = 0; i < 500; i++) {
 		forest->addObject(objectManager->getObject("tree" + std::to_string(i)));
+		forest_day->addObject(objectManager->getObject("tree" + std::to_string(i)));
 	}
 
 	for (int i = 0; i < 9; i++) {
@@ -61,8 +66,13 @@ void SceneManager::setupScenes() {
 	objectManager->getLight("flashlight")->getTransform()->attach(objectManager->getLight("flashlight"));
 	objectManager->getLight("flashlight")->attach(forest);
 
-	forest->skybox = objectManager->getObject("skybox_dark");
+	forest_day->addLight(objectManager->getLight("sun"));
+	objectManager->getLight("sun")->getTransform()->attach(objectManager->getLight("sun"));
+	objectManager->getLight("sun")->attach(forest_day);
+
+
 	forest->setActiveCamera(objectManager->getCamera("main"));
+	forest_day->setActiveCamera(objectManager->getCamera("main"));
 
 	/*Scene* solar_system = addScene("solar_system", std::make_unique<Scene>());
 

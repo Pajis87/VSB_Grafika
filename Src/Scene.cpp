@@ -5,10 +5,12 @@
 Scene::Scene() {
 	objects = std::vector<DrawableObject*>();
 
-	glGenBuffers(1, &lightsUbo);
-	glBindBuffer(GL_UNIFORM_BUFFER, lightsUbo);
-	glBufferData(GL_UNIFORM_BUFFER, sizeof(GLLight) * MAX_LIGHTS, nullptr, GL_DYNAMIC_DRAW);
-	glBindBufferBase(GL_UNIFORM_BUFFER, 0, lightsUbo);
+	if (lightsUbo == -1) {
+		glGenBuffers(1, &lightsUbo);
+		glBindBuffer(GL_UNIFORM_BUFFER, lightsUbo);
+		glBufferData(GL_UNIFORM_BUFFER, sizeof(GLLight) * MAX_LIGHTS, nullptr, GL_DYNAMIC_DRAW);
+		glBindBufferBase(GL_UNIFORM_BUFFER, 0, lightsUbo);
+	}
 }
 
 /*void Scene::addObject(DrawableObject* object) {
@@ -23,17 +25,11 @@ Scene::Scene() {
 
 void Scene::addObject(DrawableObject* object) {
 	objects.push_back(object);
+
 	auto program = object->material->getShaderProgram();
 
 	if (std::find(this->shaderPrograms.begin(), this->shaderPrograms.end(), program) == this->shaderPrograms.end()) {
 		this->shaderPrograms.push_back(program);
-
-		const GLuint id = program->shaderProgram;
-		const GLuint blockIndex = glGetUniformBlockIndex(id, "LightBuffer");
-		if (blockIndex != GL_INVALID_INDEX) {
-			glUniformBlockBinding(id, blockIndex, 0);
-			program->setVariable("numberOfLights", static_cast<int>(lights.size()));
-		}
 	}
 
 	if (activeCamera != nullptr) {
@@ -72,10 +68,6 @@ void Scene::addLight(Light* light) {
 	lights.push_back(light);
 	gpuBuffer[index] = light->toGLLight();
 	lightsChanged = true;
-
-	for (ShaderProgram* program : this->shaderPrograms) {
-		program->setVariable("numberOfLights", static_cast<int>(lights.size()));
-	}
 }
 
 Camera* Scene::getActiveCamera() {
@@ -98,6 +90,18 @@ void Scene::setActiveCamera(Camera* camera) {
 void Scene::updateGameObjects() {
 	for (DrawableObject* object : objects) {
 		object->update();
+	}
+}
+
+void Scene::setupLights() {
+	for (ShaderProgram* program : this->shaderPrograms) {
+		program->setVariable("numberOfLights", static_cast<int>(lights.size()));
+		const GLuint id = program->shaderProgram;
+		const GLuint blockIndex = glGetUniformBlockIndex(id, "LightBuffer");
+		if (blockIndex != GL_INVALID_INDEX) {
+			glUniformBlockBinding(id, blockIndex, 0);
+			program->setVariable("numberOfLights", static_cast<int>(lights.size()));
+		}
 	}
 }
 

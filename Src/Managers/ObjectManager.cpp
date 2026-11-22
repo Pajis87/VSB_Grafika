@@ -75,6 +75,8 @@ void ObjectManager::setupObjects() {
 	flashlight->spotSize = glm::vec2(10.0f, 25.0f);
 	flashlight->setTransform(mainCameraTransform);
 
+	Light * sun = addLight("sun", std::make_unique<Light>(DIRECTIONAL));
+	sun->setTransform(new Rotate(-60, glm::vec3(1.0f, 0.0f, 0.0f)));
 
 	for (int i = 0; i < 9; i++) {
 		Firefly* firefly = dynamic_cast<Firefly*>(addObject("firefly" + std::to_string(i), std::make_unique<Firefly>(

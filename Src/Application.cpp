@@ -190,11 +190,11 @@ void Application::keyCallback(GLFWwindow* window, int key, int scancode, int act
 	}
 
 	if (key == GLFW_KEY_7 && action == GLFW_PRESS) {
-		sceneManager.setActiveScene("forest");
+		sceneManager.setActiveScene("forest_day");
 	}
 
 	if (key == GLFW_KEY_8 && action == GLFW_PRESS) {
-		sceneManager.setActiveScene("textured_plane");
+		sceneManager.setActiveScene("forest");
 	}
 
 	if (key == GLFW_KEY_9 && action == GLFW_PRESS) {
