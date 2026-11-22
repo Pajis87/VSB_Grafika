@@ -51,11 +51,15 @@ void SceneManager::setupScenes() {
 		forest->addObject(objectManager->getObject("tree" + std::to_string(i)));
 	}
 
+	for (int i = 0; i < 9; i++) {
+		forest->addObject(objectManager->getObject("firefly" + std::to_string(i)));
+		forest->addLight(objectManager->getLight("firefly_light" + std::to_string(i)));
+		objectManager->getLight("firefly_light" + std::to_string(i))->attach(forest);
+	}
+
 	forest->addLight(objectManager->getLight("flashlight")); // TODO: extract to variable
 	objectManager->getLight("flashlight")->getTransform()->attach(objectManager->getLight("flashlight"));
 	objectManager->getLight("flashlight")->attach(forest);
-	forest->addLight(objectManager->getLight("light"));
-	objectManager->getLight("light")->getTransform()->attach(forest);
 
 	forest->skybox = objectManager->getObject("skybox_dark");
 	forest->setActiveCamera(objectManager->getCamera("main"));

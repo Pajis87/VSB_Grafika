@@ -2,6 +2,7 @@
 
 #include "ObjectManager.h"
 
+#include "Firefly.h"
 #include "TransformComposite.h"
 #include "TriangleSwitched.h"
 #include "../Rotate.h"
@@ -70,15 +71,22 @@ void ObjectManager::setupObjects() {
 	mainCameraTransform->attach(mainCamera);
 
 	Light* flashlight = addLight("flashlight", std::make_unique<Light>(SPOT, 3.0));
+	flashlight->enabled = false;
 	flashlight->spotSize = glm::vec2(10.0f, 25.0f);
 	flashlight->setTransform(mainCameraTransform);
 
 
-	Light* light = addLight("light", std::make_unique<Light>(POINT, glm::vec3(1.0f, 0.8f, 0.0f)));
-	auto* lightTransform = new TransformComposite();
-	lightTransform->add(new Translate(glm::vec3(0.0f, 1.0f, 1.0f)));
-	lightTransform->add(new Rotate(15.0f, glm::vec3(0.0f, 1.0f, 1.0f)));
-	light->setTransform(lightTransform);
+	for (int i = 0; i < 9; i++) {
+		Firefly* firefly = dynamic_cast<Firefly*>(addObject("firefly" + std::to_string(i), std::make_unique<Firefly>(
+			this->modelManager->getModel("sphere"),
+			this->materialManager->getMaterial("basic")
+		)));
+
+		Light* firefly_light = addLight("firefly_light" + std::to_string(i), std::make_unique<Light>(POINT, glm::vec3(1.0f, 0.8f, 0.2f), 0.5f));
+		firefly_light->setTransform(firefly->getTransform());
+		firefly_light->getTransform()->attach(firefly_light);
+	}
+
 
 
 	addObject("skybox", std::make_unique<DrawableObject>(
