@@ -80,54 +80,6 @@ void Application::setupManagers() {
 	sceneManager.setupScenes();
 
 	attach(objectManager.getCamera("main"));
-
-
-	/*const std::vector<GLLight> lights = {
-		{
-			glm::vec4(-3.0f, 3.0f, 5.0f, 1.0f),
-			glm::vec4(0.0f, 0.0f, 0.0f, 20.0f),
-			glm::vec4(1.0f, 1.0f, 1.0f, 0.0f),
-			glm::vec4(1.0f, 1.0f, 1.0f, 0.0f),
-			glm::vec4(0.0f, 0.0f, 0.0f, 0.0f),
-		},
-		{
-			glm::vec4(5.0f, 2.0f, -5.0f, 1.0f),
-			glm::vec4(0.0f, 0.0f, 0.0f, 20.0f),
-			glm::vec4(1.0f, 0.0f, 0.0f, 0.0f),
-			glm::vec4(1.0f, 1.0f, 1.0f, 0.0f),
-			glm::vec4(0.0f, 0.0f, 0.0f, 0.0f),
-		}
-	};
-
-	const int count = static_cast<int>(lights.size());
-
-	GLuint lightUBO;
-	glGenBuffers(1, &lightUBO);
-	glBindBuffer(GL_UNIFORM_BUFFER, lightUBO);
-	glBufferData(GL_UNIFORM_BUFFER, sizeof(GLLight) * MAX_LIGHTS, nullptr, GL_DYNAMIC_DRAW);
-	glBufferSubData(GL_UNIFORM_BUFFER, 0, sizeof(GLLight) * count, lights.data());
-	glBindBufferBase(GL_UNIFORM_BUFFER, 0, lightUBO);
-
-	this->shaderProgramManager.getShaderProgram("phong")->setVariable("numberOfLights", count);
-	int id = this->shaderProgramManager.getShaderProgram("phong")->shaderProgram;
-	int location = glGetUniformLocation(id, "numberOfLights");
-	glUniform1i(location, count);
-
-	GLuint blockIndex = glGetUniformBlockIndex(id, "LightBuffer");
-	glUniformBlockBinding(id, blockIndex, 0);
-
-
-
-	this->shaderProgramManager.getShaderProgram("textured_phong")->setVariable("numberOfLights", count);
-	int id2 = this->shaderProgramManager.getShaderProgram("textured_phong")->shaderProgram;
-	int location2 = glGetUniformLocation(id2, "numberOfLights");
-	glUniform1i(location2, count);
-
-	GLuint blockIndex2 = glGetUniformBlockIndex(id2, "LightBuffer");
-	glUniformBlockBinding(id2, blockIndex2, 0);*/
-
-
-
 }
 
 
@@ -175,17 +127,21 @@ void Application::run() {
 
 		glm::vec3 forward = -glm::normalize(glm::vec3(mat[2]));
 		forward.y = 0.0f;
+		forward = glm::normalize(forward);
 		glm::vec3 right   =  glm::normalize(glm::vec3(mat[0]));
 
-		transform->modifyTranslate(0, forward * forwardSpeed, true);
-		transform->modifyTranslate(0, right * rightSpeed, true);
+		float actualForwardSpeed = forwardSpeed;
+		float actualRightSpeed = rightSpeed;
 
-		/*if (forwardSpeed != 0.0) {
-			objectManager.getCamera("main")->getTransform()->modifyTranslate(0, glm::vec3(0.0, 0.0, -forwardSpeed), true);
+		if (abs(forwardSpeed) > 0.0001f && abs(rightSpeed) > 0.0001f) {
+			actualForwardSpeed /= static_cast<float>(sqrt(2));
+			actualRightSpeed /= static_cast<float>(2);
 		}
-		if (rightSpeed != 0.0) {
-			objectManager.getCamera("main")->getTransform()->modifyTranslate(0, glm::vec3(rightSpeed, 0.0, 0.0), true);
-		}*/
+
+
+		transform->modifyTranslate(0, forward * actualForwardSpeed, true);
+		transform->modifyTranslate(0, right * actualRightSpeed, true);
+
 
 		this->endFrame();
 	}
