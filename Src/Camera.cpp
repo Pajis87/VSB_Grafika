@@ -19,6 +19,15 @@ glm::vec3 Camera::getPosition() const {
 	return glm::vec3(transform->getMatrix()[3]);
 }
 
+glm::vec2 Camera::getRotation() const {
+	const glm::vec3 back = glm::normalize(glm::vec3(transform->getMatrix()[2]));
+
+	const float pitch = std::asin(std::clamp(-back.y, -1.0f, 1.0f));
+	const float yaw = std::atan2(back.x, back.z);
+
+	return glm::degrees(glm::vec2(pitch, yaw));
+}
+
 /*
 glm::vec3 Camera::getRotation() const {
 	float rotX = glm::degrees(acos(target.y));

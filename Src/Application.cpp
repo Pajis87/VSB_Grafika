@@ -337,8 +337,18 @@ void Application::cursorPositionCallback(GLFWwindow* window, double xpos, double
 	const float offsetY = lastCursorY - ypos;
 
 	if (rightMouseButtonDown) {
-		objectManager.getCamera("main")->getTransform()->modifyRotate(1, offsetX * 0.1f, true);
-		objectManager.getCamera("main")->getTransform()->modifyRotate(2, offsetY * 0.1f, true);
+		auto* camera = objectManager.getCamera("main");
+		const glm::vec2 currentRotation = camera->getRotation();
+
+		const float newPitch = std::clamp(currentRotation.x + offsetY * 0.1f, -89.0f, 89.0f);
+
+		float newYaw = std::fmod(currentRotation.y + offsetX * 0.1f, 360.0f);
+		if (newYaw < 0.0f) {
+			newYaw += 360.0f;
+		}
+
+		camera->getTransform()->modifyRotate(1, newYaw, false);
+		camera->getTransform()->modifyRotate(2, newPitch, false);
 	}
 
 	lastCursorX = xpos;
