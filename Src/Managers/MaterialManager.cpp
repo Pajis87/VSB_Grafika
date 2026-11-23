@@ -25,7 +25,7 @@ Material* MaterialManager::addMaterial(const std::string& name, std::unique_ptr<
 void MaterialManager::setupMaterials() {
 	addMaterial("basic", std::make_unique<Material>(this->shaderProgramManager->getShaderProgram("basic")));
 	addMaterial("textured", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured"), "Assets/textures/wooden_floor.jpg"));
-	addMaterial("shrek", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured"), "Assets/textures/shrek.png"));
+	addMaterial("shrek", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured_phong"), "Assets/textures/shrek.png"));
 	addMaterial("eb408", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured"), "Assets/textures/eb408.png"));
 	addMaterial("whiteboard", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured"), "Assets/textures/whiteboard.png"));
 	addMaterial("table", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured"), "Assets/textures/table.png"));

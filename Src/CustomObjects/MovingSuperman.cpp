@@ -1,9 +1,10 @@
 // This file was created by Pavel Brazda - BRA0241
 
 #include "MovingSuperman.h"
+#include "../TransformComposite.h"
 
 MovingSuperman::MovingSuperman(Model* model, Material* material, glm::vec3 pointA, glm::vec3 pointB, int id) : DrawableObject(model, material, id), pointA(pointA), pointB(pointB) {
-	/*this->currentPos = pointA;
+	this->currentPos = pointA;
 	this->pointA = pointA;
 	this->pointB = pointB;
 	this->direction = glm::normalize(pointB - pointA);
@@ -11,16 +12,22 @@ MovingSuperman::MovingSuperman(Model* model, Material* material, glm::vec3 point
 	float yaw = glm::degrees(std::atan2(-direction.x, -direction.z));
 	float pitch = glm::degrees(std::asin(glm::clamp(direction.y, -1.0f, 1.0f)));
 
-	translate = static_cast<Translate*>(getTransform().add(std::make_unique<Translate>(currentPos)));
+    auto* transform = new TransformComposite();
+	translate = new Translate(currentPos);
 
-	yawRotate = static_cast<Rotate*>(getTransform().add(std::make_unique<Rotate>(yaw, glm::vec3(0.0f, 1.0f, 0.0f))));
-	pitchRotate = static_cast<Rotate*>(getTransform().add(std::make_unique<Rotate>(pitch, glm::vec3(1.0f, 0.0f, 0.0f))));
+	yawRotate = new Rotate(yaw, glm::vec3(0.0f, 1.0f, 0.0f));
+	pitchRotate = new Rotate(pitch, glm::vec3(1.0f, 0.0f, 0.0f));
 
-	getTransform().add(std::make_unique<Rotate>(180.0f, glm::vec3(0.0f, 1.0f, 0.0f)));*/
+    transform->add(translate);
+    transform->add(yawRotate);
+    transform->add(pitchRotate);
+    transform->add(new Rotate(180.0f, glm::vec3(0.0f, 1.0f, 0.0f)));
+
+    setTransform(transform);
 }
 
 void MovingSuperman::update() {
-    /*bool turned = false;
+    bool turned = false;
 
     if (glm::distance(currentPos, pointB) < 0.01f) {
         direction = glm::normalize(pointA - pointB);
@@ -34,10 +41,10 @@ void MovingSuperman::update() {
     if (turned) {
         float yaw = glm::degrees(std::atan2(-direction.x, -direction.z));
         float pitch = glm::degrees(std::asin(glm::clamp(direction.y, -1.0f, 1.0f)));
-        yawRotate->setAngle(yaw);
-        pitchRotate->setAngle(pitch);
+        yawRotate->modifyRotate(yaw, false);
+        pitchRotate->modifyRotate(pitch, false);
     }
 
     currentPos += direction * 0.02f;
-    translate->setTranslation(currentPos);*/
+    translate->modifyTranslate(currentPos, false);
 }

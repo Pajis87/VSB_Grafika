@@ -13,8 +13,7 @@ public:
 	void update() override;
 private:
 	float t = -1.0f;
-	glm::vec3 pointA = glm::vec3(0, 0, 0);
-	glm::vec3 pointB = glm::vec3(0, 0, 0);
+	glm::mat4x3 movement = glm::mat4x3(0);
 };
 
 #endif

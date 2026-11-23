@@ -318,14 +318,14 @@ void Application::mouseButtonCallback(GLFWwindow* window, int button, int action
 
 				//TODO: ids should be recycled
 				DrawableObject* shrek = objectManager.addObject(name.c_str(), std::make_unique<DrawableObject>(modelManager.getModel("shrek"), materialManager.getMaterial("shrek"), test));
-				//shrek->getTransform().add(std::make_unique<Translate>(glm::vec3(pos.x, pos.y, pos.z)));
+				shrek->setTransform(new Translate(glm::vec3(pos.x, pos.y, pos.z)));
 				sceneManager.getActiveScene()->addObject(shrek);
 				test++;
 			}
 			if (mode == "PLACE_MOVING") {
 				name = "shrek" + std::to_string(test + 100);
 				printf("Adding new moving superman with id %d\n", test);
-				DrawableObject* movingSuperman = objectManager.addObject(name.c_str(), std::make_unique<MovingSuperman>(modelManager.getModel("superman"), materialManager.getMaterial("basic"), pointA, pointB, test + 100));
+				DrawableObject* movingSuperman = objectManager.addObject(name.c_str(), std::make_unique<MovingSuperman>(modelManager.getModel("superman"), materialManager.getMaterial("phong"), pointA, pointB, test + 100));
 				sceneManager.getActiveScene()->addObject(movingSuperman);
 				test++;
 			}
