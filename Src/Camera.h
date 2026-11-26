@@ -4,9 +4,9 @@
 #define CAMERA_H
 
 #include "includer.h"
-#include "Observer.h"
+#include "Helpers/Observer.h"
 #include "SceneObject.h"
-#include "Subject.h"
+#include "Helpers/Subject.h"
 
 class Camera: public Observer, public Subject, public SceneObject {
 public:

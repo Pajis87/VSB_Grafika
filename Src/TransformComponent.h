@@ -4,7 +4,7 @@
 #define TRANSFORM_COMPONENT_H
 
 #include "includer.h"
-#include "Subject.h"
+#include "Helpers/Subject.h"
 
 class TransformComposite;
 

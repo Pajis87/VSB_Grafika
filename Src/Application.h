@@ -4,7 +4,7 @@
 #define EASY_GL_H
 
 #include "Scene.h"
-#include "Subject.h"
+#include "Helpers/Subject.h"
 #include "Managers/SceneManager.h"
 #include "Managers/ObjectManager.h"
 #include "Managers/ModelManager.h"

@@ -4,7 +4,7 @@
 #define FIREFLY_H
 
 #include "../DrawableObject.h"
-#include "../Translate.h"
+#include "Helpers/CubicBezierCurve.h"
 
 class Firefly : public DrawableObject {
 public:
@@ -13,7 +13,7 @@ public:
 	void update() override;
 private:
 	float t = -1.0f;
-	glm::mat4x3 movement = glm::mat4x3(0);
+	CubicBezierCurve curve;
 };
 
 #endif

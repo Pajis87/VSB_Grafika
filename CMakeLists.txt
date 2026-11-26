@@ -4,7 +4,6 @@ project(VSB_Grafika LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# 1. Find system-installed libraries on Fedora
 find_package(OpenGL REQUIRED)
 find_package(glfw3 REQUIRED)
 find_package(glm REQUIRED)
@@ -21,6 +20,9 @@ file(GLOB PROJECT_SOURCES CONFIGURE_DEPENDS
 
     "${CMAKE_CURRENT_SOURCE_DIR}/Src/Lights/*.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Src/Lights/*.h"
+
+    "${CMAKE_CURRENT_SOURCE_DIR}/Src/Helpers/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Src/Helpers/*.h"
 
     "${CMAKE_CURRENT_SOURCE_DIR}/Src/*.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Src/*.h"
