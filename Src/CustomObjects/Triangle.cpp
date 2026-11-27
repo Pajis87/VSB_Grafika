@@ -2,9 +2,9 @@
 
 #include "Triangle.h"
 
-#include "../TransformComposite.h"
-#include "../Rotate.h"
-#include "../Translate.h"
+#include "../Helpers/Transforms/TransformComposite.h"
+#include "../Helpers/Transforms/Rotate.h"
+#include "../Helpers/Transforms/Translate.h"
 
 Triangle::Triangle(Model* model, Material* material) : DrawableObject(model, material) {
 	auto* t = new TransformComposite();

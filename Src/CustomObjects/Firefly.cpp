@@ -2,9 +2,9 @@
 
 #include "Firefly.h"
 
-#include "../Scale.h"
-#include "../TransformComposite.h"
-#include "../Translate.h"
+#include "../Helpers/Transforms/Scale.h"
+#include "../Helpers/Transforms/TransformComposite.h"
+#include "../Helpers/Transforms/Translate.h"
 
 Firefly::Firefly(Model* model, Material* material) : DrawableObject(model, material) {
 	auto* transform = new TransformComposite();

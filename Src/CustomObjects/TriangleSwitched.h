@@ -5,7 +5,7 @@
 
 #include "../DrawableObject.h"
 #include "../Materials//Material.h"
-#include "../Rotate.h"
+#include "../Helpers/Transforms/Rotate.h"
 
 class TriangleSwitched : public DrawableObject {
 public:

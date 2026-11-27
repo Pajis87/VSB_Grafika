@@ -4,8 +4,8 @@
 #define SCENEOBJECT_H
 
 
-#include "TransformComponent.h"
-#include "NoTransform.h"
+#include "Helpers/Transforms/TransformComponent.h"
+#include "Helpers/Transforms/NoTransform.h"
 
 class SceneObject {
 public:

@@ -24,6 +24,9 @@ file(GLOB PROJECT_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/Src/Helpers/*.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Src/Helpers/*.h"
 
+    "${CMAKE_CURRENT_SOURCE_DIR}/Src/Helpers/Transforms/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Src/Helpers/Transforms/*.h"
+
     "${CMAKE_CURRENT_SOURCE_DIR}/Src/*.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Src/*.h"
 )
@@ -37,6 +40,8 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/Src/Managers
     ${CMAKE_CURRENT_SOURCE_DIR}/Src/Materials
     ${CMAKE_CURRENT_SOURCE_DIR}/Src/Lights
+    ${CMAKE_CURRENT_SOURCE_DIR}/Src/Helpers
+    ${CMAKE_CURRENT_SOURCE_DIR}/Src/Helpers/Transforms
     ${CMAKE_CURRENT_SOURCE_DIR}/libs/
     ${CMAKE_CURRENT_SOURCE_DIR}/libs/glad/include
 )

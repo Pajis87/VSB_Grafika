@@ -1,8 +1,8 @@
 // This file was created by Pavel Brazda - BRA0241
 
-#include "../TransformComposite.h"
+#include "../Helpers/Transforms/TransformComposite.h"
 #include "TriangleSwitched.h"
-#include "../Translate.h"
+#include "../Helpers/Transforms/Translate.h"
 
 
 TriangleSwitched::TriangleSwitched(Model* model, Material* material) : DrawableObject(model, material) {

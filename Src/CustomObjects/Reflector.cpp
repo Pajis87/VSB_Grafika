@@ -2,10 +2,10 @@
 
 #include "Reflector.h"
 
-#include "../Scale.h"
-#include "../TransformComposite.h"
-#include "../Rotate.h"
-#include "../Translate.h"
+#include "../Helpers/Transforms/Scale.h"
+#include "../Helpers/Transforms/TransformComposite.h"
+#include "../Helpers/Transforms/Rotate.h"
+#include "../Helpers/Transforms/Translate.h"
 
 Reflector::Reflector(Model* model, Material* material, const int index) : DrawableObject(model, material) {
 	auto* lightTransform = new TransformComposite();

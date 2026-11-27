@@ -4,7 +4,7 @@
 #define REFLECTOR_H
 
 #include "../DrawableObject.h"
-#include "../Translate.h"
+#include "../Helpers/Transforms/Translate.h"
 
 class Reflector : public DrawableObject {
 public:

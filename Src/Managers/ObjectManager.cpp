@@ -4,11 +4,11 @@
 
 #include "../CustomObjects/Firefly.h"
 #include "../CustomObjects/Reflector.h"
-#include "../TransformComposite.h"
+#include "../Helpers/Transforms/TransformComposite.h"
 #include "../CustomObjects/TriangleSwitched.h"
-#include "../Rotate.h"
-#include "../Translate.h"
-#include "../Scale.h"
+#include "../Helpers/Transforms/Rotate.h"
+#include "../Helpers/Transforms/Translate.h"
+#include "../Helpers/Transforms/Scale.h"
 
 #include "../CustomObjects/Triangle.h"
 

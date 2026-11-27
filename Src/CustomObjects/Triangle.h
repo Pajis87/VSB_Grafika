@@ -4,8 +4,7 @@
 #define TRIANGLE_H
 
 #include "../DrawableObject.h"
-#include "../ShaderProgram.h"
-#include "../Rotate.h"
+#include "../Helpers/Transforms/Rotate.h"
 
 class Triangle : public DrawableObject {
 public:

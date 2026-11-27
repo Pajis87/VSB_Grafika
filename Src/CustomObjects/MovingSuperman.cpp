@@ -1,7 +1,7 @@
 // This file was created by Pavel Brazda - BRA0241
 
 #include "MovingSuperman.h"
-#include "../TransformComposite.h"
+#include "../Helpers/Transforms/TransformComposite.h"
 
 MovingSuperman::MovingSuperman(Model* model, Material* material, glm::vec3 pointA, glm::vec3 pointB, int id) : DrawableObject(model, material, id), pointA(pointA), pointB(pointB) {
 	this->currentPos = pointA;

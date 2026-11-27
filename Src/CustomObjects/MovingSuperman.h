@@ -4,8 +4,8 @@
 #define MOVING_SUPERMAN_H
 
 #include "../DrawableObject.h"
-#include "../Translate.h"
-#include "../Rotate.h"
+#include "../Helpers/Transforms/Translate.h"
+#include "../Helpers/Transforms/Rotate.h"
 
 class MovingSuperman : public DrawableObject {
 public:
