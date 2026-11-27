@@ -2,6 +2,19 @@
 
 #include "CubicBezierCurve.h"
 
+glm::vec3 CubicBezierCurve::returnDerivative(const float t) const {
+    const auto dParameters = glm::vec4(3.0f * t * t, 2.0f * t, 1.0f, 0.0f);
+    return dParameters * basePolynomials * glm::transpose(pointsMatrix);
+}
+
+float CubicBezierCurve::getSpeed(const float t) const {
+    return glm::length(returnDerivative(t));
+}
+
+glm::vec3 CubicBezierCurve::getDirection(const float t) const {
+    return glm::normalize(returnDerivative(t));
+}
+
 void CubicBezierCurve::buildPointsMatrix() {
     for (int i = 0; i < 4; i++) {
         pointsMatrix[i] = points.at(i);
@@ -15,15 +28,8 @@ CubicBezierCurve::CubicBezierCurve(): Curve(4) {
 }
 
 glm::vec3 CubicBezierCurve::returnValue(const float t) {
-    const auto A = glm::mat4(
-        glm::vec4(-1.0, 3.0, -3.0, 1.0),
-        glm::vec4(3.0, -6.0, 3.0, 0),
-        glm::vec4(-3.0, 3.0, 0, 0),
-        glm::vec4(1, 0, 0, 0)
-    );
-
     const auto parameters = glm::vec4(t * t * t, t * t, t, 1.0f);
-    return parameters * A * glm::transpose(pointsMatrix);
+    return parameters * basePolynomials * glm::transpose(pointsMatrix);
 }
 
 glm::vec3 CubicBezierCurve::getByIndex(const int index) const {

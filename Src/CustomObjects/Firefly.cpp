@@ -28,18 +28,8 @@ void Firefly::update() {
 		t = 0.0f;
 	}
 
-	/*float distance = glm::distance(glm::vec3(movement[0][0], movement[0][1], movement[0][2]), glm::vec3(movement[1][0], movement[1][1], movement[1][2]))
-		+ glm::distance(glm::vec3(movement[1][0], movement[1][1], movement[1][2]), glm::vec3(movement[2][0], movement[2][1], movement[2][2]))
-		+ glm::distance(glm::vec3(movement[2][0], movement[2][1], movement[2][2]), glm::vec3(movement[3][0], movement[3][1], movement[3][2]));
-	if (distance > 0.001f) {
-		t += static_cast<float>(0.05 / distance);
-		t = glm::clamp(t, 0.0f, 1.0f);
-	} else {
-		t = 1.0f;
-	}*/
-
-
 
 	this->transform->modifyTranslate(0, curve.getValue(t), false);
-	t += 0.005f;
+
+	t += 0.2f / curve.getSpeed(t);
 }
