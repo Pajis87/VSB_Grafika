@@ -11,7 +11,7 @@ Car::Car(Model* model, Material* material, SplineCurve* curve) : DrawableObject(
 	auto *transform = new TransformComposite();
 	transform->add(new Translate(glm::vec3(0, 0, 0)));
 	transform->add(new Rotate(0.0f, glm::vec3(0.0f, 1.0f, 0.0f)));
-	transform->add(new Rotate(0.0f, glm::vec3(0.0f, 0.0f, 1.0f)));
+	transform->add(new Rotate(0.0f, glm::vec3(1.0f, 0.0f, 0.0f))); // pitch around the model's side axis (model faces +Z)
 
 	this->setTransform(transform);
 
@@ -24,13 +24,14 @@ void Car::update() {
 		t = 0.0f;
 	}
 
-	const glm::vec3 direction = curve->getDirection(t);
+	const glm::vec3 direction = curve->getDirection(t); // TODO: Look into this
 	const float yaw = glm::degrees(std::atan2(direction.x, direction.z));
 	const float pitch = glm::degrees(std::atan2(direction.y, glm::length(glm::vec2(direction.x, direction.z))));
 
 	this->transform->modifyTranslate(0, curve->getValue(t), false);
 	this->transform->modifyRotate(1, yaw, false);
-	this->transform->modifyRotate(2, pitch, false);
+	// Positive rotation around X tilts +Z downwards, so negate to point the nose up when climbing
+	this->transform->modifyRotate(2, -pitch, false);
 
 	t += 0.03f / curve->getSpeed(t);
 }
