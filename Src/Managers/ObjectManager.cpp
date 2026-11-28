@@ -209,7 +209,7 @@ void ObjectManager::setupObjects() {
 		DrawableObject* controlPoint = addObject("controlPoint" + std::to_string(i), std::make_unique<DrawableObject>(
 			this->modelManager->getModel("sphere"),
 			this->materialManager->getMaterial("basic"),
-			0.5f
+			200 + i
 		));
 		auto* controlPointTransform = new TransformComposite();
 		controlPointTransform->add(carCurveTransforms[i]);

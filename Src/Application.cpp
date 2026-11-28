@@ -13,7 +13,7 @@ glm::vec3 pointA(0.0f, 0.0f, 0.0f);
 glm::vec3 pointB(0.0f, 0.0f, 0.0f);
 std::string mode = "PLACE";
 
-DrawableObject* movedControlPoints = nullptr; // TODO: move all of these somewhere where it makes sense
+DrawableObject* movedControlPoint = nullptr; // TODO: move all of these somewhere where it makes sense
 
 Application* Application::instance = nullptr;
 Application* Application::getInstance() {
@@ -273,7 +273,7 @@ void Application::mouseButtonCallback(GLFWwindow* window, int button, int action
 		leftMouseButtonDown = true;
 		GLbyte color[4];
 		GLfloat depth;
-		GLuint index;
+		GLuint index; // TODO: change to id, why is it index?
 
 		GLint x = (GLint)lastCursorX;
 		GLint y = (GLint)lastCursorY;
@@ -285,6 +285,13 @@ void Application::mouseButtonCallback(GLFWwindow* window, int button, int action
 		glReadPixels(x, newy, 1, 1, GL_STENCIL_INDEX, GL_UNSIGNED_INT, &index);
 
 		printf("Clicked on pixel %d, %d, color %02hhx%02hhx%02hhx%02hhx, depth %f, stencil index %u\n", x, y, color[0], color[1], color[2], color[3], depth, index);
+
+		if (index >= 200) {
+			movedControlPoint = objectManager.getObject("controlPoint" + std::to_string(index - 200));
+			//movedControlPoint->visible = false;
+			return;
+		}
+
 		std::string name = "shrek" + std::to_string(index);
 
 		if (mode == "SELECT") {
@@ -370,7 +377,21 @@ void Application::cursorPositionCallback(GLFWwindow* window, double xpos, double
 		camera->getTransform()->modifyRotate(2, newPitch, false);
 	}
 
-	if (movedControlPoints != nullptr && leftMouseButtonDown) {
+	if (leftMouseButtonDown && movedControlPoint != nullptr) {
+		const auto* camera = objectManager.getCamera("main");
+		const glm::mat4 view = camera->getViewMatrix();
+
+		const glm::vec3 right = glm::vec3(view[0][0], view[1][0], view[2][0]);
+		const glm::vec3 up    = glm::vec3(view[0][1], view[1][1], view[2][1]);
+
+		const glm::vec3 pointPosition = movedControlPoint->getTransform()->getPosition();
+		const float distance = glm::length(pointPosition - camera->getPosition());
+		const float unitsPerPixel = 2.0f * distance * std::tan(glm::radians(60.0f) / 2.0f) / windowResolutionY;
+
+		const glm::vec3 delta = (-offsetX * right + offsetY * up) * unitsPerPixel;
+
+		movedControlPoint->getTransform()->modifyTranslate(0, delta, true);
+	}
 
 	lastCursorX = xpos;
 	lastCursorY = ypos;
