@@ -7,7 +7,7 @@
 #include "../Helpers/Transforms/Translate.h"
 #include "../Helpers/Transforms/Rotate.h"
 
-Car::Car(Model* model, Material* material, const int curveSegmentCount, std::vector<TransformComponent*> curveTransforms) : DrawableObject(model, material) {
+Car::Car(Model* model, Material* material, SplineCurve* curve) : DrawableObject(model, material) {
 	auto *transform = new TransformComposite();
 	transform->add(new Translate(glm::vec3(0, 0, 0)));
 	transform->add(new Rotate(0.0f, glm::vec3(0.0f, 1.0f, 0.0f)));
@@ -15,7 +15,7 @@ Car::Car(Model* model, Material* material, const int curveSegmentCount, std::vec
 
 	this->setTransform(transform);
 
-	this->curve = new SplineCurve(curveSegmentCount, curveTransforms, Continuity::C1);
+	this->curve = curve;
 	this->transform->modifyTranslate(0, curve->getValue(t), false);
 }
 

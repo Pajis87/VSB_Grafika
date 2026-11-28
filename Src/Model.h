@@ -8,8 +8,9 @@
 class Model {
 public:
 	Model(std::span<const float> vertexData, std::vector<int> attributeSizes);
+	virtual ~Model() = default;
 	void setStride(int stride);
-	void draw();
+	virtual void draw();
 
 protected:
 	static int modelIndex;

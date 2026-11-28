@@ -3,6 +3,7 @@
 #include "ObjectManager.h"
 
 #include "Car.h"
+#include "../CurveModel.h"
 #include "../CustomObjects/Firefly.h"
 #include "../CustomObjects/Reflector.h"
 #include "../Helpers/Transforms/TransformComposite.h"
@@ -205,7 +206,7 @@ void ObjectManager::setupObjects() {
 	carCurveTransforms.push_back(new Translate(glm::vec3(0.0f, 1.0f, 0.0f)));
 
 
-	for (int i = 0; i < 6; i++) {
+	for (int i = 0; i < 7; i++) {
 		DrawableObject* controlPoint = addObject("controlPoint" + std::to_string(i), std::make_unique<DrawableObject>(
 			this->modelManager->getModel("sphere"),
 			this->materialManager->getMaterial("basic"),
@@ -217,11 +218,22 @@ void ObjectManager::setupObjects() {
 		controlPoint->setTransform(controlPointTransform);
 	}
 
+	auto* carCurve = new SplineCurve(2, carCurveTransforms, Continuity::C1);
+
+	Model* carCurveModel = this->modelManager->addModel("carCurve", std::make_unique<CurveModel>(
+		carCurve,
+		static_cast<float>(carCurve->getSegmentCount()),
+		200
+	));
+	addObject("carCurve", std::make_unique<DrawableObject>(
+		carCurveModel,
+		this->materialManager->getMaterial("basic")
+	));
+
 	DrawableObject* car = addObject("car", std::make_unique<Car>(
 		this->modelManager->getModel("superman"),
 		this->materialManager->getMaterial("phong"),
-		2,
-		carCurveTransforms
+		carCurve
 	));
 
 

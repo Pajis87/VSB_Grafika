@@ -381,7 +381,7 @@ void Application::cursorPositionCallback(GLFWwindow* window, double xpos, double
 		const auto* camera = objectManager.getCamera("main");
 		const glm::mat4 view = camera->getViewMatrix();
 
-		const glm::vec3 right = glm::vec3(view[0][0], view[1][0], view[2][0]);
+		const glm::vec3 right = glm::vec3(view[0][0], view[1][0], view[2][0]); // TODO: understand
 		const glm::vec3 up    = glm::vec3(view[0][1], view[1][1], view[2][1]);
 
 		const glm::vec3 pointPosition = movedControlPoint->getTransform()->getPosition();

@@ -8,7 +8,7 @@
 
 class Car : public DrawableObject {
 public:
-	Car(Model* model, Material* material, int curveSegmentCount, std::vector<TransformComponent*> curveTransforms);
+	Car(Model* model, Material* material, SplineCurve* curve);
 
 	void update() override;
 private:
