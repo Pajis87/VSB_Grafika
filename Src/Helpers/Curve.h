@@ -14,7 +14,9 @@ protected:
 public:
     virtual ~Curve() = default;
 
-    glm::vec3 getValue(float t);
+    virtual glm::vec3 getValue(float t);
+    virtual float getSpeed(float t) = 0;
+    virtual glm::vec3 getDirection(float t) = 0;
 };
 
 #endif

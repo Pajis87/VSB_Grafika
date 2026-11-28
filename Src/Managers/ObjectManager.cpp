@@ -2,6 +2,7 @@
 
 #include "ObjectManager.h"
 
+#include "Car.h"
 #include "../CustomObjects/Firefly.h"
 #include "../CustomObjects/Reflector.h"
 #include "../Helpers/Transforms/TransformComposite.h"
@@ -61,6 +62,7 @@ Light* ObjectManager::addLight(const std::string& name, std::unique_ptr<Light> l
 
 
 void ObjectManager::setupObjects() {
+	// TODO: sort the objects, make it make sense
 	auto* mainCameraTransform = new TransformComposite();
 	mainCameraTransform->add(new Translate(glm::vec3(0.0f, 1.5f, 0.0f)));
 	mainCameraTransform->add(new Rotate(0.0f, glm::vec3(0.0f, 1.0f, 0.0f)));
@@ -191,6 +193,24 @@ void ObjectManager::setupObjects() {
 	}
 
 
+	std::vector<TransformComponent*> carCurveTransforms;
+	carCurveTransforms.push_back(new Translate(glm::vec3(0.0f, 1.0f, 0.0f)));
+	carCurveTransforms.push_back(new Translate(glm::vec3(2.0f, 4.0f, 0.0f)));
+	carCurveTransforms.push_back(new Translate(glm::vec3(0.0f, 2.0f, 3.0f)));
+
+	carCurveTransforms.push_back(new Translate(glm::vec3(4.0f, 3.0f, 4.0f)));
+
+	carCurveTransforms.push_back(new Translate(glm::vec3(-2.0f, 2.0f, 0.0f)));
+	carCurveTransforms.push_back(new Translate(glm::vec3(2.0f, 4.0f, 3.0f)));
+	carCurveTransforms.push_back(new Translate(glm::vec3(0.0f, 1.0f, 0.0f)));
+
+	DrawableObject* car = addObject("car", std::make_unique<Car>(
+		this->modelManager->getModel("superman"),
+		this->materialManager->getMaterial("phong"),
+		2,
+		carCurveTransforms
+	));
+	car->setTransform(new Translate(glm::vec3(0.0f, 2.0f, 0.0f)));
 
 
 

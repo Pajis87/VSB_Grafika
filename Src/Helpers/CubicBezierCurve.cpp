@@ -11,11 +11,11 @@ void CubicBezierCurve::updateObserver() {
     buildPointsMatrix();
 }
 
-float CubicBezierCurve::getSpeed(const float t) const {
+float CubicBezierCurve::getSpeed(const float t) {
     return glm::length(returnDerivative(t));
 }
 
-glm::vec3 CubicBezierCurve::getDirection(const float t) const {
+glm::vec3 CubicBezierCurve::getDirection(const float t) {
     return glm::normalize(returnDerivative(t));
 }
 
@@ -25,14 +25,15 @@ void CubicBezierCurve::buildPointsMatrix() {
     }
 }
 
-CubicBezierCurve::CubicBezierCurve(std::vector<TransformComponent*> &pointTransforms) { // TODO: might be better to just have 4 parameters
+CubicBezierCurve::CubicBezierCurve(std::vector<TransformComponent*> pointTransforms) { // TODO: might be better to just have 4 parameters, maybe not, since it acts as SplineCurve now
     if (pointTransforms.size() != 4) {
-        throw std::invalid_argument("Cubic bezier curve has to be constructed with 4 points");
+        throw std::invalid_argument("Cubic bezier curve has to be constructed from 4 points");
     }
     for (int i = 0; i < 4; i++) {
         pointTransforms.at(i)->attach(this);
         this->pointTransforms.push_back(pointTransforms.at(i));
     }
+    buildPointsMatrix();
 }
 
 glm::vec3 CubicBezierCurve::returnValue(const float t) {

@@ -51,6 +51,9 @@ void SceneManager::setupScenes() {
 	forest->skybox = objectManager->getObject("skybox_dark");
 	forest_day->skybox = objectManager->getObject("skybox");
 
+
+	forest_day->addObject(objectManager->getObject("car"));
+
 	for (int i = 0; i < 500; i++) {
 		forest->addObject(objectManager->getObject("tree" + std::to_string(i)));
 		forest_day->addObject(objectManager->getObject("tree" + std::to_string(i)));
@@ -86,6 +89,7 @@ void SceneManager::setupScenes() {
 
 	forest->setActiveCamera(objectManager->getCamera("main"));
 	forest_day->setActiveCamera(objectManager->getCamera("main"));
+
 
 	/*Scene* solar_system = addScene("solar_system", std::make_unique<Scene>());
 

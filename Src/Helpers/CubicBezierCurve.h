@@ -20,13 +20,13 @@ protected:
     glm::vec3 returnDerivative(float t) const;
     void updateObserver() override;
 public:
-    CubicBezierCurve(std::vector<TransformComponent*> &pointTransforms);
+    CubicBezierCurve(std::vector<TransformComponent*> pointTransforms);
 
     TransformComponent* getByIndex(int index) const;
     void setByIndex(int index, TransformComponent* pointTransform);
 
-    float getSpeed(float t) const;
-    glm::vec3 getDirection(float t) const;
+    float getSpeed(float t) override;
+    glm::vec3 getDirection(float t) override;
 };
 
 #endif
