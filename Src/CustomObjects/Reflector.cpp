@@ -1,6 +1,7 @@
 // This file was created by Pavel Brazda - BRA0241
 
 #include "Reflector.h"
+#include "Application.h"
 
 #include "../Helpers/Transforms/Scale.h"
 #include "../Helpers/Transforms/TransformComposite.h"
@@ -31,7 +32,8 @@ void Reflector::update() {
 	float angleDistance = glm::length(delta);
 
 	if (angleDistance > 0.001f) {
-		t += 1.5f / angleDistance;
+		const float angularSpeed = 90.0f; // degrees per second
+		t += angularSpeed * Application::getInstance()->getDeltaTime() / angleDistance;
 		t = glm::clamp(t, 0.0f, 1.0f);
 	} else {
 		t = 1.0f;

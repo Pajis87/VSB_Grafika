@@ -1,6 +1,7 @@
 // This file was created by Pavel Brazda - BRA0241
 
 #include "Triangle.h"
+#include "Application.h"
 
 #include "../Helpers/Transforms/TransformComposite.h"
 #include "../Helpers/Transforms/Rotate.h"
@@ -19,6 +20,6 @@ Triangle::Triangle(Model* model, Material* material) : DrawableObject(model, mat
 }
 
 void Triangle::update() {
-	y_rotate_angle += 0.5f;
+	y_rotate_angle += 30.0f * Application::getInstance()->getDeltaTime(); // degrees per second
 	y_rotate_transform->modifyRotate(y_rotate_angle, false);
 }

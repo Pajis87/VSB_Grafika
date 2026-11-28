@@ -31,8 +31,17 @@ public:
 
 	void setupManagers();
 
+	float getDeltaTime() const;
+
 	float windowAspect = 1.0f;
 private:
+	void updateDeltaTime();
+
+	float deltaTime = 0.0f;   // seconds since the previous frame
+	double lastFrameTime = 0.0;
+	static constexpr float maxDeltaTime = 0.1f; // prevents huge jumps after stalls (window drag, breakpoint)
+	float cameraSpeed = 4.8f; // units per second
+
 	Application();
 	static Application* instance;
 	GLFWwindow* window;

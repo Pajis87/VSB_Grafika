@@ -2,6 +2,7 @@
 
 #include "../Helpers/Transforms/TransformComposite.h"
 #include "TriangleSwitched.h"
+#include "Application.h"
 #include "../Helpers/Transforms/Translate.h"
 
 
@@ -17,6 +18,6 @@ TriangleSwitched::TriangleSwitched(Model* model, Material* material) : DrawableO
 }
 
 void TriangleSwitched::update() {
-	y_rotation_angle += 0.5f;
+	y_rotation_angle += 30.0f * Application::getInstance()->getDeltaTime(); // degrees per second
 	y_rotation_transform->modifyRotate(y_rotation_angle, false);
 }

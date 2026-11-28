@@ -121,8 +121,20 @@ bool Application::running() {
 }
 
 
+float Application::getDeltaTime() const {
+	return deltaTime;
+}
+
+void Application::updateDeltaTime() {
+	const double currentTime = glfwGetTime();
+	deltaTime = std::min(static_cast<float>(currentTime - lastFrameTime), maxDeltaTime);
+	lastFrameTime = currentTime;
+}
+
 void Application::run() {
+	lastFrameTime = glfwGetTime();
 	while (this->running()) {
+		this->updateDeltaTime();
 		this->startFrame();
 
 		auto* transform = objectManager.getCamera("main")->getTransform();
@@ -142,8 +154,8 @@ void Application::run() {
 		}
 
 
-		transform->modifyTranslate(0, forward * actualForwardSpeed, true);
-		transform->modifyTranslate(0, right * actualRightSpeed, true);
+		transform->modifyTranslate(0, forward * actualForwardSpeed * deltaTime, true);
+		transform->modifyTranslate(0, right * actualRightSpeed * deltaTime, true);
 
 
 		this->endFrame();
@@ -204,29 +216,29 @@ void Application::keyCallback(GLFWwindow* window, int key, int scancode, int act
 	}
 
 	if (key == GLFW_KEY_W && action == GLFW_PRESS) {
-		forwardSpeed += 0.08f;
+		forwardSpeed += cameraSpeed;
 	}
 	if (key == GLFW_KEY_S && action == GLFW_PRESS) {
-		forwardSpeed -= 0.08f;
+		forwardSpeed -= cameraSpeed;
 	}
 	if (key == GLFW_KEY_D && action == GLFW_PRESS) {
-		rightSpeed += 0.08f;
+		rightSpeed += cameraSpeed;
 	}
 	if (key == GLFW_KEY_A && action == GLFW_PRESS) {
-		rightSpeed -= 0.08f;
+		rightSpeed -= cameraSpeed;
 	}
 
 	if (key == GLFW_KEY_W && action == GLFW_RELEASE) {
-		forwardSpeed -= 0.08f;
+		forwardSpeed -= cameraSpeed;
 	}
 	if (key == GLFW_KEY_S && action == GLFW_RELEASE) {
-		forwardSpeed += 0.08f;
+		forwardSpeed += cameraSpeed;
 	}
 	if (key == GLFW_KEY_D && action == GLFW_RELEASE) {
-		rightSpeed -= 0.08f;
+		rightSpeed -= cameraSpeed;
 	}
 	if (key == GLFW_KEY_A && action == GLFW_RELEASE) {
-		rightSpeed += 0.08f;
+		rightSpeed += cameraSpeed;
 	}
 
 	if (key == GLFW_KEY_BACKSPACE && action == GLFW_PRESS) {

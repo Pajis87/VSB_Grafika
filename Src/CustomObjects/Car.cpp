@@ -1,6 +1,7 @@
 // This file was created by Pavel Brazda - BRA0241
 
 #include "Car.h"
+#include "Application.h"
 
 #include "../Helpers/Transforms/Scale.h"
 #include "../Helpers/Transforms/TransformComposite.h"
@@ -33,5 +34,6 @@ void Car::update() {
 	// Positive rotation around X tilts +Z downwards, so negate to point the nose up when climbing
 	this->transform->modifyRotate(2, -pitch, false);
 
-	t += 0.03f / curve->getSpeed(t);
+	const float speed = 1.8f; // units per second
+	t += speed * Application::getInstance()->getDeltaTime() / curve->getSpeed(t);
 }

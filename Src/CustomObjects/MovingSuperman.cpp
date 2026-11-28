@@ -1,6 +1,7 @@
 // This file was created by Pavel Brazda - BRA0241
 
 #include "MovingSuperman.h"
+#include "Application.h"
 #include "../Helpers/Transforms/TransformComposite.h"
 
 MovingSuperman::MovingSuperman(Model* model, Material* material, glm::vec3 pointA, glm::vec3 pointB, int id) : DrawableObject(model, material, id), pointA(pointA), pointB(pointB) {
@@ -45,6 +46,10 @@ void MovingSuperman::update() {
         pitchRotate->modifyRotate(pitch, false);
     }
 
-    currentPos += direction * 0.02f;
+    // Never step past the target, otherwise with a larger deltaTime the 0.01 arrival check could be skipped
+    const float speed = 1.2f; // units per second
+    const glm::vec3 target = glm::dot(direction, pointB - pointA) > 0.0f ? pointB : pointA;
+    const float step = std::min(speed * Application::getInstance()->getDeltaTime(), glm::distance(currentPos, target));
+    currentPos += direction * step;
     translate->modifyTranslate(currentPos, false);
 }

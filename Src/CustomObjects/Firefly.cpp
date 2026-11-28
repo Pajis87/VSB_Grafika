@@ -1,6 +1,7 @@
 // This file was created by Pavel Brazda - BRA0241
 
 #include "Firefly.h"
+#include "Application.h"
 
 #include "../Helpers/Transforms/Scale.h"
 #include "../Helpers/Transforms/TransformComposite.h"
@@ -37,5 +38,6 @@ void Firefly::update() {
 
 	this->transform->modifyTranslate(0, curve->getValue(t), false);
 
-	t += 0.2f / curve->getSpeed(t);
+	const float speed = 12.0f; // units per second
+	t += speed * Application::getInstance()->getDeltaTime() / curve->getSpeed(t);
 }
