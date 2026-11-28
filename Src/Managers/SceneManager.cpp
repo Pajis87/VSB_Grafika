@@ -53,6 +53,9 @@ void SceneManager::setupScenes() {
 
 
 	forest_day->addObject(objectManager->getObject("car"));
+	for (int i = 0; i < 6; i++) {
+		forest_day->addObject(objectManager->getObject("controlPoint" + std::to_string(i)));
+	}
 
 	for (int i = 0; i < 500; i++) {
 		forest->addObject(objectManager->getObject("tree" + std::to_string(i)));

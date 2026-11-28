@@ -204,6 +204,19 @@ void ObjectManager::setupObjects() {
 	carCurveTransforms.push_back(new Translate(glm::vec3(2.0f, 4.0f, 3.0f)));
 	carCurveTransforms.push_back(new Translate(glm::vec3(0.0f, 1.0f, 0.0f)));
 
+
+	for (int i = 0; i < 6; i++) {
+		DrawableObject* controlPoint = addObject("controlPoint" + std::to_string(i), std::make_unique<DrawableObject>(
+			this->modelManager->getModel("sphere"),
+			this->materialManager->getMaterial("basic"),
+			0.5f
+		));
+		auto* controlPointTransform = new TransformComposite();
+		controlPointTransform->add(carCurveTransforms[i]);
+		controlPointTransform->add(new Scale(glm::vec3(0.2f)));
+		controlPoint->setTransform(controlPointTransform);
+	}
+
 	DrawableObject* car = addObject("car", std::make_unique<Car>(
 		this->modelManager->getModel("superman"),
 		this->materialManager->getMaterial("phong"),

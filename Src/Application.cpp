@@ -13,6 +13,8 @@ glm::vec3 pointA(0.0f, 0.0f, 0.0f);
 glm::vec3 pointB(0.0f, 0.0f, 0.0f);
 std::string mode = "PLACE";
 
+DrawableObject* movedControlPoints = nullptr; // TODO: move all of these somewhere where it makes sense
+
 Application* Application::instance = nullptr;
 Application* Application::getInstance() {
 	if (instance == nullptr) {
@@ -367,6 +369,8 @@ void Application::cursorPositionCallback(GLFWwindow* window, double xpos, double
 		camera->getTransform()->modifyRotate(1, newYaw, false);
 		camera->getTransform()->modifyRotate(2, newPitch, false);
 	}
+
+	if (movedControlPoints != nullptr && leftMouseButtonDown) {
 
 	lastCursorX = xpos;
 	lastCursorY = ypos;

@@ -15,7 +15,7 @@ Car::Car(Model* model, Material* material, const int curveSegmentCount, std::vec
 
 	this->setTransform(transform);
 
-	this->curve = new SplineCurve(curveSegmentCount, curveTransforms);
+	this->curve = new SplineCurve(curveSegmentCount, curveTransforms, Continuity::C1);
 	this->transform->modifyTranslate(0, curve->getValue(t), false);
 }
 
@@ -32,5 +32,5 @@ void Car::update() {
 	this->transform->modifyRotate(1, yaw, false);
 	this->transform->modifyRotate(2, pitch, false);
 
-	t += 0.02f / curve->getSpeed(t);
+	t += 0.03f / curve->getSpeed(t);
 }
