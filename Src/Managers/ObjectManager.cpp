@@ -4,6 +4,7 @@
 
 #include "Car.h"
 #include "../CurveModel.h"
+#include "../InstancedDrawableObject.h"
 #include "../CustomObjects/Firefly.h"
 #include "../CustomObjects/Reflector.h"
 #include "../Helpers/Transforms/TransformComposite.h"
@@ -135,8 +136,9 @@ void ObjectManager::setupObjects() {
 	sphere1->setTransform(sphereTransform);
 
 
-	// Trees
-	for (int i = 0; i < 500; i++) {
+	// Trees, drawn with a single instanced draw call
+	std::vector<TransformComponent*> treeTransforms;
+	for (int i = 0; i < 2000; i++) {
 		float tree_randomX, tree_randomZ;
 		const float holeHalfSize = 10.0f;
 		do {
@@ -153,13 +155,13 @@ void ObjectManager::setupObjects() {
 		treeTransform->add(new Rotate(tree_randomRotZ, glm::vec3(1.0f, 0.0f, 0.0f)));
 		treeTransform->add(new Scale(glm::vec3(tree_randomScale)));
 
-		DrawableObject* tree = addObject("tree" + std::to_string(i), std::make_unique<DrawableObject>(
-			this->modelManager->getModel("tree3"),
-			this->materialManager->getMaterial("tree3")
-		));
-
-		tree->setTransform(treeTransform);
+		treeTransforms.push_back(treeTransform);
 	}
+	addObject("trees", std::make_unique<InstancedDrawableObject>(
+		this->modelManager->getModel("tree3"),
+		this->materialManager->getMaterial("tree3_instanced"),
+		treeTransforms
+	));
 
 	auto* stage = addObject("stage", std::make_unique<DrawableObject>(
 		this->modelManager->getModel("stage"),

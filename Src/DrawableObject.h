@@ -16,7 +16,7 @@ public:
 	void setMaterial(Material* material); // TODO: I can just use the public attribute, no need for this method
 	void setCamera(Camera* camera);
 
-	void draw();
+	virtual void draw();
 	int getID();
 	Material* material;
 protected:

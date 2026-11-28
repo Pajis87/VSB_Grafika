@@ -58,10 +58,8 @@ void SceneManager::setupScenes() {
 		forest_day->addObject(objectManager->getObject("controlPoint" + std::to_string(i)));
 	}
 
-	for (int i = 0; i < 500; i++) {
-		forest->addObject(objectManager->getObject("tree" + std::to_string(i)));
-		forest_day->addObject(objectManager->getObject("tree" + std::to_string(i)));
-	}
+	forest->addObject(objectManager->getObject("trees"));
+	forest_day->addObject(objectManager->getObject("trees"));
 
 	for (int i = 0; i < 20; i++) {
 		forest->addObject(objectManager->getObject("firefly" + std::to_string(i)));

@@ -51,4 +51,26 @@ void Model::draw() {
 	glDrawArrays(GL_TRIANGLES, 0, this->vertexCount);
 }
 
+void Model::drawInstanced(const GLuint instanceVbo, const int instanceCount) {
+	glBindVertexArray(vao);
+
+	// A mat4 attribute takes 4 locations (one vec4 column each).
+	// Pointers are set on every draw, because a Model can be shared by several instanced objects,
+	// each with its own instance buffer, and the VAO only remembers the last one.
+	glBindBuffer(GL_ARRAY_BUFFER, instanceVbo);
+	for (GLuint i = 0; i < 4; i++) {
+		const GLuint location = 3 + i;
+		glEnableVertexAttribArray(location);
+		glVertexAttribPointer(location, 4, GL_FLOAT, GL_FALSE, sizeof(glm::mat4), reinterpret_cast<void*>(i * sizeof(glm::vec4)));
+		glVertexAttribDivisor(location, 1);
+	}
+
+	glDrawArraysInstanced(GL_TRIANGLES, 0, this->vertexCount, instanceCount);
+
+	// Disable again so non-instanced draws of this model are not affected
+	for (GLuint i = 0; i < 4; i++) {
+		glDisableVertexAttribArray(3 + i);
+	}
+}
+
 int Model::modelIndex = 0;

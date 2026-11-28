@@ -32,6 +32,7 @@ void MaterialManager::setupMaterials() {
 	addMaterial("chair", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured"), "Assets/textures/chair.png"));
 	addMaterial("ground", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured_phong"), "Assets/textures/ground.jpg", 30.0f));
 	addMaterial("tree3", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured_phong"), "Assets/textures/tree3.png"));
+	addMaterial("tree3_instanced", std::make_unique<TexturedMaterial>(this->shaderProgramManager->getShaderProgram("textured_phong_instanced"), "Assets/textures/tree3.png"));
 
 	std::vector<std::string> skybox_faces = {
 		"Assets/textures/skybox/posx.jpg",
@@ -53,4 +54,5 @@ void MaterialManager::setupMaterials() {
 	addMaterial("skybox_dark", std::make_unique<SkyBoxMaterial>(this->shaderProgramManager->getShaderProgram("skybox"), skybox_dark_faces));
 	addMaterial("selected", std::make_unique<Material>(this->shaderProgramManager->getShaderProgram("selected")));
 	addMaterial("phong", std::make_unique<Material>(this->shaderProgramManager->getShaderProgram("phong")));
+	addMaterial("phong_instanced", std::make_unique<Material>(this->shaderProgramManager->getShaderProgram("phong_instanced")));
 }
