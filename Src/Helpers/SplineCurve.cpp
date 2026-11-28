@@ -18,14 +18,14 @@ SplineCurve::SplineCurve(const int segmentCount, std::vector<TransformComponent*
 }
 
 glm::vec3 SplineCurve::returnValue(float t) {
-     const int index = static_cast<int>(std::floor(t));
+     const int index = std::min(static_cast<int>(std::floor(t)), segmentCount - 1);
      t -= index;
      const auto parameters = glm::vec4(t * t * t, t * t, t, 1.0f);
      return parameters * basePolynomials * glm::transpose(pointsMatrices[index]);
 }
 
 glm::vec3 SplineCurve::returnDerivative(float t) const {
-     const int index = static_cast<int>(std::floor(t));
+     const int index = std::min(static_cast<int>(std::floor(t)), segmentCount - 1);
      t -= index;
      const auto dParameters = glm::vec4(3.0f * t * t, 2.0f * t, 1.0f, 0.0f);
      return dParameters * basePolynomials * glm::transpose(pointsMatrices[index]);

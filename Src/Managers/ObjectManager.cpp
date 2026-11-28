@@ -210,7 +210,6 @@ void ObjectManager::setupObjects() {
 		2,
 		carCurveTransforms
 	));
-	car->setTransform(new Translate(glm::vec3(0.0f, 2.0f, 0.0f)));
 
 
 
