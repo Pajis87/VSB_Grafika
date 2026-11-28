@@ -13,7 +13,7 @@ public:
 	void update() override;
 private:
 	float t = -1.0f;
-	CubicBezierCurve curve;
+	CubicBezierCurve* curve;
 };
 
 #endif

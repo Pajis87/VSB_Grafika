@@ -7,6 +7,10 @@ glm::vec3 CubicBezierCurve::returnDerivative(const float t) const {
     return dParameters * basePolynomials * glm::transpose(pointsMatrix);
 }
 
+void CubicBezierCurve::updateObserver() {
+    buildPointsMatrix();
+}
+
 float CubicBezierCurve::getSpeed(const float t) const {
     return glm::length(returnDerivative(t));
 }
@@ -17,13 +21,17 @@ glm::vec3 CubicBezierCurve::getDirection(const float t) const {
 
 void CubicBezierCurve::buildPointsMatrix() {
     for (int i = 0; i < 4; i++) {
-        pointsMatrix[i] = points.at(i);
+        pointsMatrix[i] = pointTransforms.at(i)->getPosition();
     }
 }
 
-CubicBezierCurve::CubicBezierCurve(): Curve(4) {
+CubicBezierCurve::CubicBezierCurve(std::vector<TransformComponent*> &pointTransforms) { // TODO: might be better to just have 4 parameters
+    if (pointTransforms.size() != 4) {
+        throw std::invalid_argument("Cubic bezier curve has to be constructed with 4 points");
+    }
     for (int i = 0; i < 4; i++) {
-        points.push_back(glm::vec3(0));
+        pointTransforms.at(i)->attach(this);
+        this->pointTransforms.push_back(pointTransforms.at(i));
     }
 }
 
@@ -32,48 +40,17 @@ glm::vec3 CubicBezierCurve::returnValue(const float t) {
     return parameters * basePolynomials * glm::transpose(pointsMatrix);
 }
 
-glm::vec3 CubicBezierCurve::getByIndex(const int index) const {
+TransformComponent* CubicBezierCurve::getByIndex(const int index) const {
     if (index < 0 || index >= 4) {
         throw std::invalid_argument("Index can only be range 0-3.");
     }
-    return points[index];
+    return pointTransforms[index];
 }
 
-void CubicBezierCurve::setByIndex(const int index, glm::vec3 point) {
+void CubicBezierCurve::setByIndex(const int index, TransformComponent* pointTransform) {
     if (index < 0 || index >= 4) {
         throw std::invalid_argument("Index can only be range 0-3.");
     }
-    points[index] = point;
+    pointTransforms[index] = pointTransform; // TODO: remove and add observer
     buildPointsMatrix();
 }
-
-glm::vec3 CubicBezierCurve::getA() const {
-    return points.at(0);
-}
-glm::vec3 CubicBezierCurve::getB() const {
-    return points.at(1);
-}
-glm::vec3 CubicBezierCurve::getC() const {
-    return points.at(2);
-}
-glm::vec3 CubicBezierCurve::getD() const {
-    return points.at(3);
-}
-
-void CubicBezierCurve::setA(const glm::vec3 point) {
-    points.at(0) = point;
-    buildPointsMatrix();
-}
-void CubicBezierCurve::setB(const glm::vec3 point) {
-    points.at(1) = point;
-    buildPointsMatrix();
-}
-void CubicBezierCurve::setC(const glm::vec3 point) {
-    points.at(2) = point;
-    buildPointsMatrix();
-}
-void CubicBezierCurve::setD(const glm::vec3 point) {
-    points.at(3) = point;
-    buildPointsMatrix();
-}
-

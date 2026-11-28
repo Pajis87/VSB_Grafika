@@ -5,7 +5,7 @@
 
 #include "Curve.h"
 
-class CubicBezierCurve : public Curve {
+class CubicBezierCurve : public Curve, public Observer {
 protected:
     glm::mat4 basePolynomials = glm::mat4(
         glm::vec4(-1.0f,  3.0f, -3.0f, 1.0f),
@@ -14,24 +14,16 @@ protected:
         glm::vec4( 1.0f,  0.0f,  0.0f, 0.0f)
     );
     glm::mat4x3 pointsMatrix = glm::mat4x3(1.0f); // TODO: is public or protected first? Sort methods in cpp file and here
+
     glm::vec3 returnValue(float t) override;
     void buildPointsMatrix();
     glm::vec3 returnDerivative(float t) const;
+    void updateObserver() override;
 public:
-    CubicBezierCurve();
+    CubicBezierCurve(std::vector<TransformComponent*> &pointTransforms);
 
-    glm::vec3 getByIndex(int index) const;
-    void setByIndex(int index, glm::vec3 point);
-
-    glm::vec3 getA() const;
-    glm::vec3 getB() const;
-    glm::vec3 getC() const;
-    glm::vec3 getD() const;
-
-    void setA(glm::vec3 point);
-    void setB(glm::vec3 point);
-    void setC(glm::vec3 point);
-    void setD(glm::vec3 point);
+    TransformComponent* getByIndex(int index) const;
+    void setByIndex(int index, TransformComponent* pointTransform);
 
     float getSpeed(float t) const;
     glm::vec3 getDirection(float t) const;

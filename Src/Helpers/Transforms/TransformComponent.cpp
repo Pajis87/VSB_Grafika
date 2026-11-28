@@ -27,3 +27,7 @@ void TransformComponent::modifyScale(int index, glm::vec3 factors, bool offset) 
 TransformComposite* TransformComponent::getComposite(int index) {
     throw std::invalid_argument("Invalid transformation type. Called getComposite on non composite type.");
 }
+
+glm::vec3 TransformComponent::getPosition() {
+    return glm::vec3(getMatrix()[3]);
+}

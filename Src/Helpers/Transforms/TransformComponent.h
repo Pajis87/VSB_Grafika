@@ -24,6 +24,7 @@ public:
 	virtual void modifyScale(int index, glm::vec3 factors, bool offset);
 
 	virtual TransformComposite* getComposite(int index);
+	virtual glm::vec3 getPosition();
 };
 
 #endif
