@@ -29,7 +29,7 @@ TexturedMaterial::TexturedMaterial(ShaderProgram* shaderProgram, const char* tex
 
 void TexturedMaterial::use() {
 	this->shaderProgram->setVariable("uvScale", this->uvScale);
-	this->shaderProgram->useShaderProgram();
+	Material::use();
 
 	glActiveTexture(GL_TEXTURE0);
 	glBindTexture(GL_TEXTURE_2D, textureID);

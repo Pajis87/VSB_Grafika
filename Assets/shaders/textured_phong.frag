@@ -22,6 +22,8 @@ layout (std140) uniform LightBuffer {
 
 uniform int numberOfLights;
 uniform vec3 cameraPosition;
+uniform float shininess;
+uniform float ambient;
 
 void main() {
     vec4 texColor = texture(textureUnitID, texCoord);
@@ -71,13 +73,12 @@ void main() {
         float diff = max(dot(norm, lightDir), 0.0);
 
         vec3 halfwayDir = normalize(lightDir + viewDir);
-        float spec = pow(max(dot(norm, halfwayDir), 0.0), 32.0);
+        float spec = pow(max(dot(norm, halfwayDir), 0.0), shininess);
 
         totalDiffuse += diff * lightColor * attenuation;
         totalSpecular += spec * lightColor * attenuation;
     }
 
-    vec3 ambient = vec3(0.02);
-    vec3 result = (ambient + totalDiffuse * 0.7) * texColor.rgb + (totalSpecular * 0.5);
+    vec3 result = (vec3(ambient) + totalDiffuse * 0.7) * texColor.rgb + (totalSpecular * 0.5);
     FragColor = vec4(result, 1.0);
 }

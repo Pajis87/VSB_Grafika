@@ -8,6 +8,8 @@ Material::Material(ShaderProgram* shaderProgram) {
 	this->shaderProgram = shaderProgram;
 }
 void Material::use() {
+	this->shaderProgram->setVariable("shininess", this->shininess);
+	this->shaderProgram->setVariable("ambient", this->ambient);
 	this->shaderProgram->useShaderProgram();
 }
 ShaderProgram* Material::getShaderProgram() {

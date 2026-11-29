@@ -11,6 +11,9 @@ public:
 	Material(ShaderProgram* shaderProgram);
 	virtual void use();
 	ShaderProgram* getShaderProgram();
+	float shininess = 32.0f;
+	float ambient = 0.03f;
+
 protected:
 	ShaderProgram* shaderProgram;
 };
