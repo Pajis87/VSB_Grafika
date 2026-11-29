@@ -3,11 +3,11 @@
 #include "CurveModel.h"
 
 CurveModel::CurveModel(Curve* curve, const float maxT, const int sampleCount, const glm::vec3 color) // TODO: Look into this
-	: Model(std::vector<float>(sampleCount * 6, 0.0f), {3, 3}), // allocates the buffer, filled in draw()
+	: Model(std::vector<float>(sampleCount * 6, 0.0f), {3, 3}), // TODO: move all these into body
 	  curve(curve), maxT(maxT), sampleCount(sampleCount), color(color),
 	  vertexData(sampleCount * 6) {
 	if (sampleCount < 2) {
-		throw std::invalid_argument("Curve model needs at least 2 samples.");
+		throw std::invalid_argument("Curve model needs at least 2 samples."); // TODO: all exceptions should print caller
 	}
 	this->primitive = GL_LINE_STRIP;
 }

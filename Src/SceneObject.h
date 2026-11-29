@@ -11,7 +11,7 @@ class SceneObject {
 public:
     virtual ~SceneObject() = default;
 
-    TransformComponent* getTransform();
+    TransformComponent* getTransform() const;
     void setTransform(TransformComponent*);
 
     virtual void start();

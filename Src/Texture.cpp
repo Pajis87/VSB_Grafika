@@ -58,7 +58,7 @@ void Texture::bind(const GLuint slot) const {
     glBindTexture(target, textureID);
 }
 
-void Texture::initFromData(const unsigned char* data, int width, int height, GLenum minFilter, GLenum magFilter, bool mipmaps) {
+void Texture::initFromData(const unsigned char* data, const int width, const int height, const GLenum minFilter, const GLenum magFilter, const bool mipmaps) {
     glGenTextures(1, &textureID);
     glBindTexture(GL_TEXTURE_2D, textureID);
 

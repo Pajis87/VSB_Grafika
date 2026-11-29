@@ -15,57 +15,54 @@ ShaderProgram::ShaderProgram(const char* vertexShaderFile, const char* fragmentS
 
 
 
-void ShaderProgram::setVariable(const GLchar* name, glm::mat4 matrix) {
+void ShaderProgram::setVariable(const GLchar* name, glm::mat4 matrix) const {
 	glUseProgram(this->shaderProgram);
 	int location = glGetUniformLocation(this->shaderProgram, name);
-	if (location == -1) {
-		//std::cout << "Uniform variable " << name << " not found in shader program." << std::endl;
-	}
-	else {
+	if (location != -1) {
 		glUniformMatrix4fv(location, 1, GL_FALSE, &matrix[0][0]);
 	}
 	glUseProgram(0);
 }
 
-void ShaderProgram::setVariable(const GLchar* name, glm::vec3 vector) {
+void ShaderProgram::setVariable(const GLchar* name, const glm::vec3 vector) const {
 	glUseProgram(this->shaderProgram);
 	int location = glGetUniformLocation(this->shaderProgram, name);
-	if (location == -1) {
-		//std::cout << "Uniform variable " << name << " not found in shader program." << std::endl;
-	}
-	else {
+	if (location != -1) {
 		glUniform3f(location, vector.x, vector.y, vector.z);
 	}
 	glUseProgram(0);
 }
 
 
-void ShaderProgram::setVariable(const GLchar* name, int num) {
+void ShaderProgram::setVariable(const GLchar* name, const int num) const {
 	glUseProgram(this->shaderProgram);
 	int location = glGetUniformLocation(this->shaderProgram, name);
-	if (location == -1) {
-		//std::cout << "Uniform variable " << name << " not found in shader program." << std::endl;
-	}
-	else {
+	if (location != -1) {
 		glUniform1i(location, num);
 	}
 	glUseProgram(0);
 }
 
-void ShaderProgram::setVariable(const GLchar* name, float num) {
+void ShaderProgram::setVariable(const GLchar* name, const float num) const {
 	glUseProgram(this->shaderProgram);
 	int location = glGetUniformLocation(this->shaderProgram, name);
-	if (location == -1) {
-		//std::cout << "Uniform variable " << name << " not found in shader program." << std::endl;
-	}
-	else {
+	if (location != -1) {
 		glUniform1f(location, num);
 	}
 	glUseProgram(0);
 }
 
 
-void ShaderProgram::useShaderProgram() {
+bool ShaderProgram::bindUniformBlock(const GLchar* name, const GLuint bindingPoint) const {
+	const GLuint blockIndex = glGetUniformBlockIndex(this->shaderProgram, name);
+	if (blockIndex == GL_INVALID_INDEX) {
+		return false;
+	}
+	glUniformBlockBinding(this->shaderProgram, blockIndex, bindingPoint);
+	return true;
+}
+
+void ShaderProgram::useShaderProgram() const {
 	glUseProgram(this->shaderProgram);
 }
 

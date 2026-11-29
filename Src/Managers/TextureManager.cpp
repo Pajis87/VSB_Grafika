@@ -16,7 +16,7 @@ Texture* TextureManager::getTexture(const std::string &path) {
 
 Texture* TextureManager::getCubemap(const std::vector<std::string>& faces) {
     const std::string& key = faces.at(0);
-    if (auto it = textures.find(key); it != textures.end()) {
+    if (const auto it = textures.find(key); it != textures.end()) {
         return it->second.get();
     }
 

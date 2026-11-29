@@ -15,21 +15,21 @@ public:
 	DrawableObject* skybox = nullptr;
 
 	void addObject(DrawableObject* object);
-	void removeObject(DrawableObject* camera);
+	void removeObject(const DrawableObject* object);
 	void addCamera(Camera* camera);
 	void addLight(Light* light);
 
-	Camera* getActiveCamera();
+	Camera* getActiveCamera() const;
 	void setActiveCamera(Camera* camera);
 
-	void updateGameObjects();
+	void updateGameObjects() const;
 
-	void setupLights();
+	void setupLights() const;
 	void updateLights(bool start = false);
 
-	void startGameObjects();
+	void startGameObjects() const;
 	void draw();
-	void draw_skybox();
+	void draw_skybox() const;
 
 	void updateObserver() override;
 private:

@@ -2,7 +2,7 @@
 
 #include "SceneObject.h"
 
-TransformComponent* SceneObject::getTransform() {
+TransformComponent* SceneObject::getTransform() const {
     return this->transform;
 }
 

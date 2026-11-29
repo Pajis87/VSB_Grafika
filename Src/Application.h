@@ -3,7 +3,6 @@
 #ifndef EASY_GL_H
 #define EASY_GL_H
 
-#include "Scene.h"
 #include "Helpers/Subject.h"
 #include "Managers/SceneManager.h"
 #include "Managers/ObjectManager.h"
@@ -37,10 +36,10 @@ public:
 private:
 	void updateDeltaTime();
 
-	float deltaTime = 0.0f;   // seconds since the previous frame
+	float deltaTime = 0.0f;
 	double lastFrameTime = 0.0;
-	static constexpr float maxDeltaTime = 0.1f; // prevents huge jumps after stalls (window drag, breakpoint)
-	float cameraSpeed = 4.8f; // units per second
+	static constexpr float maxDeltaTime = 0.1f;
+	float cameraSpeed = 4.8f;
 
 	Application();
 	static Application* instance;

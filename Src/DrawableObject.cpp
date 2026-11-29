@@ -7,7 +7,7 @@ DrawableObject::DrawableObject(Model* model, Material* material) {
 	this->material = material;
 }
 
-DrawableObject::DrawableObject(Model* model, Material* material, int id) {
+DrawableObject::DrawableObject(Model* model, Material* material, const int id) {
 	this->model = model;
 	this->material = material;
 	this->id = id;
@@ -18,7 +18,7 @@ void DrawableObject::setMaterial(Material *material) {
 }
 
 
-void DrawableObject::setCamera(Camera* camera) {
+void DrawableObject::setCamera(Camera* camera) const {
 	this->material->getShaderProgram()->setCamera(camera);
 }
 
@@ -49,6 +49,6 @@ GLuint DrawableObject::getIdentityInstanceVbo() {
 	return identityVbo;
 }
 
-int DrawableObject::getID() {
+int DrawableObject::getID() const {
 	return this->id;
 }

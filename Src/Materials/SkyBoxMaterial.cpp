@@ -6,7 +6,6 @@ SkyBoxMaterial::SkyBoxMaterial(ShaderProgram* shaderProgram, Texture* cubemapTex
     : Material(shaderProgram, cubemapTexture) {}
 
 void SkyBoxMaterial::use() {
-    // setVariable() unbinds the program (glUseProgram(0)), so it must come before useShaderProgram()
     this->shaderProgram->setVariable("skybox", 0);
     this->shaderProgram->useShaderProgram();
     this->texture->bind(0);

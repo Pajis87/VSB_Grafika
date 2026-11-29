@@ -10,20 +10,21 @@
 class ShaderProgram : public Observer {
 public:
 	ShaderProgram(const char* vertexShaderFile, const char* fragmentShaderFile);
-	void setVariable(const GLchar* name, glm::mat4 matrix);
-	void setVariable(const GLchar* name, glm::vec3 vector);
-	void setVariable(const GLchar* name, int num);
-	void setVariable(const GLchar* name, float num);
-	void useShaderProgram();
+	void setVariable(const GLchar* name, glm::mat4 matrix) const;
+	void setVariable(const GLchar* name, glm::vec3 vector) const;
+	void setVariable(const GLchar* name, int num) const;
+	void setVariable(const GLchar* name, float num) const;
+	bool bindUniformBlock(const GLchar* name, GLuint bindingPoint) const;
+	void useShaderProgram() const;
 	void setCamera(Camera* camera);
 
 	void updateObserver() override;
-	GLuint shaderProgram; // TODO: move back to private
 private:
 	Camera* camera;
 	GLuint vertexShader;
 	GLuint fragmentShader;
 	GLuint createShaderFromFile(GLenum shaderType, const char* shaderFile);
+	GLuint shaderProgram;
 };
 
 #endif

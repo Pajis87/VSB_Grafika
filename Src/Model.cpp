@@ -2,28 +2,27 @@
 
 #include "Model.h"
 
-Model::Model(std::span<const float> vertexData, std::vector<int> attributeSizes) {
-	this->vao = Model::modelIndex;
-	this->vbo = Model::modelIndex;
-	Model::modelIndex++;
+Model::Model(const std::span<const float> vertexData, const std::vector<int> &attributeSizes) {
+	this->vao = modelIndex;
+	this->vbo = modelIndex;
+	modelIndex++;
 
 	glGenBuffers(1, &this->vbo);
 	glBindBuffer(GL_ARRAY_BUFFER, this->vbo);
-	glBufferData(GL_ARRAY_BUFFER, vertexData.size_bytes(), vertexData.data(), GL_STATIC_DRAW);
+	glBufferData(GL_ARRAY_BUFFER, static_cast<int>(vertexData.size_bytes()), vertexData.data(), GL_STATIC_DRAW);
 
 	glGenVertexArrays(1, &this->vao);
 	glBindVertexArray(this->vao);
 
 
 	int totalComponents = 0;
-	for (int size : attributeSizes) {
+	for (const int size : attributeSizes) {
 		totalComponents += size;
 	}
-	const int stride = totalComponents * sizeof(float);
-	this->setStride(stride);
+	stride = totalComponents * static_cast<int>(sizeof(float));
 
 
-	int byteOffset = 0;
+	long byteOffset = 0;
 	for (GLuint i = 0; i < static_cast<GLuint>(attributeSizes.size()); ++i) {
 		glEnableVertexAttribArray(i);
 		glVertexAttribPointer(
@@ -32,18 +31,13 @@ Model::Model(std::span<const float> vertexData, std::vector<int> attributeSizes)
 			GL_FLOAT,
 			GL_FALSE,
 			stride,
-			(GLvoid*)byteOffset
+			reinterpret_cast<GLvoid *>(byteOffset)
 		);
-		byteOffset += attributeSizes[i] * sizeof(float);
+		byteOffset += attributeSizes[i] * static_cast<int>(sizeof(float));
 	}
 	glBindBuffer(GL_ARRAY_BUFFER, this->vbo);
 
-	this->vertexCount = vertexData.size_bytes() / stride;
-}
-
-
-void Model::setStride(int stride) {
-	this->stride = stride;
+	this->vertexCount = static_cast<int>(vertexData.size_bytes()) / stride;
 }
 
 void Model::draw(const GLuint instanceVbo, const int instanceCount) {

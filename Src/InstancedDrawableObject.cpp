@@ -18,26 +18,26 @@ InstancedDrawableObject::~InstancedDrawableObject() {
 }
 
 void InstancedDrawableObject::updateObserver() {
-	dirty = true;
+	transformChanged = true;
 }
 
 int InstancedDrawableObject::getInstanceCount() const {
 	return static_cast<int>(instanceTransforms.size());
 }
 
-void InstancedDrawableObject::uploadMatrices() {
+void InstancedDrawableObject::updateMatrices() {
 	matrices.clear();
 	for (TransformComponent* instanceTransform : instanceTransforms) {
 		matrices.push_back(instanceTransform->getMatrix());
 	}
 	glBindBuffer(GL_ARRAY_BUFFER, instanceVbo);
 	glBufferData(GL_ARRAY_BUFFER, static_cast<GLsizeiptr>(matrices.size() * sizeof(glm::mat4)), matrices.data(), GL_DYNAMIC_DRAW);
-	dirty = false;
+	transformChanged = false;
 }
 
 GLuint InstancedDrawableObject::getInstanceVbo() {
-	if (dirty) {
-		uploadMatrices();
+	if (transformChanged) {
+		updateMatrices();
 	}
 	return instanceVbo;
 }

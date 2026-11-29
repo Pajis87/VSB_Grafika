@@ -13,16 +13,6 @@ Scene::Scene() {
 	}
 }
 
-/*void Scene::addObject(DrawableObject* object) {
-	objects.push_back(object);
-	auto program = object->material->getShaderProgram();
-	if (std::find(this->shaderPrograms.begin(), this->shaderPrograms.end(), program) == this->shaderPrograms.end()) {
-		this->shaderPrograms.push_back(program);
-	}
-	if (activeCamera == nullptr) return;
-	object->setCamera(getActiveCamera());
-}*/
-
 void Scene::addObject(DrawableObject* object) {
 	objects.push_back(object);
 
@@ -37,7 +27,7 @@ void Scene::addObject(DrawableObject* object) {
 	}
 }
 
-void Scene::removeObject(DrawableObject* object) {
+void Scene::removeObject(const DrawableObject* object) {
 	auto it = std::find(objects.begin(), objects.end(), object);
 	objects.erase(it);
 }
@@ -46,21 +36,6 @@ void Scene::addCamera(Camera* camera) { // TODO: is this unused? remove!
 	cameras.push_back(camera);
 }
 
-/*void Scene::addLight(Light *light) {
-	if (lights.size() >= MAX_LIGHTS) return;
-
-	size_t index = lights.size();
-	lights.push_back(light);
-	gpuBuffer[index] = lights[index]->toGLLight();
-
-	for (ShaderProgram* program : this->shaderPrograms) {
-		program->setVariable("numberOfLights", static_cast<int>(lights.size()));
-		const GLuint id = program->shaderProgram;
-
-		const GLuint blockIndex = glGetUniformBlockIndex(id, "LightBuffer");
-		glUniformBlockBinding(id, blockIndex, 0);
-	}
-}*/
 void Scene::addLight(Light* light) {
 	if (lights.size() >= MAX_LIGHTS) return;
 
@@ -70,7 +45,7 @@ void Scene::addLight(Light* light) {
 	lightsChanged = true;
 }
 
-Camera* Scene::getActiveCamera() {
+Camera* Scene::getActiveCamera() const {
 	if (activeCamera == nullptr) {
 		printf("ERROR: No active camera"); // TODO: throw error
 		exit(EXIT_FAILURE);
@@ -87,21 +62,16 @@ void Scene::setActiveCamera(Camera* camera) {
 	this->skybox->setCamera(camera);
 }
 
-void Scene::updateGameObjects() {
+void Scene::updateGameObjects() const {
 	for (DrawableObject* object : objects) {
 		object->update();
 	}
 }
 
-void Scene::setupLights() {
-	for (ShaderProgram* program : this->shaderPrograms) {
+void Scene::setupLights() const {
+	for (const ShaderProgram* program : this->shaderPrograms) {
 		program->setVariable("numberOfLights", static_cast<int>(lights.size()));
-		const GLuint id = program->shaderProgram;
-		const GLuint blockIndex = glGetUniformBlockIndex(id, "LightBuffer");
-		if (blockIndex != GL_INVALID_INDEX) {
-			glUniformBlockBinding(id, blockIndex, 0);
-			program->setVariable("numberOfLights", static_cast<int>(lights.size()));
-		}
+		program->bindUniformBlock("LightBuffer", 0);
 	}
 }
 
@@ -118,7 +88,7 @@ void Scene::updateLights(const bool start) {
 	lightsChanged = false;
 }
 
-void Scene::startGameObjects() {
+void Scene::startGameObjects() const {
 	for (DrawableObject* object : objects) {
 		object->start();
 	}
@@ -133,7 +103,7 @@ void Scene::draw() {
 }
 
 
-void Scene::draw_skybox() {
+void Scene::draw_skybox() const {
 	if (this->skybox == nullptr) return;
 	this->skybox->draw();
 }

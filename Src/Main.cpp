@@ -6,13 +6,13 @@ int main() {
     Application* app = Application::getInstance();
 
     try {
-        app->init(1600, 900, "ZPG");
+        app->init(1600, 900, "ZPG Project");
         app->setupManagers();
         app->setupCallbacks();
         app->run();
     }
     catch (const std::exception& e) {
-        std::cerr << "Fatal error: " << e.what() << '\n';
+        std::cerr << "Error: " << e.what() << '\n';
         return EXIT_FAILURE;
     }
 
