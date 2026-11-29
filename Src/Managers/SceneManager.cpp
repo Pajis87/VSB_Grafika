@@ -188,5 +188,6 @@ void SceneManager::setupScenes() {
 	car->addLight(objectManager->getLight("right_back_light"));
 	objectManager->getLight("right_back_light")->attach(car);
 
+	car->skybox = objectManager->getObject("skybox_dark");
 	car->setActiveCamera(objectManager->getCamera("main"));
 }

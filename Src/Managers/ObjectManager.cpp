@@ -465,19 +465,15 @@ void ObjectManager::setupObjects() {
 	// Car
 	//
 
-	// Closed race track from 8 segments, defined by its joints (where segments meet)
-	// and a handle offset at each joint (direction of travel, length = how wide the turn is).
-	// Each segment k is: joint k, joint k + handle k, joint k+1 - handle k+1, joint k+1,
-	// so the handles around every joint (including start/finish) are mirrored => C1 everywhere.
 	const glm::vec3 trackJoints[] = {
-		glm::vec3(-4.0f, 0.0f, 12.0f),   // start/finish straight
-		glm::vec3(14.0f, 0.0f, 10.0f),   // turn 1, long right-hander
-		glm::vec3(16.0f, 0.0f, 0.0f),    // back straight
-		glm::vec3(10.0f, 0.0f, -10.0f),  // turn 2
-		glm::vec3(0.0f, 0.0f, -6.0f),    // chicane in
-		glm::vec3(-8.0f, 0.0f, -12.0f),  // chicane out
-		glm::vec3(-16.0f, 0.0f, -4.0f),  // hairpin
-		glm::vec3(-12.0f, 0.0f, 8.0f)    // last turn onto the straight
+		glm::vec3(-4.0f, 0.0f, 12.0f),
+		glm::vec3(14.0f, 0.0f, 10.0f),
+		glm::vec3(16.0f, 0.0f, 0.0f),
+		glm::vec3(10.0f, 0.0f, -10.0f),
+		glm::vec3(0.0f, 0.0f, -6.0f),
+		glm::vec3(-8.0f, 0.0f, -12.0f),
+		glm::vec3(-16.0f, 0.0f, -4.0f),
+		glm::vec3(-12.0f, 0.0f, 8.0f)
 	};
 	const glm::vec3 trackHandles[] = {
 		glm::vec3(5.0f, 0.0f, 0.0f),

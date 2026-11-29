@@ -38,6 +38,6 @@ void Firefly::update() {
 
 	this->transform->modifyTranslate(0, curve->getValue(t), false);
 
-	const float speed = 12.0f; // units per second
+	const float speed = 3.0f; // units per second
 	t += speed * Application::getInstance()->getDeltaTime() / curve->getSpeed(t);
 }
