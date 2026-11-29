@@ -80,7 +80,7 @@ void MaterialManager::setupMaterials() {
 	// Textured lit materials - for models with layout pos/normal/uv (cached via TextureManager)
 	addMaterial("textured", std::make_unique<Material>(texturedPhongShader, textureManager->getTexture("Assets/textures/wooden_floor.jpg")));
 	addMaterial("shrek", std::make_unique<Material>(texturedPhongShader, textureManager->getTexture("Assets/textures/shrek.png")));
-	addMaterial("eb408", std::make_unique<Material>(texturedPhongShader, textureManager->getTexture("Assets/textures/eb408.png")));
+	addMaterial("eb408", std::make_unique<Material>(texturedPhongShader, textureManager->getTexture("Assets/textures/eb408.png")))->shininess = 1.0f;
 	addMaterial("whiteboard", std::make_unique<Material>(texturedPhongShader, textureManager->getTexture("Assets/textures/whiteboard.png")));
 	addMaterial("table", std::make_unique<Material>(texturedPhongShader, textureManager->getTexture("Assets/textures/table.png")));
 	addMaterial("chair", std::make_unique<Material>(texturedPhongShader, textureManager->getTexture("Assets/textures/chair.png")));

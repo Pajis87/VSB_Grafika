@@ -216,6 +216,10 @@ void Application::keyCallback(GLFWwindow* window, int key, int scancode, int act
 		sceneManager.setActiveScene("spheres");
 	}
 
+	if (key == GLFW_KEY_6 && action == GLFW_PRESS) {
+		sceneManager.setActiveScene("eb408");
+	}
+
 	if (key == GLFW_KEY_7 && action == GLFW_PRESS) {
 		sceneManager.setActiveScene("forest_day");
 	}
@@ -354,6 +358,7 @@ void Application::mouseButtonCallback(GLFWwindow* window, int button, int action
 				DrawableObject* shrek = objectManager.addObject(name.c_str(), std::make_unique<DrawableObject>(modelManager.getModel("shrek"), materialManager.getMaterial("shrek"), test));
 				shrek->setTransform(new Translate(glm::vec3(pos.x, pos.y, pos.z)));
 				sceneManager.getActiveScene()->addObject(shrek);
+				sceneManager.getActiveScene()->setupLights();
 				test++;
 			}
 			if (mode == "PLACE_MOVING") {
@@ -361,6 +366,7 @@ void Application::mouseButtonCallback(GLFWwindow* window, int button, int action
 				printf("Adding new moving superman with id %d\n", test);
 				DrawableObject* movingSuperman = objectManager.addObject(name.c_str(), std::make_unique<MovingSuperman>(modelManager.getModel("superman"), materialManager.getMaterial("phong"), pointA, pointB, test + 100));
 				sceneManager.getActiveScene()->addObject(movingSuperman);
+				sceneManager.getActiveScene()->setupLights();
 				test++;
 			}
 			else if (mode == "POINT_A") {

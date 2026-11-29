@@ -100,7 +100,7 @@ void ObjectManager::setupObjects() {
 
 
 	//
-	// SOLAR SYSTEM - SUN, PLANETS AND SUPERMAN
+	// SOLAR SYSTEM - SUN AND PLANETS
 	//
 
 	Light* solarSystemSunLight = addLight("solarSystemSunLight", std::make_unique<Light>(POINT, 1.0));
@@ -146,7 +146,6 @@ void ObjectManager::setupObjects() {
 	clock1Transform->add(new Scale(glm::vec3(-0.8f, 0.8f, 0.8f)));
 
 	clock1->setTransform(clock1Transform);
-
 
 	DrawableObject* clock2 = addObject("clock2", std::make_unique<Clock>(
 		this->modelManager->getModel("clock"),
@@ -272,9 +271,9 @@ void ObjectManager::setupObjects() {
 
 
 
-
-
-
+	//
+	// LIT FOREST, DAY AND NIGHT
+	//
 
 	Light* flashlight = addLight("flashlight", std::make_unique<Light>(SPOT, 3.0));
 	flashlight->enabled = false;
@@ -284,11 +283,11 @@ void ObjectManager::setupObjects() {
 	Light * sunLight = addLight("sun", std::make_unique<Light>(DIRECTIONAL, 0.6f));
 	sunLight->setTransform(new Rotate(-120, glm::vec3(1.0f, 0.0f, 0.0f)));
 
-	Light * sun2 = addLight("sun2", std::make_unique<Light>(DIRECTIONAL, 0.6f)); // TODO: rename
-	sun2->setTransform(new Rotate(80, glm::vec3(1.0f, 0.0f, 0.5f)));
+	Light * sunLightOpposite = addLight("sun2", std::make_unique<Light>(DIRECTIONAL, 0.6f));
+	sunLightOpposite->setTransform(new Rotate(80, glm::vec3(1.0f, 0.0f, 0.5f)));
 
 	for (int i = 0; i < 20; i++) {
-		Firefly* firefly = dynamic_cast<Firefly*>(addObject("firefly" + std::to_string(i), std::make_unique<Firefly>(
+		auto firefly = dynamic_cast<Firefly*>(addObject("firefly" + std::to_string(i), std::make_unique<Firefly>(
 			this->modelManager->getModel("sphere"),
 			this->materialManager->getMaterial("basic")
 		)));
@@ -298,30 +297,15 @@ void ObjectManager::setupObjects() {
 		firefly_light->getTransform()->attach(firefly_light);
 	}
 
-
-
 	addObject("skybox", std::make_unique<DrawableObject>(
 		this->modelManager->getModel("skybox"),
 		this->materialManager->getMaterial("skybox")
-		));
+	));
+
 	addObject("skybox_dark", std::make_unique<DrawableObject>(
 		this->modelManager->getModel("skybox"),
 		this->materialManager->getMaterial("skybox_dark")
 	));
-
-
-	addObject("triangle", std::make_unique<Triangle>(
-		this->modelManager->getModel("triangle"),
-		this->materialManager->getMaterial("basic")
-	));
-
-	addObject("triangle_switched", std::make_unique<TriangleSwitched>(
-		this->modelManager->getModel("triangle"),
-		this->materialManager->getMaterial("basic")
-	));
-
-
-
 
 	DrawableObject* ground = addObject("ground", std::make_unique<DrawableObject>(
 		this->modelManager->getModel("ground"),
@@ -329,16 +313,6 @@ void ObjectManager::setupObjects() {
 	));
 	ground->setTransform(new Scale(glm::vec3(50.0f, 50.0f, 50.0f)));
 
-	DrawableObject* sphere1 = addObject("sphere1", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("sphere"),
-		this->materialManager->getMaterial("phong")
-	));
-	auto* sphereTransform = new TransformComposite();
-	sphereTransform->add(new Translate(glm::vec3(3.0f, 0.0f, 0.0f)));
-	sphere1->setTransform(sphereTransform);
-
-
-	// Trees, drawn with a single instanced draw call
 	std::vector<TransformComponent*> treeTransforms;
 	for (int i = 0; i < 2000; i++) {
 		float tree_randomX, tree_randomZ;
@@ -359,6 +333,7 @@ void ObjectManager::setupObjects() {
 
 		treeTransforms.push_back(treeTransform);
 	}
+
 	addObject("trees", std::make_unique<InstancedDrawableObject>(
 		this->modelManager->getModel("tree3"),
 		this->materialManager->getMaterial("tree3"),
@@ -376,7 +351,6 @@ void ObjectManager::setupObjects() {
 	stageTransform->add(new Scale(glm::vec3(0.8f)));
 	stage->setTransform(stageTransform);
 
-
 	for (int i = 0; i < 8; i++) {
 		auto* reflector = addObject("reflector" + std::to_string(i), std::make_unique<Reflector>(
 			this->modelManager->getModel("light"),
@@ -388,7 +362,7 @@ void ObjectManager::setupObjects() {
 		const float g = (rand() % 100) / 100.0f;
 		const float b = (rand() % 100) / 100.0f;
 
-		glm::vec3 color = glm::vec3(r, g, b);
+		auto color = glm::vec3(r, g, b);
 		color = glm::normalize(color);
 
 		Light* reflectorLight = addLight("reflector_light" + std::to_string(i), std::make_unique<Light>(SPOT, color, 20.0f));
@@ -442,222 +416,88 @@ void ObjectManager::setupObjects() {
 
 
 
-	/*DrawableObject* texturedPlane = addObject("textured_plane", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("textured_plane"),
-		this->materialManager->getMaterial("textured")
-	));
-	texturedPlane->getTransform().add(std::make_unique<Rotate>(-90.0f, glm::vec3(1.0f, 0.0f, 0.0f)));
+	//
+	// EB408
+	//
+
+	addObject("eb408", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("eb408"),
+		this->materialManager->getMaterial("eb408")
+	))->setTransform(new Translate(glm::vec3(0.0f, -0.5f, 0.0f)));
 
 	DrawableObject* shrek = addObject("shrek1", std::make_unique<DrawableObject>(
 		this->modelManager->getModel("shrek"),
 		this->materialManager->getMaterial("shrek"),
 		1
 	));
-	shrek->getTransform().add(std::make_unique<Translate>(glm::vec3(-3.0f, -1.5f, 4.0f)));
-	shrek->getTransform().add(std::make_unique<Rotate>(90, glm::vec3(0.0f, 1.0f, 0.0f)));
-
-	DrawableObject* eb408 = addObject("eb408", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("eb408"),
-		this->materialManager->getMaterial("eb408")
-	));
-	eb408->getTransform().add(std::make_unique<Translate>(glm::vec3(0.0f, -1.5f, 0.0f)));
+	auto* shrekTransform = new TransformComposite();
+	shrekTransform->add(new Translate(glm::vec3(-3.0f, -0.5f, 4.0f)));
+	shrekTransform->add(new Rotate(90, glm::vec3(0.0f, 1.0f, 0.0f)));
+	shrek->setTransform(shrekTransform);
 
 	DrawableObject* whiteboard = addObject("whiteboard", std::make_unique<DrawableObject>(
 		this->modelManager->getModel("whiteboard"),
 		this->materialManager->getMaterial("whiteboard")
 	));
-	whiteboard->getTransform().add(std::make_unique<Translate>(glm::vec3(-3.83f, -1.5f, 3.0f)));
-	whiteboard->getTransform().add(std::make_unique<Rotate>(-1, glm::vec3(0.0f, 1.0f, 0.0f)));
+	auto* whiteboardTransform = new TransformComposite();
+	whiteboardTransform->add(new Translate(glm::vec3(-3.83f, -0.5f, 3.0f)));
+	whiteboardTransform->add(new Rotate(-1, glm::vec3(0.0f, 1.0f, 0.0f)));
+	whiteboard->setTransform(whiteboardTransform);
 
+	std::vector<TransformComponent*> tableTransforms;
+	for (int column = 0; column < 3; column++) {
+		for (int row = 0; row < 2; row++) {
+			auto* tableTransform = new TransformComposite();
+			tableTransform->add(new Translate(glm::vec3(-1.0f + column * 1.7f, -0.5f, 1.4f + row * 2.3f)));
+			tableTransform->add(new Rotate(90, glm::vec3(0.0f, 1.0f, 0.0f)));
+			tableTransform->add(new Scale(glm::vec3(1.2f)));
+			tableTransforms.push_back(tableTransform);
+		}
+	}
 
+	auto* teacherTableTransform = new TransformComposite();
+	teacherTableTransform->add(new Translate(glm::vec3(-2.2f, -0.5f, 1.5f)));
+	teacherTableTransform->add(new Rotate(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
+	teacherTableTransform->add(new Scale(glm::vec3(1.2f)));
+	tableTransforms.push_back(teacherTableTransform);
 
-
-
-	DrawableObject* table1 = addObject("table1", std::make_unique<DrawableObject>(
+	addObject("tables", std::make_unique<InstancedDrawableObject>(
 		this->modelManager->getModel("table"),
-		this->materialManager->getMaterial("table")
+		this->materialManager->getMaterial("table"),
+		tableTransforms
 	));
-	table1->getTransform().add(std::make_unique<Translate>(glm::vec3(-1.0f, -1.5f, 1.4f)));
-	table1->getTransform().add(std::make_unique<Rotate>(90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	table1->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
 
-	DrawableObject* table2 = addObject("table2", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("table"),
-		this->materialManager->getMaterial("table")
-	));
-	table2->getTransform().add(std::make_unique<Translate>(glm::vec3(-1.0f, -1.5f, 3.7f)));
-	table2->getTransform().add(std::make_unique<Rotate>(90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	table2->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
+	std::vector<TransformComponent*> chairTransforms;
+	const float chairRowsZ[] = {1.0f, 2.0f, 3.3f, 4.3f};
+	for (int column = 0; column < 3; column++) {
+		for (const float chairZ : chairRowsZ) {
+			auto* chairTransform = new TransformComposite();
+			chairTransform->add(new Translate(glm::vec3(-0.4f + column * 1.7f, -0.5f, chairZ)));
+			chairTransform->add(new Rotate(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
+			chairTransform->add(new Scale(glm::vec3(1.2f)));
+			chairTransforms.push_back(chairTransform);
+		}
+	}
 
-	DrawableObject* table3 = addObject("table3", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("table"),
-		this->materialManager->getMaterial("table")
-	));
-	table3->getTransform().add(std::make_unique<Translate>(glm::vec3(0.7f, -1.5f, 1.4f)));
-	table3->getTransform().add(std::make_unique<Rotate>(90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	table3->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
+	auto* teacherChairTransform = new TransformComposite();
+	teacherChairTransform->add(new Translate(glm::vec3(-2.8f, -0.5f, 1.6f)));
+	teacherChairTransform->add(new Rotate(90, glm::vec3(0.0f, 1.0f, 0.0f)));
+	teacherChairTransform->add(new Scale(glm::vec3(1.2f)));
+	chairTransforms.push_back(teacherChairTransform);
 
-	DrawableObject* table4 = addObject("table4", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("table"),
-		this->materialManager->getMaterial("table")
-	));
-	table4->getTransform().add(std::make_unique<Translate>(glm::vec3(0.7f, -1.5f, 3.7f)));
-	table4->getTransform().add(std::make_unique<Rotate>(90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	table4->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
-
-
-	DrawableObject* table5 = addObject("table5", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("table"),
-		this->materialManager->getMaterial("table")
-	));
-	table5->getTransform().add(std::make_unique<Translate>(glm::vec3(2.4f, -1.5f, 1.4f)));
-	table5->getTransform().add(std::make_unique<Rotate>(90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	table5->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
-
-	DrawableObject* table6 = addObject("table6", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("table"),
-		this->materialManager->getMaterial("table")
-	));
-	table6->getTransform().add(std::make_unique<Translate>(glm::vec3(2.4f, -1.5f, 3.7f)));
-	table6->getTransform().add(std::make_unique<Rotate>(90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	table6->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
-
-	DrawableObject* table7 = addObject("table7", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("table"),
-		this->materialManager->getMaterial("table")
-	));
-	table7->getTransform().add(std::make_unique<Translate>(glm::vec3(-2.2f, -1.5f, 1.5f)));
-	table7->getTransform().add(std::make_unique<Rotate>(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	table7->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
-
-
-
-
-
-	DrawableObject* chair1 = addObject("chair1", std::make_unique<DrawableObject>(
+	addObject("chairs", std::make_unique<InstancedDrawableObject>(
 		this->modelManager->getModel("chair"),
-		this->materialManager->getMaterial("chair")
+		this->materialManager->getMaterial("chair"),
+		chairTransforms
 	));
-	chair1->getTransform().add(std::make_unique<Translate>(glm::vec3(-2.8f, -1.5f, 1.6f)));
-	chair1->getTransform().add(std::make_unique<Rotate>(90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	chair1->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
 
-	DrawableObject* chair2 = addObject("chair2", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("chair"),
-		this->materialManager->getMaterial("chair")
-	));
-	chair2->getTransform().add(std::make_unique<Translate>(glm::vec3(-0.4f, -1.5f, 1.0f)));
-	chair2->getTransform().add(std::make_unique<Rotate>(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	chair2->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
-
-	DrawableObject* chair3 = addObject("chair3", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("chair"),
-		this->materialManager->getMaterial("chair")
-	));
-	chair3->getTransform().add(std::make_unique<Translate>(glm::vec3(-0.4f, -1.5f, 2.0f)));
-	chair3->getTransform().add(std::make_unique<Rotate>(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	chair3->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
-
-	DrawableObject* chair4 = addObject("chair4", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("chair"),
-		this->materialManager->getMaterial("chair")
-	));
-	chair4->getTransform().add(std::make_unique<Translate>(glm::vec3(-0.4f, -1.5f, 3.3f)));
-	chair4->getTransform().add(std::make_unique<Rotate>(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	chair4->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
-
-	DrawableObject* chair5 = addObject("chair5", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("chair"),
-		this->materialManager->getMaterial("chair")
-	));
-	chair5->getTransform().add(std::make_unique<Translate>(glm::vec3(-0.4f, -1.5f, 4.3f)));
-	chair5->getTransform().add(std::make_unique<Rotate>(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	chair5->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
-
-	DrawableObject* chair6 = addObject("chair6", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("chair"),
-		this->materialManager->getMaterial("chair")
-	));
-	chair6->getTransform().add(std::make_unique<Translate>(glm::vec3(1.3f, -1.5f, 1.0f)));
-	chair6->getTransform().add(std::make_unique<Rotate>(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	chair6->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
-
-	DrawableObject* chair7 = addObject("chair7", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("chair"),
-		this->materialManager->getMaterial("chair")
-	));
-	chair7->getTransform().add(std::make_unique<Translate>(glm::vec3(1.3f, -1.5f, 2.0f)));
-	chair7->getTransform().add(std::make_unique<Rotate>(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	chair7->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
-
-	DrawableObject* chair8 = addObject("chair8", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("chair"),
-		this->materialManager->getMaterial("chair")
-	));
-	chair8->getTransform().add(std::make_unique<Translate>(glm::vec3(1.3f, -1.5f, 3.3f)));
-	chair8->getTransform().add(std::make_unique<Rotate>(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	chair8->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
-
-	DrawableObject* chair9 = addObject("chair9", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("chair"),
-		this->materialManager->getMaterial("chair")
-	));
-	chair9->getTransform().add(std::make_unique<Translate>(glm::vec3(1.3f, -1.5f, 4.3f)));
-	chair9->getTransform().add(std::make_unique<Rotate>(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	chair9->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
-
-	DrawableObject* chair10 = addObject("chair10", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("chair"),
-		this->materialManager->getMaterial("chair")
-	));
-	chair10->getTransform().add(std::make_unique<Translate>(glm::vec3(3.0f, -1.5f, 1.0f)));
-	chair10->getTransform().add(std::make_unique<Rotate>(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	chair10->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
-
-	DrawableObject* chair11 = addObject("chair11", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("chair"),
-		this->materialManager->getMaterial("chair")
-	));
-	chair11->getTransform().add(std::make_unique<Translate>(glm::vec3(3.0f, -1.5f, 2.0f)));
-	chair11->getTransform().add(std::make_unique<Rotate>(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	chair11->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
-
-	DrawableObject* chair12 = addObject("chair12", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("chair"),
-		this->materialManager->getMaterial("chair")
-	));
-	chair12->getTransform().add(std::make_unique<Translate>(glm::vec3(3.0f, -1.5f, 3.3f)));
-	chair12->getTransform().add(std::make_unique<Rotate>(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	chair12->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
-
-	DrawableObject* chair13 = addObject("chair13", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("chair"),
-		this->materialManager->getMaterial("chair")
-	));
-	chair13->getTransform().add(std::make_unique<Translate>(glm::vec3(3.0f, -1.5f, 4.3f)));
-	chair13->getTransform().add(std::make_unique<Rotate>(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	chair13->getTransform().add(std::make_unique<Scale>(glm::vec3(1.2f, 1.2f, 1.2f)));
-
-
-	DrawableObject* sphere1 = addObject("sphere1", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("sphere"),
-		this->materialManager->getMaterial("phong")
-	));
-	sphere1->getTransform().add(std::make_unique<Translate>(glm::vec3(0.0f, -0.5f, 3.3f)));
-	sphere1->getTransform().add(std::make_unique<Scale>(glm::vec3(0.7f, 0.7f, 0.7f)));
-
-	DrawableObject* sphere2 = addObject("sphere2", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("sphere"),
-		this->materialManager->getMaterial("phong")
-	));
-	sphere2->getTransform().add(std::make_unique<Translate>(glm::vec3(1.0f, -0.2f, 4.3f)));
-	sphere2->getTransform().add(std::make_unique<Scale>(glm::vec3(0.7f, 0.7f, 0.7f)));
-
-
-
-
-
-
-
-	*/
+	const float ceilingLightsX[] = {-2.0f, 2.0f};
+	const float ceilingLightsZ[] = {1.8f, 5.8f};
+	int ceilingLightIndex = 0;
+	for (const float lightX : ceilingLightsX) {
+		for (const float lightZ : ceilingLightsZ) {
+			Light* ceilingLight = addLight("eb408_light" + std::to_string(ceilingLightIndex++), std::make_unique<Light>(POINT, 1.0f));
+			ceilingLight->setTransform(new Translate(glm::vec3(lightX, 2.5f, lightZ)));
+		}
+	}
 }

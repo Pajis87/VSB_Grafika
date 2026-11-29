@@ -26,7 +26,7 @@ void DrawableObject::draw() {
 	this->material->getShaderProgram()->setVariable("modelMatrix", transform->getMatrix());
 
 	this->material->use();
-	model->draw(getInstanceVbo(), getInstanceCount());
+	model->draw(getInstanceVbo(), getInstanceCount()); // TODO: look into this
 	glUseProgram(0);
 }
 

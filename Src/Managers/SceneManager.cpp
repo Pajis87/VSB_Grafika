@@ -145,44 +145,21 @@ void SceneManager::setupScenes() {
 	forest_day->setActiveCamera(objectManager->getCamera("main"));
 
 
-	/*Scene* solar_system = addScene("solar_system", std::make_unique<Scene>());
 
-	Scene* clock = addScene("clock", std::make_unique<Scene>());
-
-	Scene* textured_plane = addScene("textured_plane", std::make_unique<Scene>());
-	textured_plane->addObject(objectManager->getObject("textured_plane"));
-	textured_plane->setActiveCamera(cameraManager->getCamera("main"));
+	//
+	// EB408
+	//
 
 	Scene* eb408 = addScene("eb408", std::make_unique<Scene>());
 	eb408->addObject(objectManager->getObject("shrek1"));
 	eb408->addObject(objectManager->getObject("eb408"));
 	eb408->addObject(objectManager->getObject("whiteboard"));
-
-	eb408->addObject(objectManager->getObject("table1"));
-	eb408->addObject(objectManager->getObject("table2"));
-	eb408->addObject(objectManager->getObject("table3"));
-	eb408->addObject(objectManager->getObject("table4"));
-	eb408->addObject(objectManager->getObject("table5"));
-	eb408->addObject(objectManager->getObject("table6"));
-	eb408->addObject(objectManager->getObject("table7"));
-
-	eb408->addObject(objectManager->getObject("chair1"));
-	eb408->addObject(objectManager->getObject("chair2"));
-	eb408->addObject(objectManager->getObject("chair3"));
-	eb408->addObject(objectManager->getObject("chair4"));
-	eb408->addObject(objectManager->getObject("chair5"));
-	eb408->addObject(objectManager->getObject("chair6"));
-	eb408->addObject(objectManager->getObject("chair7"));
-	eb408->addObject(objectManager->getObject("chair8"));
-	eb408->addObject(objectManager->getObject("chair9"));
-	eb408->addObject(objectManager->getObject("chair10"));
-	eb408->addObject(objectManager->getObject("chair11"));
-	eb408->addObject(objectManager->getObject("chair12"));
-	eb408->addObject(objectManager->getObject("chair13"));
-
-	eb408->addObject(objectManager->getObject("sphere1"));
-	eb408->addObject(objectManager->getObject("sphere2"));
+	eb408->addObject(objectManager->getObject("tables"));
+	eb408->addObject(objectManager->getObject("chairs"));
+	for (int i = 0; i < 4; i++) {
+		eb408->addLight(objectManager->getLight("eb408_light" + std::to_string(i)));
+	}
 
 	eb408->skybox = objectManager->getObject("skybox");
-	eb408->setActiveCamera(cameraManager->getCamera("main"));*/
+	eb408->setActiveCamera(objectManager->getCamera("main"));
 }
