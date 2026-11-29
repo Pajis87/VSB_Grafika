@@ -73,6 +73,9 @@ void MaterialManager::setupMaterials() {
 	addMaterial("tree1", std::make_unique<Material>(shaderProgramManager->getShaderProgram("tree1")));
 	addMaterial("tree2", std::make_unique<Material>(shaderProgramManager->getShaderProgram("tree2")));
 	addMaterial("bush", std::make_unique<Material>(shaderProgramManager->getShaderProgram("bush")));
+	Material* porsheMaterial = addMaterial("porshe", std::make_unique<Material>(phongShader));
+	porsheMaterial->shininess = 64.0f;
+	porsheMaterial->ambient = 0.2f;
 
 	// Unlit green highlight of a selected object, works with any vertex layout
 	addMaterial("selected", std::make_unique<Material>(solidColorShader, glm::vec3(0.0f, 1.0f, 0.0f)));

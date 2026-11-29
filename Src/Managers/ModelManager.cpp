@@ -21,6 +21,10 @@
 #include "../../Assets/models/skybox.h"
 #include "../../Assets/models/light.h"
 #include "../../Assets/models/stage.h"
+#include "../../Assets/models/porshe911.h"
+#include "../../Assets/models/porsheLights.h"
+#include "../../Assets/models/porsheBackLights.h"
+#include "../../Assets/models/porsheWheel.h"
 
 
 Model* ModelManager::getModel(const std::string& name) {
@@ -94,4 +98,8 @@ void ModelManager::setupModels() {
 	addModel("sphere", std::make_unique<Model>(sphere, three));
 	addModel("light", std::make_unique<Model>(light, three));
 	addModel("stage", std::make_unique<Model>(stage, three));
+	addModel("porshe911", std::make_unique<Model>(porshe911, three));
+	addModel("porsheLights", std::make_unique<Model>(porsheLights, three));
+	addModel("porsheBackLights", std::make_unique<Model>(porsheBackLights, three));
+	addModel("porsheWheel", std::make_unique<Model>(porsheWheel, three));
 }

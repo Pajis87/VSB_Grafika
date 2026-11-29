@@ -34,6 +34,6 @@ void Car::update() {
 	// Positive rotation around X tilts +Z downwards, so negate to point the nose up when climbing
 	this->transform->modifyRotate(2, -pitch, false);
 
-	const float speed = 1.8f; // units per second
+	const float speed = 5.0;
 	t += speed * Application::getInstance()->getDeltaTime() / curve->getSpeed(t);
 }

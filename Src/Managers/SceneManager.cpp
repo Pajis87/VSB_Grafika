@@ -92,7 +92,28 @@ void SceneManager::setupScenes() {
 
 
 
+	//
+	// EB408
+	//
 
+	Scene* eb408 = addScene("eb408", std::make_unique<Scene>());
+	eb408->addObject(objectManager->getObject("shrek1"));
+	eb408->addObject(objectManager->getObject("eb408"));
+	eb408->addObject(objectManager->getObject("whiteboard"));
+	eb408->addObject(objectManager->getObject("tables"));
+	eb408->addObject(objectManager->getObject("chairs"));
+	for (int i = 0; i < 4; i++) {
+		eb408->addLight(objectManager->getLight("eb408_light" + std::to_string(i)));
+	}
+
+	eb408->skybox = objectManager->getObject("skybox");
+	eb408->setActiveCamera(objectManager->getCamera("main"));
+
+
+
+	//
+	// FOREST WITH A STAGE SCENE, DAY AND NIGHT
+	//
 
 	Scene* forest = addScene("forest", std::make_unique<Scene>());
 	Scene* forest_day = addScene("forest_day", std::make_unique<Scene>());
@@ -102,13 +123,6 @@ void SceneManager::setupScenes() {
 
 	forest->skybox = objectManager->getObject("skybox_dark");
 	forest_day->skybox = objectManager->getObject("skybox");
-
-
-	forest_day->addObject(objectManager->getObject("car"));
-	forest_day->addObject(objectManager->getObject("carCurve"));
-	for (int i = 0; i < 7; i++) {
-		forest_day->addObject(objectManager->getObject("controlPoint" + std::to_string(i)));
-	}
 
 	forest->addObject(objectManager->getObject("trees"));
 	forest_day->addObject(objectManager->getObject("trees"));
@@ -140,26 +154,36 @@ void SceneManager::setupScenes() {
 	forest_day->addObject(objectManager->getObject("stage"));
 	forest->addObject(objectManager->getObject("stage"));
 
-
 	forest->setActiveCamera(objectManager->getCamera("main"));
 	forest_day->setActiveCamera(objectManager->getCamera("main"));
 
 
 
 	//
-	// EB408
+	// CAR SCENE
 	//
 
-	Scene* eb408 = addScene("eb408", std::make_unique<Scene>());
-	eb408->addObject(objectManager->getObject("shrek1"));
-	eb408->addObject(objectManager->getObject("eb408"));
-	eb408->addObject(objectManager->getObject("whiteboard"));
-	eb408->addObject(objectManager->getObject("tables"));
-	eb408->addObject(objectManager->getObject("chairs"));
-	for (int i = 0; i < 4; i++) {
-		eb408->addLight(objectManager->getLight("eb408_light" + std::to_string(i)));
+	Scene *car = addScene("car", std::make_unique<Scene>());
+
+	car->addObject(objectManager->getObject("ground"));
+
+	car->addObject(objectManager->getObject("car"));
+	car->addObject(objectManager->getObject("car_lights"));
+	car->addObject(objectManager->getObject("car_back_lights"));
+	car->addObject(objectManager->getObject("carCurve"));
+	for (int i = 0; i < 25; i++) { // 8 segments * 3 + 1 control points
+		car->addObject(objectManager->getObject("controlPoint" + std::to_string(i)));
 	}
 
-	eb408->skybox = objectManager->getObject("skybox");
-	eb408->setActiveCamera(objectManager->getCamera("main"));
+	car->addLight(objectManager->getLight("left_front_light"));
+	objectManager->getLight("left_front_light")->attach(car);
+	car->addLight(objectManager->getLight("right_front_light"));
+	objectManager->getLight("right_front_light")->attach(car);
+
+	car->addLight(objectManager->getLight("left_back_light"));
+	objectManager->getLight("left_back_light")->attach(car);
+	car->addLight(objectManager->getLight("right_back_light"));
+	objectManager->getLight("right_back_light")->attach(car);
+
+	car->setActiveCamera(objectManager->getCamera("main"));
 }

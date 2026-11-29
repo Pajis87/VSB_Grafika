@@ -229,7 +229,7 @@ void Application::keyCallback(GLFWwindow* window, int key, int scancode, int act
 	}
 
 	if (key == GLFW_KEY_9 && action == GLFW_PRESS) {
-		sceneManager.setActiveScene("eb408");
+		sceneManager.setActiveScene("car");
 	}
 
 	if (key == GLFW_KEY_W && action == GLFW_PRESS) {

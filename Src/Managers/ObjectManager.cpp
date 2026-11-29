@@ -272,7 +272,94 @@ void ObjectManager::setupObjects() {
 
 
 	//
-	// LIT FOREST, DAY AND NIGHT
+	// EB408
+	//
+
+	addObject("eb408", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("eb408"),
+		this->materialManager->getMaterial("eb408")
+	))->setTransform(new Translate(glm::vec3(0.0f, -0.5f, 0.0f)));
+
+	DrawableObject* shrek = addObject("shrek1", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("shrek"),
+		this->materialManager->getMaterial("shrek"),
+		1
+	));
+	auto* shrekTransform = new TransformComposite();
+	shrekTransform->add(new Translate(glm::vec3(-3.0f, -0.5f, 4.0f)));
+	shrekTransform->add(new Rotate(90, glm::vec3(0.0f, 1.0f, 0.0f)));
+	shrek->setTransform(shrekTransform);
+
+	DrawableObject* whiteboard = addObject("whiteboard", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("whiteboard"),
+		this->materialManager->getMaterial("whiteboard")
+	));
+	auto* whiteboardTransform = new TransformComposite();
+	whiteboardTransform->add(new Translate(glm::vec3(-3.83f, -0.5f, 3.0f)));
+	whiteboardTransform->add(new Rotate(-1, glm::vec3(0.0f, 1.0f, 0.0f)));
+	whiteboard->setTransform(whiteboardTransform);
+
+	std::vector<TransformComponent*> tableTransforms;
+	for (int column = 0; column < 3; column++) {
+		for (int row = 0; row < 2; row++) {
+			auto* tableTransform = new TransformComposite();
+			tableTransform->add(new Translate(glm::vec3(-1.0f + column * 1.7f, -0.5f, 1.4f + row * 2.3f)));
+			tableTransform->add(new Rotate(90, glm::vec3(0.0f, 1.0f, 0.0f)));
+			tableTransform->add(new Scale(glm::vec3(1.2f)));
+			tableTransforms.push_back(tableTransform);
+		}
+	}
+
+	auto* teacherTableTransform = new TransformComposite();
+	teacherTableTransform->add(new Translate(glm::vec3(-2.2f, -0.5f, 1.5f)));
+	teacherTableTransform->add(new Rotate(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
+	teacherTableTransform->add(new Scale(glm::vec3(1.2f)));
+	tableTransforms.push_back(teacherTableTransform);
+
+	addObject("tables", std::make_unique<InstancedDrawableObject>(
+		this->modelManager->getModel("table"),
+		this->materialManager->getMaterial("table"),
+		tableTransforms
+	));
+
+	std::vector<TransformComponent*> chairTransforms;
+	const float chairRowsZ[] = {1.0f, 2.0f, 3.3f, 4.3f};
+	for (int column = 0; column < 3; column++) {
+		for (const float chairZ : chairRowsZ) {
+			auto* chairTransform = new TransformComposite();
+			chairTransform->add(new Translate(glm::vec3(-0.4f + column * 1.7f, -0.5f, chairZ)));
+			chairTransform->add(new Rotate(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
+			chairTransform->add(new Scale(glm::vec3(1.2f)));
+			chairTransforms.push_back(chairTransform);
+		}
+	}
+
+	auto* teacherChairTransform = new TransformComposite();
+	teacherChairTransform->add(new Translate(glm::vec3(-2.8f, -0.5f, 1.6f)));
+	teacherChairTransform->add(new Rotate(90, glm::vec3(0.0f, 1.0f, 0.0f)));
+	teacherChairTransform->add(new Scale(glm::vec3(1.2f)));
+	chairTransforms.push_back(teacherChairTransform);
+
+	addObject("chairs", std::make_unique<InstancedDrawableObject>(
+		this->modelManager->getModel("chair"),
+		this->materialManager->getMaterial("chair"),
+		chairTransforms
+	));
+
+	const float ceilingLightsX[] = {-2.0f, 2.0f};
+	const float ceilingLightsZ[] = {1.8f, 5.8f};
+	int ceilingLightIndex = 0;
+	for (const float lightX : ceilingLightsX) {
+		for (const float lightZ : ceilingLightsZ) {
+			Light* ceilingLight = addLight("eb408_light" + std::to_string(ceilingLightIndex++), std::make_unique<Light>(POINT, 1.0f));
+			ceilingLight->setTransform(new Translate(glm::vec3(lightX, 2.5f, lightZ)));
+		}
+	}
+
+
+
+	//
+	// FOREST WITH A STAGE, DAY AND NIGHT
 	//
 
 	Light* flashlight = addLight("flashlight", std::make_unique<Light>(SPOT, 3.0));
@@ -372,19 +459,48 @@ void ObjectManager::setupObjects() {
 	}
 
 
+
+	//
+	// Car
+	//
+
+	// Closed race track from 8 segments, defined by its joints (where segments meet)
+	// and a handle offset at each joint (direction of travel, length = how wide the turn is).
+	// Each segment k is: joint k, joint k + handle k, joint k+1 - handle k+1, joint k+1,
+	// so the handles around every joint (including start/finish) are mirrored => C1 everywhere.
+	const glm::vec3 trackJoints[] = {
+		glm::vec3(-4.0f, 0.0f, 12.0f),   // start/finish straight
+		glm::vec3(14.0f, 0.0f, 10.0f),   // turn 1, long right-hander
+		glm::vec3(16.0f, 0.0f, 0.0f),    // back straight
+		glm::vec3(10.0f, 0.0f, -10.0f),  // turn 2
+		glm::vec3(0.0f, 0.0f, -6.0f),    // chicane in
+		glm::vec3(-8.0f, 0.0f, -12.0f),  // chicane out
+		glm::vec3(-16.0f, 0.0f, -4.0f),  // hairpin
+		glm::vec3(-12.0f, 0.0f, 8.0f)    // last turn onto the straight
+	};
+	const glm::vec3 trackHandles[] = {
+		glm::vec3(5.0f, 0.0f, 0.0f),
+		glm::vec3(3.0f, 0.0f, -2.0f),
+		glm::vec3(0.0f, 0.0f, -4.0f),
+		glm::vec3(-4.0f, 0.0f, -2.0f),
+		glm::vec3(-3.0f, 0.0f, 2.0f),
+		glm::vec3(-4.0f, 0.0f, -1.0f),
+		glm::vec3(0.0f, 0.0f, 4.0f),
+		glm::vec3(2.0f, 0.0f, 3.0f)
+	};
+	const int trackSegmentCount = 8;
+
 	std::vector<TransformComponent*> carCurveTransforms;
-	carCurveTransforms.push_back(new Translate(glm::vec3(0.0f, 1.0f, 0.0f)));
-	carCurveTransforms.push_back(new Translate(glm::vec3(2.0f, 4.0f, 0.0f)));
-	carCurveTransforms.push_back(new Translate(glm::vec3(0.0f, 2.0f, 3.0f)));
-
-	carCurveTransforms.push_back(new Translate(glm::vec3(4.0f, 3.0f, 4.0f)));
-
-	carCurveTransforms.push_back(new Translate(glm::vec3(-2.0f, 2.0f, 0.0f)));
-	carCurveTransforms.push_back(new Translate(glm::vec3(2.0f, 4.0f, 3.0f)));
-	carCurveTransforms.push_back(new Translate(glm::vec3(0.0f, 1.0f, 0.0f)));
+	for (int k = 0; k < trackSegmentCount; k++) {
+		const int next = (k + 1) % trackSegmentCount;
+		carCurveTransforms.push_back(new Translate(trackJoints[k]));
+		carCurveTransforms.push_back(new Translate(trackJoints[k] + trackHandles[k]));
+		carCurveTransforms.push_back(new Translate(trackJoints[next] - trackHandles[next]));
+	}
+	carCurveTransforms.push_back(new Translate(trackJoints[0])); // close the loop
 
 
-	for (int i = 0; i < 7; i++) {
+	for (int i = 0; i < static_cast<int>(carCurveTransforms.size()); i++) {
 		DrawableObject* controlPoint = addObject("controlPoint" + std::to_string(i), std::make_unique<DrawableObject>(
 			this->modelManager->getModel("sphere"),
 			this->materialManager->getMaterial("basic"),
@@ -396,7 +512,7 @@ void ObjectManager::setupObjects() {
 		controlPoint->setTransform(controlPointTransform);
 	}
 
-	auto* carCurve = new SplineCurve(2, carCurveTransforms, Continuity::C1);
+	auto* carCurve = new SplineCurve(trackSegmentCount, carCurveTransforms, Continuity::C1);
 
 	Model* carCurveModel = this->modelManager->addModel("carCurve", std::make_unique<CurveModel>(
 		carCurve,
@@ -409,95 +525,52 @@ void ObjectManager::setupObjects() {
 	));
 
 	DrawableObject* car = addObject("car", std::make_unique<Car>(
-		this->modelManager->getModel("superman"),
-		this->materialManager->getMaterial("phong"),
+		this->modelManager->getModel("porshe911"),
+		this->materialManager->getMaterial("porshe"),
 		carCurve
-	));
+		));
+	addObject("car_lights", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("porsheLights"),
+		this->materialManager->getMaterial("basic")
+		))->setTransform(car->getTransform());
+	addObject("car_back_lights", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("porsheBackLights"),
+		this->materialManager->getMaterial("basic")
+	))->setTransform(car->getTransform());
 
 
+	Light* leftFrontLight = addLight("left_front_light", std::make_unique<Light>(SPOT, 4.0f));
+	leftFrontLight->spotSize = glm::vec2(30, 50);
+	leftFrontLight->attenuation = glm::vec3(0.1f, 0.1f, 0.2f);
+	auto* leftFrontLightTransform = new TransformComposite();
+	leftFrontLightTransform->add(car->getTransform());
+	leftFrontLightTransform->add(new Translate(glm::vec3(0.7f, 0.8f, 1.8f)));
+	leftFrontLightTransform->add(new Rotate(180, glm::vec3(0.0f, 1.0f, 0.0f)));
+	leftFrontLight->setTransform(leftFrontLightTransform);
+	leftFrontLight->getTransform()->getComposite(0)->attach(leftFrontLight);
 
-	//
-	// EB408
-	//
+	Light* rightFrontLight = addLight("right_front_light", std::make_unique<Light>(SPOT, 4.0f));
+	rightFrontLight->spotSize = glm::vec2(30, 50);
+	rightFrontLight->attenuation = glm::vec3(0.1f, 0.1f, 0.2f);
+	auto* rightFrontLightTransform = new TransformComposite();
+	rightFrontLightTransform->add(car->getTransform());
+	rightFrontLightTransform->add(new Translate(glm::vec3(-0.7f, 0.8f, 1.8f)));
+	rightFrontLightTransform->add(new Rotate(180, glm::vec3(0.0f, 1.0f, 0.0f)));
+	rightFrontLight->setTransform(rightFrontLightTransform);
+	rightFrontLight->getTransform()->getComposite(0)->attach(rightFrontLight);
 
-	addObject("eb408", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("eb408"),
-		this->materialManager->getMaterial("eb408")
-	))->setTransform(new Translate(glm::vec3(0.0f, -0.5f, 0.0f)));
 
-	DrawableObject* shrek = addObject("shrek1", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("shrek"),
-		this->materialManager->getMaterial("shrek"),
-		1
-	));
-	auto* shrekTransform = new TransformComposite();
-	shrekTransform->add(new Translate(glm::vec3(-3.0f, -0.5f, 4.0f)));
-	shrekTransform->add(new Rotate(90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	shrek->setTransform(shrekTransform);
+	Light* leftBackLight = addLight("left_back_light", std::make_unique<Light>(POINT, glm::vec3(1.0f, 0.0f, 0.0f), 1.0f));
+	auto* leftBackLightTransform = new TransformComposite();
+	leftBackLightTransform->add(car->getTransform());
+	leftBackLightTransform->add(new Translate(glm::vec3(0.7f, 1.0f, -1.9f)));
+	leftBackLight->setTransform(leftBackLightTransform);
+	leftBackLight->getTransform()->getComposite(0)->attach(leftBackLight);
 
-	DrawableObject* whiteboard = addObject("whiteboard", std::make_unique<DrawableObject>(
-		this->modelManager->getModel("whiteboard"),
-		this->materialManager->getMaterial("whiteboard")
-	));
-	auto* whiteboardTransform = new TransformComposite();
-	whiteboardTransform->add(new Translate(glm::vec3(-3.83f, -0.5f, 3.0f)));
-	whiteboardTransform->add(new Rotate(-1, glm::vec3(0.0f, 1.0f, 0.0f)));
-	whiteboard->setTransform(whiteboardTransform);
-
-	std::vector<TransformComponent*> tableTransforms;
-	for (int column = 0; column < 3; column++) {
-		for (int row = 0; row < 2; row++) {
-			auto* tableTransform = new TransformComposite();
-			tableTransform->add(new Translate(glm::vec3(-1.0f + column * 1.7f, -0.5f, 1.4f + row * 2.3f)));
-			tableTransform->add(new Rotate(90, glm::vec3(0.0f, 1.0f, 0.0f)));
-			tableTransform->add(new Scale(glm::vec3(1.2f)));
-			tableTransforms.push_back(tableTransform);
-		}
-	}
-
-	auto* teacherTableTransform = new TransformComposite();
-	teacherTableTransform->add(new Translate(glm::vec3(-2.2f, -0.5f, 1.5f)));
-	teacherTableTransform->add(new Rotate(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	teacherTableTransform->add(new Scale(glm::vec3(1.2f)));
-	tableTransforms.push_back(teacherTableTransform);
-
-	addObject("tables", std::make_unique<InstancedDrawableObject>(
-		this->modelManager->getModel("table"),
-		this->materialManager->getMaterial("table"),
-		tableTransforms
-	));
-
-	std::vector<TransformComponent*> chairTransforms;
-	const float chairRowsZ[] = {1.0f, 2.0f, 3.3f, 4.3f};
-	for (int column = 0; column < 3; column++) {
-		for (const float chairZ : chairRowsZ) {
-			auto* chairTransform = new TransformComposite();
-			chairTransform->add(new Translate(glm::vec3(-0.4f + column * 1.7f, -0.5f, chairZ)));
-			chairTransform->add(new Rotate(-90, glm::vec3(0.0f, 1.0f, 0.0f)));
-			chairTransform->add(new Scale(glm::vec3(1.2f)));
-			chairTransforms.push_back(chairTransform);
-		}
-	}
-
-	auto* teacherChairTransform = new TransformComposite();
-	teacherChairTransform->add(new Translate(glm::vec3(-2.8f, -0.5f, 1.6f)));
-	teacherChairTransform->add(new Rotate(90, glm::vec3(0.0f, 1.0f, 0.0f)));
-	teacherChairTransform->add(new Scale(glm::vec3(1.2f)));
-	chairTransforms.push_back(teacherChairTransform);
-
-	addObject("chairs", std::make_unique<InstancedDrawableObject>(
-		this->modelManager->getModel("chair"),
-		this->materialManager->getMaterial("chair"),
-		chairTransforms
-	));
-
-	const float ceilingLightsX[] = {-2.0f, 2.0f};
-	const float ceilingLightsZ[] = {1.8f, 5.8f};
-	int ceilingLightIndex = 0;
-	for (const float lightX : ceilingLightsX) {
-		for (const float lightZ : ceilingLightsZ) {
-			Light* ceilingLight = addLight("eb408_light" + std::to_string(ceilingLightIndex++), std::make_unique<Light>(POINT, 1.0f));
-			ceilingLight->setTransform(new Translate(glm::vec3(lightX, 2.5f, lightZ)));
-		}
-	}
+	Light* rightBackLight = addLight("right_back_light", std::make_unique<Light>(POINT, glm::vec3(1.0f, 0.0f, 0.0f), 1.0f));
+	auto* rightBackLightTransform = new TransformComposite();
+	rightBackLightTransform->add(car->getTransform());
+	rightBackLightTransform->add(new Translate(glm::vec3(-0.7f, 1.0f, -1.9f)));
+	rightBackLight->setTransform(rightBackLightTransform);
+	rightBackLight->getTransform()->getComposite(0)->attach(rightBackLight);
 }
