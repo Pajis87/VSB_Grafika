@@ -312,7 +312,7 @@ void Application::mouseButtonCallback(GLFWwindow* window, int button, int action
 				selectedObject = objectManager.getObject(name);
 				if (last != "") {
 					if (last_index > 100) {
-						objectManager.getObject(last)->setMaterial(materialManager.getMaterial("basic"));
+						objectManager.getObject(last)->setMaterial(materialManager.getMaterial("phong"));
 					}
 					else {
 						objectManager.getObject(last)->setMaterial(materialManager.getMaterial("shrek"));

@@ -57,8 +57,8 @@ void MaterialManager::setupMaterials() {
 	addMaterial("phong_instanced", std::make_unique<Material>(this->shaderProgramManager->getShaderProgram("phong_instanced")));*/
 
 	auto* basicShader         = shaderProgramManager->getShaderProgram("basic");
-	auto* selectedShader      = shaderProgramManager->getShaderProgram("selected");
-	auto* phongShader         = shaderProgramManager->getShaderProgram("phong");
+	auto* solidColorShader    = shaderProgramManager->getShaderProgram("solid_color");
+	auto* phongShader        = shaderProgramManager->getShaderProgram("phong");
 	auto* texturedPhongShader = shaderProgramManager->getShaderProgram("textured_phong");
 	auto* skyboxShader        = shaderProgramManager->getShaderProgram("skybox");
 
@@ -66,8 +66,10 @@ void MaterialManager::setupMaterials() {
 
 	// Untextured materials - for models with layout pos/color/normal
 	addMaterial("basic", std::make_unique<Material>(basicShader));
-	addMaterial("selected", std::make_unique<Material>(selectedShader));
 	addMaterial("phong", std::make_unique<Material>(phongShader));
+
+	// Unlit green highlight of a selected object, works with any vertex layout
+	addMaterial("selected", std::make_unique<Material>(solidColorShader, glm::vec3(0.0f, 1.0f, 0.0f)));
 
 	// Textured lit materials - for models with layout pos/normal/uv (cached via TextureManager)
 	addMaterial("textured", std::make_unique<Material>(texturedPhongShader, textureManager->getTexture("Assets/textures/wooden_floor.jpg")));

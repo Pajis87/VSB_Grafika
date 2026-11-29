@@ -29,7 +29,8 @@ void ShaderProgramManager::setupShaderPrograms() {
 	// All vertex shaders (except skybox) read a per-instance matrix at locations 3-6,
 	// so every program works for both instanced and non-instanced objects.
 	addShaderProgram("basic", std::make_unique<ShaderProgram>("Assets/shaders/pos_color.vert", "Assets/shaders/vertex_color.frag"));
-	addShaderProgram("selected", std::make_unique<ShaderProgram>("Assets/shaders/pos_color.vert", "Assets/shaders/solid_green.frag"));
+	// Uses only the position, so it works with any vertex layout
+	addShaderProgram("solid_color", std::make_unique<ShaderProgram>("Assets/shaders/pos_color.vert", "Assets/shaders/solid_color.frag"));
 	addShaderProgram("skybox", std::make_unique<ShaderProgram>("Assets/shaders/skybox.vert", "Assets/shaders/skybox.frag"));
 	// Untextured models: layout pos(0), color(1), normal(2)
 	addShaderProgram("phong", std::make_unique<ShaderProgram>("Assets/shaders/pos_color_normal.vert", "Assets/shaders/blinn_phong_vertex_color.frag"));

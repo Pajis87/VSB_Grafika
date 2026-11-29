@@ -24,12 +24,14 @@ uniform int numberOfLights;
 uniform vec3 cameraPosition;
 uniform float shininess;
 uniform float ambient;
+uniform vec3 diffuseColor = vec3(1.0); // material tint, multiplies the texture color
 
 void main() {
     vec4 texColor = texture(textureUnitID, texCoord);
     if (texColor.a < 0.1) {
         discard;
     }
+    vec3 baseColor = texColor.rgb * diffuseColor;
 
     vec3 norm = normalize(worldNorm);
     vec3 viewDir = normalize(cameraPosition - worldPos);
@@ -79,6 +81,6 @@ void main() {
         totalSpecular += spec * lightColor * attenuation;
     }
 
-    vec3 result = (vec3(ambient) + totalDiffuse * 0.7) * texColor.rgb + (totalSpecular * 0.5);
+    vec3 result = (vec3(ambient) + totalDiffuse * 0.7) * baseColor + (totalSpecular * 0.5);
     FragColor = vec4(result, 1.0);
 }
