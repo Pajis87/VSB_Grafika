@@ -101,5 +101,5 @@ void ModelManager::setupModels() {
 	addModel("porshe911", std::make_unique<Model>(porshe911, three));
 	addModel("porsheLights", std::make_unique<Model>(porsheLights, three));
 	addModel("porsheBackLights", std::make_unique<Model>(porsheBackLights, three));
-	addModel("porsheWheel", std::make_unique<Model>(porsheWheel, three));
+	addModel("porsheWheel", std::make_unique<Model>(porsheWheel, tex));
 }

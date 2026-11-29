@@ -77,6 +77,8 @@ void MaterialManager::setupMaterials() {
 	porsheMaterial->shininess = 64.0f;
 	porsheMaterial->ambient = 0.2f;
 
+	addMaterial("porsheWheel", std::make_unique<Material>(texturedPhongShader, textureManager->getTexture("Assets/textures/janttto.png")));
+
 	// Unlit green highlight of a selected object, works with any vertex layout
 	addMaterial("selected", std::make_unique<Material>(solidColorShader, glm::vec3(0.0f, 1.0f, 0.0f)));
 

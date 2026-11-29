@@ -18,6 +18,7 @@
 #include "../Helpers/Transforms/Scale.h"
 
 #include "../CustomObjects/Triangle.h"
+#include "../CustomObjects/Wheel.h"
 
 ObjectManager::ObjectManager(ModelManager* modelManager, MaterialManager* materialManager) {
 	this->modelManager = modelManager;
@@ -573,4 +574,29 @@ void ObjectManager::setupObjects() {
 	rightBackLightTransform->add(new Translate(glm::vec3(-0.7f, 1.0f, -1.9f)));
 	rightBackLight->setTransform(rightBackLightTransform);
 	rightBackLight->getTransform()->getComposite(0)->attach(rightBackLight);
+
+	const float wheelRadius = 0.34f;
+	const float carSpeed = 5.0f;
+	const float wheelSpeed = glm::degrees(carSpeed / wheelRadius);
+	const float wheelsX[] = {0.8f, -0.8f};
+	const float wheelsZ[] = {1.23f, -1.23f};
+	int wheelIndex = 0;
+	for (const float wheelX : wheelsX) {
+		for (const float wheelZ : wheelsZ) {
+			auto* wheelTransform = new TransformComposite();
+			wheelTransform->add(car->getTransform());
+			wheelTransform->add(new Translate(glm::vec3(wheelX, wheelRadius, wheelZ)));
+			const bool mirrored = wheelX < 0.0f;
+			if (mirrored) {
+				wheelTransform->add(new Rotate(180, glm::vec3(0.0f, 1.0f, 0.0f)));
+			}
+
+			addObject("car_wheel" + std::to_string(wheelIndex++), std::make_unique<Wheel>(
+				this->modelManager->getModel("porsheWheel"),
+				this->materialManager->getMaterial("porsheWheel"),
+				wheelTransform,
+				mirrored ? -wheelSpeed : wheelSpeed
+			));
+		}
+	}
 }

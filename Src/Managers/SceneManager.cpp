@@ -170,6 +170,9 @@ void SceneManager::setupScenes() {
 	car->addObject(objectManager->getObject("car"));
 	car->addObject(objectManager->getObject("car_lights"));
 	car->addObject(objectManager->getObject("car_back_lights"));
+	for (int i = 0; i < 4; i++) {
+		car->addObject(objectManager->getObject("car_wheel" + std::to_string(i)));
+	}
 	car->addObject(objectManager->getObject("carCurve"));
 	for (int i = 0; i < 25; i++) { // 8 segments * 3 + 1 control points
 		car->addObject(objectManager->getObject("controlPoint" + std::to_string(i)));
