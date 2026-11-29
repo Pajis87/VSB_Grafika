@@ -56,19 +56,18 @@ void MaterialManager::setupMaterials() {
 	addMaterial("phong", std::make_unique<Material>(this->shaderProgramManager->getShaderProgram("phong")));
 	addMaterial("phong_instanced", std::make_unique<Material>(this->shaderProgramManager->getShaderProgram("phong_instanced")));*/
 
-	auto* basicShader                  = shaderProgramManager->getShaderProgram("basic");
-	auto* selectedShader               = shaderProgramManager->getShaderProgram("selected");
-	auto* phongShader                  = shaderProgramManager->getShaderProgram("phong");
-	auto* phongInstancedShader         = shaderProgramManager->getShaderProgram("phong_instanced");
-	auto* texturedPhongShader          = shaderProgramManager->getShaderProgram("textured_phong");
-	auto* texturedPhongInstancedShader = shaderProgramManager->getShaderProgram("textured_phong_instanced");
-	auto* skyboxShader                 = shaderProgramManager->getShaderProgram("skybox");
+	auto* basicShader         = shaderProgramManager->getShaderProgram("basic");
+	auto* selectedShader      = shaderProgramManager->getShaderProgram("selected");
+	auto* phongShader         = shaderProgramManager->getShaderProgram("phong");
+	auto* texturedPhongShader = shaderProgramManager->getShaderProgram("textured_phong");
+	auto* skyboxShader        = shaderProgramManager->getShaderProgram("skybox");
+
+	// Every material works for both DrawableObject and InstancedDrawableObject
 
 	// Untextured materials - for models with layout pos/color/normal
 	addMaterial("basic", std::make_unique<Material>(basicShader));
 	addMaterial("selected", std::make_unique<Material>(selectedShader));
 	addMaterial("phong", std::make_unique<Material>(phongShader));
-	addMaterial("phong_instanced", std::make_unique<Material>(phongInstancedShader));
 
 	// Textured lit materials - for models with layout pos/normal/uv (cached via TextureManager)
 	addMaterial("textured", std::make_unique<Material>(texturedPhongShader, textureManager->getTexture("Assets/textures/wooden_floor.jpg")));
@@ -79,7 +78,6 @@ void MaterialManager::setupMaterials() {
 	addMaterial("chair", std::make_unique<Material>(texturedPhongShader, textureManager->getTexture("Assets/textures/chair.png")));
 	addMaterial("ground", std::make_unique<Material>(texturedPhongShader, textureManager->getTexture("Assets/textures/ground.jpg"), 30.0f));
 	addMaterial("tree3", std::make_unique<Material>(texturedPhongShader, textureManager->getTexture("Assets/textures/tree3.png")));
-	addMaterial("tree3_instanced", std::make_unique<Material>(texturedPhongInstancedShader, textureManager->getTexture("Assets/textures/tree3.png")));
 
 
 	addMaterial("skybox", std::make_unique<SkyBoxMaterial>(

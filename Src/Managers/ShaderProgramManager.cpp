@@ -26,13 +26,13 @@ void ShaderProgramManager::setupShaderPrograms() {
 	addShaderProgram("textured_phong", std::make_unique<ShaderProgram>("Assets/shaders/textured_phong.vert", "Assets/shaders/textured_phong.frag"));
 	addShaderProgram("phong_instanced", std::make_unique<ShaderProgram>("Assets/shaders/phong_instanced.vert", "Assets/shaders/phong.frag"));
 	addShaderProgram("textured_phong_instanced", std::make_unique<ShaderProgram>("Assets/shaders/textured_phong_instanced.vert", "Assets/shaders/textured_phong.frag"));*/
-	addShaderProgram("basic", std::make_unique<ShaderProgram>("Assets/shaders/basic.vert", "Assets/shaders/basic.frag"));
-	addShaderProgram("selected", std::make_unique<ShaderProgram>("Assets/shaders/basic.vert", "Assets/shaders/green.frag"));
+	// All vertex shaders (except skybox) read a per-instance matrix at locations 3-6,
+	// so every program works for both instanced and non-instanced objects.
+	addShaderProgram("basic", std::make_unique<ShaderProgram>("Assets/shaders/pos_color.vert", "Assets/shaders/vertex_color.frag"));
+	addShaderProgram("selected", std::make_unique<ShaderProgram>("Assets/shaders/pos_color.vert", "Assets/shaders/solid_green.frag"));
 	addShaderProgram("skybox", std::make_unique<ShaderProgram>("Assets/shaders/skybox.vert", "Assets/shaders/skybox.frag"));
 	// Untextured models: layout pos(0), color(1), normal(2)
-	addShaderProgram("phong", std::make_unique<ShaderProgram>("Assets/shaders/phong.vert", "Assets/shaders/phong.frag"));
-	addShaderProgram("phong_instanced", std::make_unique<ShaderProgram>("Assets/shaders/phong_instanced.vert", "Assets/shaders/phong.frag"));
+	addShaderProgram("phong", std::make_unique<ShaderProgram>("Assets/shaders/pos_color_normal.vert", "Assets/shaders/blinn_phong_vertex_color.frag"));
 	// Textured models: layout pos(0), normal(1), uv(2)
-	addShaderProgram("textured_phong", std::make_unique<ShaderProgram>("Assets/shaders/textured_phong.vert", "Assets/shaders/textured_phong.frag"));
-	addShaderProgram("textured_phong_instanced", std::make_unique<ShaderProgram>("Assets/shaders/textured_phong_instanced.vert", "Assets/shaders/textured_phong.frag"));
+	addShaderProgram("textured_phong", std::make_unique<ShaderProgram>("Assets/shaders/pos_normal_uv.vert", "Assets/shaders/blinn_phong_texture.frag"));
 }

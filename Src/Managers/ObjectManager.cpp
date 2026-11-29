@@ -159,7 +159,7 @@ void ObjectManager::setupObjects() {
 	}
 	addObject("trees", std::make_unique<InstancedDrawableObject>(
 		this->modelManager->getModel("tree3"),
-		this->materialManager->getMaterial("tree3_instanced"),
+		this->materialManager->getMaterial("tree3"),
 		treeTransforms
 	));
 

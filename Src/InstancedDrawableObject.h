@@ -9,16 +9,17 @@
 
 // Draws the same model once per instance transform with a single glDrawArraysInstanced call.
 // The object's own transform (SceneObject::transform) acts as a parent of all instances.
-// Requires a material whose vertex shader reads "layout (location = 3) in mat4 instanceMatrix".
+// Drawing itself is shared with DrawableObject, this class only provides its own instance buffer.
 class InstancedDrawableObject : public DrawableObject, public Observer {
 public:
 	InstancedDrawableObject(Model* model, Material* material, std::vector<TransformComponent*> instanceTransforms);
 	~InstancedDrawableObject() override;
 
-	void draw() override;
 	void updateObserver() override;
 
-	int getInstanceCount() const;
+	int getInstanceCount() const override;
+protected:
+	GLuint getInstanceVbo() override;
 private:
 	void uploadMatrices();
 

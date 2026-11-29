@@ -9,9 +9,10 @@ CurveModel::CurveModel(Curve* curve, const float maxT, const int sampleCount, co
 	if (sampleCount < 2) {
 		throw std::invalid_argument("Curve model needs at least 2 samples.");
 	}
+	this->primitive = GL_LINE_STRIP;
 }
 
-void CurveModel::draw() {
+void CurveModel::draw(const GLuint instanceVbo, const int instanceCount) {
 	for (int i = 0; i < sampleCount; i++) {
 		const float t = maxT * static_cast<float>(i) / static_cast<float>(sampleCount - 1);
 		const glm::vec3 point = curve->getValue(t);
@@ -27,6 +28,5 @@ void CurveModel::draw() {
 	glBindBuffer(GL_ARRAY_BUFFER, vbo);
 	glBufferSubData(GL_ARRAY_BUFFER, 0, static_cast<GLsizeiptr>(vertexData.size() * sizeof(float)), vertexData.data());
 
-	glBindVertexArray(vao);
-	glDrawArrays(GL_LINE_STRIP, 0, sampleCount);
+	Model::draw(instanceVbo, instanceCount);
 }

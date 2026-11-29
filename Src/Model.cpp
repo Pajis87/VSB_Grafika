@@ -46,16 +46,11 @@ void Model::setStride(int stride) {
 	this->stride = stride;
 }
 
-void Model::draw() {
-	glBindVertexArray(vao);
-	glDrawArrays(GL_TRIANGLES, 0, this->vertexCount);
-}
-
-void Model::drawInstanced(const GLuint instanceVbo, const int instanceCount) {
+void Model::draw(const GLuint instanceVbo, const int instanceCount) {
 	glBindVertexArray(vao);
 
 	// A mat4 attribute takes 4 locations (one vec4 column each).
-	// Pointers are set on every draw, because a Model can be shared by several instanced objects,
+	// Pointers are set on every draw, because a Model can be shared by several objects,
 	// each with its own instance buffer, and the VAO only remembers the last one.
 	glBindBuffer(GL_ARRAY_BUFFER, instanceVbo);
 	for (GLuint i = 0; i < 4; i++) {
@@ -65,12 +60,7 @@ void Model::drawInstanced(const GLuint instanceVbo, const int instanceCount) {
 		glVertexAttribDivisor(location, 1);
 	}
 
-	glDrawArraysInstanced(GL_TRIANGLES, 0, this->vertexCount, instanceCount);
-
-	// Disable again so non-instanced draws of this model are not affected
-	for (GLuint i = 0; i < 4; i++) {
-		glDisableVertexAttribArray(3 + i);
-	}
+	glDrawArraysInstanced(this->primitive, 0, this->vertexCount, instanceCount);
 }
 
 int Model::modelIndex = 0;

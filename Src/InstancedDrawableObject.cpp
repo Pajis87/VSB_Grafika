@@ -35,13 +35,9 @@ void InstancedDrawableObject::uploadMatrices() {
 	dirty = false;
 }
 
-void InstancedDrawableObject::draw() {
+GLuint InstancedDrawableObject::getInstanceVbo() {
 	if (dirty) {
 		uploadMatrices();
 	}
-
-	this->material->getShaderProgram()->setVariable("modelMatrix", transform->getMatrix()); // parent of all instances
-	this->material->use();
-	model->drawInstanced(instanceVbo, getInstanceCount());
-	glUseProgram(0);
+	return instanceVbo;
 }
