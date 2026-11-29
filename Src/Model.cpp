@@ -1,4 +1,4 @@
-// This file was created by Pavel Brazda - BRA0241
+ // This file was created by Pavel Brazda - BRA0241
 
 #include "Model.h"
 

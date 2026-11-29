@@ -1,15 +1,13 @@
 // This file was created by Pavel Brazda - BRA0241
-/*
+
 #ifndef CLOCK_H
 #define CLOCK_H
 
 #include "../DrawableObject.h"
-#include "../ShaderProgram.h"
-#include "../Rotate.h"
 
 class Clock : public DrawableObject {
 public:
-	Clock(Model* model, ShaderProgram* shaderProgram);
+	Clock(Model* model, Material* material);
 
 	void update() override;
 
@@ -23,4 +21,4 @@ private:
 	int seconds = 0;
 };
 
-#endif*/
+#endif

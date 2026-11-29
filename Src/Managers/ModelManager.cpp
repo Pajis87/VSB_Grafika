@@ -50,12 +50,12 @@ void ModelManager::setupModels() {
 	};
 
 	const float forest_ground_points[] = {
-		-1.0f, 0.0f, -1.0f, 0.0, 0.0, 0.0,
-		1.0f, 0.0f, -1.0f, 0.0, 0.0, 0.0,
-		1.0f, 0.0f, 1.0f, 0.0, 0.0, 0.0,
-		1.0f, 0.0f, 1.0f, 0.0, 0.0, 0.0,
-		-1.0f, 0.0f, 1.0f, 0.0, 0.0, 0.0,
-		-1.0f, 0.0f, -1.0f, 0.0, 0.0, 0.0
+		-1.0f, 0.0f, -1.0f, 0.0, 1.0, 0.0,
+		1.0f, 0.0f, -1.0f, 0.0, 1.0, 0.0,
+		1.0f, 0.0f, 1.0f, 0.0, 1.0, 0.0,
+		1.0f, 0.0f, 1.0f, 0.0, 1.0, 0.0,
+		-1.0f, 0.0f, 1.0f, 0.0, 1.0, 0.0,
+		-1.0f, 0.0f, -1.0f, 0.0, 1.0, 0.0
 	};
 
 	const float textured_plane_points[] = {
@@ -82,6 +82,7 @@ void ModelManager::setupModels() {
 	addModel("superman", std::make_unique<Model>(superman, three));
 	addModel("login", std::make_unique<Model>(login_points, three));
 	addModel("clock", std::make_unique<Model>(clockModel, three));
+	addModel("old_ground", std::make_unique<Model>(forest_ground_points, two));
 	addModel("ground", std::make_unique<Model>(textured_plane_points, tex));
 	addModel("textured_plane", std::make_unique<Model>(textured_plane_points, tex));
 	addModel("shrek", std::make_unique<Model>(shrek, tex));

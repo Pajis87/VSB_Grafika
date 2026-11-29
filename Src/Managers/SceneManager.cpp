@@ -62,6 +62,27 @@ void SceneManager::setupScenes() {
 
 
 
+	//
+	// FOREST WITH CLOCK
+	//
+
+	Scene* clock_forest = addScene("clock_forest", std::make_unique<Scene>());
+	clock_forest->addObject(objectManager->getObject("old_ground"));
+	clock_forest->addObject(objectManager->getObject("clock1"));
+	clock_forest->addObject(objectManager->getObject("clock2"));
+	for (int i = 0; i < 100; i++) {
+		clock_forest->addObject(objectManager->getObject("tree1_" + std::to_string(i)));
+		clock_forest->addObject(objectManager->getObject("tree2_" + std::to_string(i)));
+	}
+	for (int i = 0; i < 200; i++) {
+		clock_forest->addObject(objectManager->getObject("bush_" + std::to_string(i)));
+	}
+	for (int i = 0; i < 1000; i++) {
+		clock_forest->addObject(objectManager->getObject("grass_" + std::to_string(i)));
+	}
+	clock_forest->setActiveCamera(objectManager->getCamera("main"));
+
+
 
 
 	Scene* forest = addScene("forest", std::make_unique<Scene>());

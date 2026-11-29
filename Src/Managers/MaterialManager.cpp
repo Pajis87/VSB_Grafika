@@ -69,6 +69,10 @@ void MaterialManager::setupMaterials() {
 	addMaterial("phong", std::make_unique<Material>(phongShader));
 
 	addMaterial("planet", std::make_unique<Material>(phongShader))->ambient = 0.2;
+	addMaterial("clock", std::make_unique<Material>(shaderProgramManager->getShaderProgram("clock")));
+	addMaterial("tree1", std::make_unique<Material>(shaderProgramManager->getShaderProgram("tree1")));
+	addMaterial("tree2", std::make_unique<Material>(shaderProgramManager->getShaderProgram("tree2")));
+	addMaterial("bush", std::make_unique<Material>(shaderProgramManager->getShaderProgram("bush")));
 
 	// Unlit green highlight of a selected object, works with any vertex layout
 	addMaterial("selected", std::make_unique<Material>(solidColorShader, glm::vec3(0.0f, 1.0f, 0.0f)));

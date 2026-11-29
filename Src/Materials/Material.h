@@ -23,10 +23,9 @@ public:
 	float ambient = 0.03f;
 	float uvScale = 1.0f;
 
+	ShaderProgram* shaderProgram;
 protected:
 	static Texture* getDefaultTexture();
-
-	ShaderProgram* shaderProgram;
 	Texture* texture = nullptr;
 };
 

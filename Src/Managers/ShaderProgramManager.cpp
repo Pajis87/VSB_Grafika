@@ -36,4 +36,10 @@ void ShaderProgramManager::setupShaderPrograms() {
 	addShaderProgram("phong", std::make_unique<ShaderProgram>("Assets/shaders/pos_color_normal.vert", "Assets/shaders/blinn_phong_vertex_color.frag"));
 	// Textured models: layout pos(0), normal(1), uv(2)
 	addShaderProgram("textured_phong", std::make_unique<ShaderProgram>("Assets/shaders/pos_normal_uv.vert", "Assets/shaders/blinn_phong_texture.frag"));
+
+	addShaderProgram("clock", std::make_unique<ShaderProgram>("Assets/shaders/clock.vert", "Assets/shaders/vertex_color.frag"));
+	addShaderProgram("tree1", std::make_unique<ShaderProgram>("Assets/shaders/tree.vert", "Assets/shaders/vertex_color.frag"));
+	addShaderProgram("tree2", std::make_unique<ShaderProgram>("Assets/shaders/tree2.vert", "Assets/shaders/vertex_color.frag"));
+	addShaderProgram("bush", std::make_unique<ShaderProgram>("Assets/shaders/bush.vert", "Assets/shaders/vertex_color.frag"));
+
 }
