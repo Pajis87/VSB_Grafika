@@ -3,6 +3,9 @@
 #include "ObjectManager.h"
 
 #include "Car.h"
+#include "Earth.h"
+#include "Moon.h"
+#include "Sun.h"
 #include "../CurveModel.h"
 #include "../InstancedDrawableObject.h"
 #include "../CustomObjects/Firefly.h"
@@ -64,9 +67,13 @@ Light* ObjectManager::addLight(const std::string& name, std::unique_ptr<Light> l
 
 
 void ObjectManager::setupObjects() {
-	// TODO: sort the objects, make it make sense
+
+	//
+	// PLAYER CAMERA
+	//
+
 	auto* mainCameraTransform = new TransformComposite();
-	mainCameraTransform->add(new Translate(glm::vec3(0.0f, 1.5f, 0.0f)));
+	mainCameraTransform->add(new Translate(glm::vec3(0.0f, 1.0f, 0.0f)));
 	mainCameraTransform->add(new Rotate(0.0f, glm::vec3(0.0f, 1.0f, 0.0f)));
 	mainCameraTransform->add(new Rotate(0.0f, glm::vec3(1.0f, 0.0f, 0.0f)));
 
@@ -74,15 +81,58 @@ void ObjectManager::setupObjects() {
 	mainCamera->setTransform(mainCameraTransform);
 	mainCameraTransform->attach(mainCamera);
 
+
+
+	//
+	// TRIANGLES
+	//
+
+	addObject("triangle", std::make_unique<Triangle>(
+		this->modelManager->getModel("triangle"),
+		this->materialManager->getMaterial("basic")
+	));
+	addObject("triangle_switched", std::make_unique<TriangleSwitched>(
+		this->modelManager->getModel("triangle"),
+		this->materialManager->getMaterial("basic")
+	));
+
+
+
+	//
+	// SOLAR SYSTEM - SUN, PLANETS AND SUPERMAN
+	//
+
+	Light* solarSystemSunLight = addLight("solarSystemSunLight", std::make_unique<Light>(POINT, 1.0));
+	DrawableObject* sun = addObject("sun", std::make_unique<Sun>(
+		this->modelManager->getModel("sun"),
+		this->materialManager->getMaterial("basic"),
+		-25.0f,
+		-20.0f
+		));
+	DrawableObject* earth = addObject("earth", std::make_unique<Earth>(
+		this->modelManager->getModel("earth"),
+		this->materialManager->getMaterial("planet"),
+		dynamic_cast<Sun*>(sun),
+		23.5f
+		));
+	addObject("moon", std::make_unique<Moon>(
+		this->modelManager->getModel("moon"),
+		this->materialManager->getMaterial("planet"),
+		dynamic_cast<Sun*>(sun),
+		dynamic_cast<Earth*>(earth)
+	));
+
+
+
 	Light* flashlight = addLight("flashlight", std::make_unique<Light>(SPOT, 3.0));
 	flashlight->enabled = false;
 	flashlight->spotSize = glm::vec2(10.0f, 25.0f);
 	flashlight->setTransform(mainCameraTransform);
 
-	Light * sun = addLight("sun", std::make_unique<Light>(DIRECTIONAL, 0.6f));
-	sun->setTransform(new Rotate(-120, glm::vec3(1.0f, 0.0f, 0.0f)));
+	Light * sunLight = addLight("sun", std::make_unique<Light>(DIRECTIONAL, 0.6f));
+	sunLight->setTransform(new Rotate(-120, glm::vec3(1.0f, 0.0f, 0.0f)));
 
-	Light * sun2 = addLight("sun2", std::make_unique<Light>(DIRECTIONAL, 0.6f));
+	Light * sun2 = addLight("sun2", std::make_unique<Light>(DIRECTIONAL, 0.6f)); // TODO: rename
 	sun2->setTransform(new Rotate(80, glm::vec3(1.0f, 0.0f, 0.5f)));
 
 	for (int i = 0; i < 20; i++) {

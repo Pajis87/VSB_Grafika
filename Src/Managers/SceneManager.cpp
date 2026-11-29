@@ -34,6 +34,11 @@ Scene* SceneManager::addScene(const std::string& name, std::unique_ptr<Scene> sc
 
 
 void SceneManager::setupScenes() {
+
+	//
+	// TRIANGLE SCENES - NORMAL AND SWITCHED
+	//
+
 	Scene* triangle = addScene("triangle", std::make_unique<Scene>());
 	triangle->addObject(objectManager->getObject("triangle"));
 	triangle->setActiveCamera(objectManager->getCamera("main"));
@@ -41,6 +46,23 @@ void SceneManager::setupScenes() {
 	Scene* triangle_switched = addScene("triangle_switched", std::make_unique<Scene>());
 	triangle_switched->addObject(objectManager->getObject("triangle_switched"));
 	triangle_switched->setActiveCamera(objectManager->getCamera("main"));
+
+
+
+	//
+	// SOLAR SYSTEM SCENE
+	//
+
+	Scene* solar_system = addScene("solar_system", std::make_unique<Scene>());
+	solar_system->addLight(objectManager->getLight("solarSystemSunLight"));
+	solar_system->addObject(objectManager->getObject("sun"));
+	solar_system->addObject(objectManager->getObject("earth"));
+	solar_system->addObject(objectManager->getObject("moon"));
+	solar_system->setActiveCamera(objectManager->getCamera("main"));
+
+
+
+
 
 	Scene* forest = addScene("forest", std::make_unique<Scene>());
 	Scene* forest_day = addScene("forest_day", std::make_unique<Scene>());

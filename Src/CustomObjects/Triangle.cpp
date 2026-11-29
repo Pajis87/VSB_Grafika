@@ -10,7 +10,7 @@
 Triangle::Triangle(Model* model, Material* material) : DrawableObject(model, material) {
 	auto* t = new TransformComposite();
 
-	t->add(new Translate(glm::vec3(0.4f, 0.0f, 0.0f)));
+	t->add(new Translate(glm::vec3(1.0f, 0.0f, 0.0f)));
 
 	y_rotate_transform = new Rotate(0.0f, glm::vec3(0.0f, 0.0f, 1.0f));
 	t->add(y_rotate_transform);

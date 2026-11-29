@@ -68,6 +68,8 @@ void MaterialManager::setupMaterials() {
 	addMaterial("basic", std::make_unique<Material>(basicShader));
 	addMaterial("phong", std::make_unique<Material>(phongShader));
 
+	addMaterial("planet", std::make_unique<Material>(phongShader))->ambient = 0.2;
+
 	// Unlit green highlight of a selected object, works with any vertex layout
 	addMaterial("selected", std::make_unique<Material>(solidColorShader, glm::vec3(0.0f, 1.0f, 0.0f)));
 

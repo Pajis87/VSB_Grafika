@@ -12,7 +12,7 @@ TriangleSwitched::TriangleSwitched(Model* model, Material* material) : DrawableO
 	y_rotation_transform = new Rotate(0.0f, glm::vec3(0.0f, 0.0f, 1.0f));
 	t->add(y_rotation_transform);
 
-	t->add(new Translate(glm::vec3(0.4f, 0.0f, 0.0f)));
+	t->add(new Translate(glm::vec3(1.0f, 0.0f, 0.0f)));
 
 	this->transform = t;
 }

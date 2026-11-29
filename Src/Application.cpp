@@ -204,6 +204,10 @@ void Application::keyCallback(GLFWwindow* window, int key, int scancode, int act
 		sceneManager.setActiveScene("triangle_switched");
 	}
 
+	if (key == GLFW_KEY_3 && action == GLFW_PRESS) {
+		sceneManager.setActiveScene("solar_system");
+	}
+
 	if (key == GLFW_KEY_7 && action == GLFW_PRESS) {
 		sceneManager.setActiveScene("forest_day");
 	}
