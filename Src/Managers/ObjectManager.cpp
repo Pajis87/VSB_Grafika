@@ -74,7 +74,7 @@ void ObjectManager::setupObjects() {
 	//
 
 	auto* mainCameraTransform = new TransformComposite();
-	mainCameraTransform->add(new Translate(glm::vec3(0.0f, 1.0f, 0.0f)));
+	mainCameraTransform->add(new Translate(glm::vec3(0.0f, 1.0f, 5.0f)));
 	mainCameraTransform->add(new Rotate(0.0f, glm::vec3(0.0f, 1.0f, 0.0f)));
 	mainCameraTransform->add(new Rotate(0.0f, glm::vec3(1.0f, 0.0f, 0.0f)));
 
@@ -241,6 +241,38 @@ void ObjectManager::setupObjects() {
 		this->materialManager->getMaterial("bush"),
 		grassTransforms
 	));
+
+
+
+	//
+	// SPHERES
+	//
+
+	addLight("spheres_light", std::make_unique<Light>(POINT, 1.0f));
+
+	addObject("spheres_left", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("sphere"),
+		this->materialManager->getMaterial("phong")
+	))->setTransform(new Translate(glm::vec3(-2.0f, 0.0f, 0.0f)));
+
+	addObject("spheres_right", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("sphere"),
+		this->materialManager->getMaterial("phong")
+	))->setTransform(new Translate(glm::vec3(2.0f, 0.0f, 0.0f)));
+
+	addObject("spheres_top", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("sphere"),
+		this->materialManager->getMaterial("phong")
+	))->setTransform(new Translate(glm::vec3(0.0f, 2.0f, 0.0f)));
+
+	addObject("spheres_bottom", std::make_unique<DrawableObject>(
+		this->modelManager->getModel("sphere"),
+		this->materialManager->getMaterial("phong")
+	))->setTransform(new Translate(glm::vec3(0.0f, -2.0f, 0.0f)));
+
+
+
+
 
 
 

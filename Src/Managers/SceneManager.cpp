@@ -78,6 +78,21 @@ void SceneManager::setupScenes() {
 
 
 
+	//
+	// SPHERES SCENE
+	//
+
+	Scene* spheres = addScene("spheres", std::make_unique<Scene>());
+	spheres->addLight(objectManager->getLight("spheres_light"));
+	spheres->addObject(objectManager->getObject("spheres_left"));
+	spheres->addObject(objectManager->getObject("spheres_right"));
+	spheres->addObject(objectManager->getObject("spheres_top"));
+	spheres->addObject(objectManager->getObject("spheres_bottom"));
+	spheres->setActiveCamera(objectManager->getCamera("main"));
+
+
+
+
 
 	Scene* forest = addScene("forest", std::make_unique<Scene>());
 	Scene* forest_day = addScene("forest_day", std::make_unique<Scene>());

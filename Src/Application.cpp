@@ -212,6 +212,10 @@ void Application::keyCallback(GLFWwindow* window, int key, int scancode, int act
 		sceneManager.setActiveScene("clock_forest");
 	}
 
+	if (key == GLFW_KEY_5 && action == GLFW_PRESS) {
+		sceneManager.setActiveScene("spheres");
+	}
+
 	if (key == GLFW_KEY_7 && action == GLFW_PRESS) {
 		sceneManager.setActiveScene("forest_day");
 	}
