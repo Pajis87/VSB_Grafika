@@ -28,7 +28,8 @@ Application::Application() {
 
 	this->modelManager = ModelManager();
 	this->shaderProgramManager = ShaderProgramManager();
-	this->materialManager = MaterialManager(&this->shaderProgramManager);
+	this->textureManager = TextureManager();
+	this->materialManager = MaterialManager(&this->shaderProgramManager, &this->textureManager);
 	this->objectManager = ObjectManager(&this->modelManager, &this->materialManager);
 	this->sceneManager = SceneManager(&this->objectManager);
 }

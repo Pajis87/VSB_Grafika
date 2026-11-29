@@ -61,6 +61,7 @@ private:
 	ObjectManager objectManager;
 	ModelManager modelManager;
 	ShaderProgramManager shaderProgramManager;
+	TextureManager textureManager;
 	MaterialManager materialManager;
 };
 
