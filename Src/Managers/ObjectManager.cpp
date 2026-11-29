@@ -161,6 +161,7 @@ void ObjectManager::setupObjects() {
 
 	clock2->setTransform(clock2Transform);
 
+	std::vector<TransformComponent*> tree1Transforms;
 	for (int i = 0; i < 100; i++) {
 		const float tree_randomX = (rand() % 10000 - 5000) / 100.0f;
 		const float tree_randomZ = (rand() % 10000 - 5000) / 100.0f;
@@ -168,74 +169,78 @@ void ObjectManager::setupObjects() {
 		const float tree_randomRotZ = rand() % 10;
 		const float tree_randomScale = (rand() % 100 + 40) / 100.0f;
 
-		DrawableObject* tree = addObject("tree1_" + std::to_string(i), std::make_unique<DrawableObject>(
-			this->modelManager->getModel("tree"),
-			this->materialManager->getMaterial("tree1")
-		));
 		auto* treeTransform = new TransformComposite();
-
 		treeTransform->add(new Translate(glm::vec3(tree_randomX, 0.0f, tree_randomZ)));
 		treeTransform->add(new Rotate(tree_randomRotY, glm::vec3(0.0f, 1.0f, 0.0f)));
 		treeTransform->add(new Rotate(tree_randomRotZ, glm::vec3(0.0f, 0.0f, 1.0f)));
-		treeTransform->add(new Scale(glm::vec3(tree_randomScale, tree_randomScale, tree_randomScale)));
-		tree->setTransform(treeTransform);
+		treeTransform->add(new Scale(glm::vec3(tree_randomScale)));
+		tree1Transforms.push_back(treeTransform);
 	}
+	addObject("trees1", std::make_unique<InstancedDrawableObject>(
+		this->modelManager->getModel("tree"),
+		this->materialManager->getMaterial("tree1"),
+		tree1Transforms
+	));
 
+	std::vector<TransformComponent*> tree2Transforms;
 	for (int i = 0; i < 100; i++) {
 		const float tree_randomX = (rand() % 10000 - 5000) / 100.0f;
 		const float tree_randomZ = (rand() % 10000 - 5000) / 100.0f;
 		const float tree_randomRotY = rand() % 360;
 		const float tree_randomScale = (rand() % 90 + 50) / 100.0f;
 
-		DrawableObject* tree = addObject("tree2_" + std::to_string(i), std::make_unique<DrawableObject>(
-			this->modelManager->getModel("tree2"),
-			this->materialManager->getMaterial("tree2")
-		));
 		auto* treeTransform = new TransformComposite();
 		treeTransform->add(new Translate(glm::vec3(tree_randomX, 0.0f, tree_randomZ)));
 		treeTransform->add(new Rotate(-90, glm::vec3(1.0f, 0.0f, 0.0f)));
 		treeTransform->add(new Rotate(tree_randomRotY, glm::vec3(0.0f, 0.0f, 1.0f)));
-		treeTransform->add(new Scale(glm::vec3(tree_randomScale, tree_randomScale, tree_randomScale)));
-		tree->setTransform(treeTransform);
+		treeTransform->add(new Scale(glm::vec3(tree_randomScale)));
+		tree2Transforms.push_back(treeTransform);
 	}
+	addObject("trees2", std::make_unique<InstancedDrawableObject>(
+		this->modelManager->getModel("tree2"),
+		this->materialManager->getMaterial("tree2"),
+		tree2Transforms
+	));
 
+	std::vector<TransformComponent*> bushTransforms;
 	for (int i = 0; i < 200; i++) {
 		const float bush_randomX = (rand() % 10000 - 5000) / 100.0f;
 		const float bush_randomZ = (rand() % 10000 - 5000) / 100.0f;
-		float bush_randomRotY = rand() % 360;
+		const float bush_randomRotY = rand() % 360;
 		const float bush_randomScale = (rand() % 220 + 100) / 100.0f;
 
-		DrawableObject* bush = addObject("bush_" + std::to_string(i), std::make_unique<DrawableObject>(
-			this->modelManager->getModel("bush"),
-			this->materialManager->getMaterial("bush")
-		));
 		auto* bushTransform = new TransformComposite();
-
 		bushTransform->add(new Translate(glm::vec3(bush_randomX, 0.0f, bush_randomZ)));
 		bushTransform->add(new Rotate(-90, glm::vec3(1.0f, 0.0f, 0.0f)));
 		bushTransform->add(new Rotate(bush_randomRotY, glm::vec3(0.0f, 0.0f, 1.0f)));
-		bushTransform->add(new Scale(glm::vec3(bush_randomScale, bush_randomScale, bush_randomScale)));
-		bush->setTransform(bushTransform);
+		bushTransform->add(new Scale(glm::vec3(bush_randomScale)));
+		bushTransforms.push_back(bushTransform);
 	}
+	addObject("bushes", std::make_unique<InstancedDrawableObject>(
+		this->modelManager->getModel("bush"),
+		this->materialManager->getMaterial("bush"),
+		bushTransforms
+	));
 
+	std::vector<TransformComponent*> grassTransforms;
 	for (int i = 0; i < 1000; i++) {
-		float bush_randomX = (rand() % 5000 - 2500) / 100.0f;
-		float bush_randomZ = (rand() % 5000 - 2500) / 100.0f;
-		float bush_randomRotY = rand() % 360;
-		float bush_randomScale = (rand() % 200 + 80) / 100.0f;
+		const float grass_randomX = (rand() % 5000 - 2500) / 100.0f;
+		const float grass_randomZ = (rand() % 5000 - 2500) / 100.0f;
+		const float grass_randomRotY = rand() % 360;
+		const float grass_randomScale = (rand() % 200 + 80) / 100.0f;
 
-		DrawableObject* bush = addObject("grass_" + std::to_string(i), std::make_unique<DrawableObject>(
-			this->modelManager->getModel("grass"),
-			this->materialManager->getMaterial("bush")
-		));
 		auto* grassTransform = new TransformComposite();
-		bush->setTransform(grassTransform);
-		grassTransform->add(new Translate(glm::vec3(bush_randomX, -1.0f, bush_randomZ)));
+		grassTransform->add(new Translate(glm::vec3(grass_randomX, 0.0f, grass_randomZ)));
 		grassTransform->add(new Rotate(-90, glm::vec3(1.0f, 0.0f, 0.0f)));
-		grassTransform->add(new Rotate(bush_randomRotY, glm::vec3(0.0f, 0.0f, 1.0f)));
-		grassTransform->add(new Scale(glm::vec3(bush_randomScale, bush_randomScale, bush_randomScale)));
-
+		grassTransform->add(new Rotate(grass_randomRotY, glm::vec3(0.0f, 0.0f, 1.0f)));
+		grassTransform->add(new Scale(glm::vec3(grass_randomScale)));
+		grassTransforms.push_back(grassTransform);
 	}
+	addObject("grass", std::make_unique<InstancedDrawableObject>(
+		this->modelManager->getModel("grass"),
+		this->materialManager->getMaterial("bush"),
+		grassTransforms
+	));
 
 
 
