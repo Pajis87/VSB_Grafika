@@ -13,7 +13,7 @@ protected:
         glm::vec4(-3.0f,  3.0f,  0.0f, 0.0f),
         glm::vec4( 1.0f,  0.0f,  0.0f, 0.0f)
     );
-    glm::mat4x3 pointsMatrix = glm::mat4x3(1.0f); // TODO: is public or protected first? Sort methods in cpp file and here
+    glm::mat4x3 pointsMatrix = glm::mat4x3(1.0f);
 
     glm::vec3 returnValue(float t) override;
     void buildPointsMatrix();

@@ -2,7 +2,8 @@
 
 #include "Texture.h"
 
-Texture::Texture(const std::string& path) : target(GL_TEXTURE_2D) {
+Texture::Texture(const std::string& path) {
+    target = GL_TEXTURE_2D;
     int width, height, channels;
     stbi_set_flip_vertically_on_load(true);
     unsigned char* data = stbi_load(path.c_str(), &width, &height, &channels, 4);
@@ -14,11 +15,13 @@ Texture::Texture(const std::string& path) : target(GL_TEXTURE_2D) {
     stbi_image_free(data);
 }
 
-Texture::Texture(const unsigned char* rgbaData, int width, int height) : target(GL_TEXTURE_2D) {
+Texture::Texture(const unsigned char* rgbaData, const int width, const int height) {
+    target = GL_TEXTURE_2D;
     initFromData(rgbaData, width, height, GL_NEAREST, GL_NEAREST, false);
 }
 
-Texture::Texture(const std::vector<std::string>& faces) : target(GL_TEXTURE_CUBE_MAP) {
+Texture::Texture(const std::vector<std::string>& faces) {
+    target = GL_TEXTURE_CUBE_MAP;
     glGenTextures(1, &textureID);
     glBindTexture(GL_TEXTURE_CUBE_MAP, textureID);
 

@@ -16,7 +16,7 @@ glm::mat4 Camera::getProjectionMatrix() const {
 
 
 glm::vec3 Camera::getPosition() const {
-	return glm::vec3(transform->getMatrix()[3]);
+	return glm::vec3(transform->getPosition());
 }
 
 glm::vec2 Camera::getRotation() const {

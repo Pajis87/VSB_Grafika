@@ -2,8 +2,11 @@
 
 #include "InstancedDrawableObject.h"
 
+#include <utility>
+
 InstancedDrawableObject::InstancedDrawableObject(Model* model, Material* material, std::vector<TransformComponent*> instanceTransforms)
-	: DrawableObject(model, material), instanceTransforms(std::move(instanceTransforms)) {
+	: DrawableObject(model, material) {
+	this->instanceTransforms = std::move(instanceTransforms);
 	glGenBuffers(1, &instanceVbo);
 	for (TransformComponent* instanceTransform : this->instanceTransforms) {
 		instanceTransform->attach(this);

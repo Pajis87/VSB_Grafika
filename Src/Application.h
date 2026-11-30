@@ -15,13 +15,13 @@ public:
 	static Application* getInstance();
 
 	int init(int width, int height, const char* title);
-	void addKeyCallback(GLFWkeyfun callback);
-	GLFWwindow* getWindow();
+	void addKeyCallback(GLFWkeyfun callback) const;
+	GLFWwindow* getWindow() const;
 	void startFrame();
 	void endFrame();
-	bool running();
+	bool running() const;
 	void run();
-	void setupCallbacks();
+	void setupCallbacks() const;
 
 	void keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
 	void mouseButtonCallback(GLFWwindow* window, int button, int action, int mods);

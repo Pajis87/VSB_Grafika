@@ -12,9 +12,6 @@ public:
     Texture(const std::vector<std::string>& faces);
     ~Texture();
 
-    Texture(const Texture&) = delete;
-    Texture& operator=(const Texture&) = delete;
-
     void bind(GLuint slot = 0) const;
     GLuint getID() const { return textureID; }
 

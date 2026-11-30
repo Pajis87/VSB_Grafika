@@ -24,7 +24,7 @@ uniform int numberOfLights;
 uniform vec3 cameraPosition;
 uniform float shininess;
 uniform float ambient;
-uniform vec3 diffuseColor = vec3(1.0); // material tint, multiplies the texture color
+uniform vec3 diffuseColor = vec3(1.0);
 
 void main() {
     vec4 texColor = texture(textureUnitID, texCoord);

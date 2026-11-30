@@ -43,9 +43,6 @@ Model::Model(const std::span<const float> vertexData, const std::vector<int> &at
 void Model::draw(const GLuint instanceVbo, const int instanceCount) {
 	glBindVertexArray(vao);
 
-	// A mat4 attribute takes 4 locations (one vec4 column each).
-	// Pointers are set on every draw, because a Model can be shared by several objects,
-	// each with its own instance buffer, and the VAO only remembers the last one.
 	glBindBuffer(GL_ARRAY_BUFFER, instanceVbo);
 	for (GLuint i = 0; i < 4; i++) {
 		const GLuint location = 3 + i;

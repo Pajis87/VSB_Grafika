@@ -3,7 +3,7 @@
 in vec3 vertexColor;
 out vec4 FragColor;
 
-uniform vec3 diffuseColor = vec3(1.0); // material tint, multiplies the vertex color
+uniform vec3 diffuseColor = vec3(1.0);
 
 void main()
 {

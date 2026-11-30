@@ -2,17 +2,22 @@
 
 #include "CurveModel.h"
 
-CurveModel::CurveModel(Curve* curve, const float maxT, const int sampleCount, const glm::vec3 color) // TODO: Look into this
-	: Model(std::vector<float>(sampleCount * 6, 0.0f), {3, 3}), // TODO: move all these into body
-	  curve(curve), maxT(maxT), sampleCount(sampleCount), color(color),
-	  vertexData(sampleCount * 6) {
+CurveModel::CurveModel(Curve* curve, const float maxT, const int sampleCount, const glm::vec3 color)
+	: Model(std::vector<float>(sampleCount * 6, 0.0f), {3, 3}) {
+
 	if (sampleCount < 2) {
-		throw std::invalid_argument("Curve model needs at least 2 samples."); // TODO: all exceptions should print caller
+		throw std::invalid_argument("Curve model needs at least 2 samples.");
 	}
+
+	this->curve = curve;
+	this->maxT = maxT;
+	this->sampleCount = sampleCount;
+	this->color = color;
+	this->vertexData.resize(sampleCount * 6);
 	this->primitive = GL_LINE_STRIP;
 }
 
-void CurveModel::draw(const GLuint instanceVbo, const int instanceCount) {
+void CurveModel::draw(const GLuint instanceVbo, const int instanceCount) { // TODO: later do this only when curve changes
 	for (int i = 0; i < sampleCount; i++) {
 		const float t = maxT * static_cast<float>(i) / static_cast<float>(sampleCount - 1);
 		const glm::vec3 point = curve->getValue(t);

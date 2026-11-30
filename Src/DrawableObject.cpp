@@ -26,7 +26,7 @@ void DrawableObject::draw() {
 	this->material->getShaderProgram()->setVariable("modelMatrix", transform->getMatrix());
 
 	this->material->use();
-	model->draw(getInstanceVbo(), getInstanceCount()); // TODO: look into this
+	model->draw(getInstanceVbo(), getInstanceCount());
 	glUseProgram(0);
 }
 
@@ -35,18 +35,18 @@ int DrawableObject::getInstanceCount() const {
 }
 
 GLuint DrawableObject::getInstanceVbo() {
-	return getIdentityInstanceVbo();
+	return getSingleInstanceVbo();
 }
 
-GLuint DrawableObject::getIdentityInstanceVbo() {
-	static GLuint identityVbo = 0;
-	if (identityVbo == 0) {
-		const glm::mat4 identity(1.0f);
-		glGenBuffers(1, &identityVbo);
-		glBindBuffer(GL_ARRAY_BUFFER, identityVbo);
-		glBufferData(GL_ARRAY_BUFFER, sizeof(glm::mat4), &identity, GL_STATIC_DRAW);
+GLuint DrawableObject::getSingleInstanceVbo() {
+	static GLuint singleVbo = 0;
+	if (singleVbo == 0) {
+		const glm::mat4 single(1.0f);
+		glGenBuffers(1, &singleVbo);
+		glBindBuffer(GL_ARRAY_BUFFER, singleVbo);
+		glBufferData(GL_ARRAY_BUFFER, sizeof(glm::mat4), &single, GL_STATIC_DRAW);
 	}
-	return identityVbo;
+	return singleVbo;
 }
 
 int DrawableObject::getID() const {

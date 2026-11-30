@@ -32,7 +32,7 @@ void Reflector::update() {
 	float angleDistance = glm::length(delta);
 
 	if (angleDistance > 0.001f) {
-		const float angularSpeed = 90.0f; // degrees per second
+		const float angularSpeed = 90.0f;
 		t += angularSpeed * Application::getInstance()->getDeltaTime() / angleDistance;
 		t = glm::clamp(t, 0.0f, 1.0f);
 	} else {

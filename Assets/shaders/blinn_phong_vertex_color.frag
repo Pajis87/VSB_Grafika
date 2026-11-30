@@ -22,7 +22,7 @@ uniform int numberOfLights;
 uniform vec3 cameraPosition;
 uniform float shininess;
 uniform float ambient;
-uniform vec3 diffuseColor = vec3(1.0); // material tint, multiplies the vertex color
+uniform vec3 diffuseColor = vec3(1.0);
 
 void main() {
     vec3 vc = vertexColor.rgb;

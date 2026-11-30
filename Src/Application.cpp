@@ -13,7 +13,7 @@ glm::vec3 pointA(0.0f, 0.0f, 0.0f);
 glm::vec3 pointB(0.0f, 0.0f, 0.0f);
 std::string mode = "PLACE";
 
-DrawableObject* movedControlPoint = nullptr; // TODO: move all of these somewhere where it makes sense
+DrawableObject* movedControlPoint = nullptr;
 
 Application* Application::instance = nullptr;
 Application* Application::getInstance() {
@@ -34,8 +34,8 @@ Application::Application() {
 	this->sceneManager = SceneManager(&this->objectManager);
 }
 
-int Application::init(int width, int height, const char* title) {
-	srand(time(NULL));
+int Application::init(const int width, const int height, const char* title) {
+	srand(time(nullptr));
 
 	if (!glfwInit())
 		exit(EXIT_FAILURE);
@@ -44,7 +44,7 @@ int Application::init(int width, int height, const char* title) {
 	window = glfwCreateWindow(width, height, title, NULL, NULL);
 	windowResolutionX = width;
 	windowResolutionY = height;
-	windowAspect = (float)width / (float)height;
+	windowAspect = static_cast<float>(width) / static_cast<float>(height);
 	if (!window) {
 		glfwTerminate();
 		exit(EXIT_FAILURE);
@@ -87,18 +87,17 @@ void Application::setupManagers() {
 }
 
 
-void Application::addKeyCallback(GLFWkeyfun callback) {
+void Application::addKeyCallback(const GLFWkeyfun callback) const {
 	glfwSetKeyCallback(window, callback);
 }
 
-GLFWwindow* Application::getWindow() {
+GLFWwindow* Application::getWindow() const {
 	return window;
 }
 
 
 void Application::startFrame() {
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-	//glClearColor(0.4f, 0.7f, 1.0f, 1.0f);
 }
 
 void Application::endFrame() {
@@ -117,7 +116,7 @@ void Application::endFrame() {
 }
 
 
-bool Application::running() {
+bool Application::running() const {
 	return !glfwWindowShouldClose(window);
 }
 
@@ -164,25 +163,25 @@ void Application::run() {
 }
 
 
-void keyCallbackCaller(GLFWwindow* window, int key, int scancode, int action, int mods) {
+static void keyCallbackCaller(GLFWwindow* window, int key, int scancode, int action, int mods) {
 	Application::getInstance()->keyCallback(window, key, scancode, action, mods);
 }
 
-void mouseButtonCallbackCaller(GLFWwindow* window, int button, int action, int mods) {
+static void mouseButtonCallbackCaller(GLFWwindow* window, int button, int action, int mods) {
 	Application::getInstance()->mouseButtonCallback(window, button, action, mods);
 }
 
-void cursorPositionCallbackCaller(GLFWwindow* window, double xpos, double ypos) {
+static void cursorPositionCallbackCaller(GLFWwindow* window, double xpos, double ypos) {
 	Application::getInstance()->cursorPositionCallback(window, xpos, ypos);
 }
 
-void windowResizecallbackCaller(GLFWwindow* window, int width, int height) {
+static void windowResizecallbackCaller(GLFWwindow* window, int width, int height) {
 	Application::getInstance()->windowResizeCallback(window, width, height);
 }
 
 
 
-void Application::setupCallbacks() {
+void Application::setupCallbacks() const {
 	glfwSetKeyCallback(window, keyCallbackCaller);
 	glfwSetMouseButtonCallback(window, mouseButtonCallbackCaller);
 	glfwSetCursorPosCallback(window, cursorPositionCallbackCaller);
@@ -302,12 +301,12 @@ void Application::mouseButtonCallback(GLFWwindow* window, int button, int action
 		leftMouseButtonDown = true;
 		GLbyte color[4];
 		GLfloat depth;
-		GLuint index; // TODO: change to id, why is it index?
+		GLuint index;
 
-		GLint x = (GLint)lastCursorX;
-		GLint y = (GLint)lastCursorY;
+		const GLint x = static_cast<GLint>(lastCursorX);
+		const GLint y = static_cast<GLint>(lastCursorY);
 
-		int newy = windowResolutionY - y;
+		const int newy = windowResolutionY - y;
 
 		glReadPixels(x, newy, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, color);
 		glReadPixels(x, newy, 1, 1, GL_DEPTH_COMPONENT, GL_FLOAT, &depth);
@@ -317,7 +316,6 @@ void Application::mouseButtonCallback(GLFWwindow* window, int button, int action
 
 		if (index >= 200) {
 			movedControlPoint = objectManager.getObject("controlPoint" + std::to_string(index - 200));
-			//movedControlPoint->visible = false;
 			return;
 		}
 
@@ -354,7 +352,6 @@ void Application::mouseButtonCallback(GLFWwindow* window, int button, int action
 				name = "shrek" + std::to_string(test);
 				printf("Adding new shrek with id %d\n", test);
 
-				//TODO: ids should be recycled
 				DrawableObject* shrek = objectManager.addObject(name.c_str(), std::make_unique<DrawableObject>(modelManager.getModel("shrek"), materialManager.getMaterial("shrek"), test));
 				shrek->setTransform(new Translate(glm::vec3(pos.x, pos.y, pos.z)));
 				sceneManager.getActiveScene()->addObject(shrek);
@@ -412,12 +409,12 @@ void Application::cursorPositionCallback(GLFWwindow* window, double xpos, double
 		const auto* camera = objectManager.getCamera("main");
 		const glm::mat4 view = camera->getViewMatrix();
 
-		const glm::vec3 right = glm::vec3(view[0][0], view[1][0], view[2][0]); // TODO: understand
-		const glm::vec3 up    = glm::vec3(view[0][1], view[1][1], view[2][1]);
+		const auto right = glm::vec3(view[0][0], view[1][0], view[2][0]);
+		const auto up    = glm::vec3(view[0][1], view[1][1], view[2][1]);
 
 		const glm::vec3 pointPosition = movedControlPoint->getTransform()->getPosition();
 		const float distance = glm::length(pointPosition - camera->getPosition());
-		const float unitsPerPixel = 2.0f * distance * std::tan(glm::radians(60.0f) / 2.0f) / windowResolutionY;
+		const float unitsPerPixel = 2.0f * distance * std::tan(glm::radians(camera->fov) / 2.0f) / windowResolutionY;
 
 		const glm::vec3 delta = (-offsetX * right + offsetY * up) * unitsPerPixel;
 
@@ -429,12 +426,12 @@ void Application::cursorPositionCallback(GLFWwindow* window, double xpos, double
 }
 
 
-void Application::windowResizeCallback(GLFWwindow* window, int width, int height) {
+void Application::windowResizeCallback(GLFWwindow* window, const int width, const int height) {
 	if (width == 0 || height == 0) return;
 
 	glViewport(0, 0, width, height);
 	windowResolutionX = width;
 	windowResolutionY = height;
-	windowAspect = (float)width / (float)height;
+	windowAspect = static_cast<float>(width) / static_cast<float>(height);
 	notify();
 }

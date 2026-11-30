@@ -40,14 +40,13 @@ void MovingSuperman::update() {
     }
 
     if (turned) {
-        float yaw = glm::degrees(std::atan2(-direction.x, -direction.z));
-        float pitch = glm::degrees(std::asin(glm::clamp(direction.y, -1.0f, 1.0f)));
+        const float yaw = glm::degrees(std::atan2(-direction.x, -direction.z));
+        const float pitch = glm::degrees(std::asin(glm::clamp(direction.y, -1.0f, 1.0f)));
         yawRotate->modifyRotate(yaw, false);
         pitchRotate->modifyRotate(pitch, false);
     }
 
-    // Never step past the target, otherwise with a larger deltaTime the 0.01 arrival check could be skipped
-    const float speed = 1.2f; // units per second
+    const float speed = 1.2f;
     const glm::vec3 target = glm::dot(direction, pointB - pointA) > 0.0f ? pointB : pointA;
     const float step = std::min(speed * Application::getInstance()->getDeltaTime(), glm::distance(currentPos, target));
     currentPos += direction * step;

@@ -133,7 +133,7 @@ void SceneManager::setupScenes() {
 		objectManager->getLight("firefly_light" + std::to_string(i))->attach(forest);
 	}
 
-	forest->addLight(objectManager->getLight("flashlight")); // TODO: extract to variable
+	forest->addLight(objectManager->getLight("flashlight"));
 	objectManager->getLight("flashlight")->getTransform()->attach(objectManager->getLight("flashlight"));
 	objectManager->getLight("flashlight")->attach(forest);
 
@@ -174,7 +174,7 @@ void SceneManager::setupScenes() {
 		car->addObject(objectManager->getObject("car_wheel" + std::to_string(i)));
 	}
 	car->addObject(objectManager->getObject("carCurve"));
-	for (int i = 0; i < 25; i++) { // 8 segments * 3 + 1 control points
+	for (int i = 0; i < 25; i++) {
 		car->addObject(objectManager->getObject("controlPoint" + std::to_string(i)));
 	}
 

@@ -8,7 +8,7 @@
 #include "Helpers/Curve.h"
 
 
-class CurveModel : public Model { // TODO: Look into this
+class CurveModel : public Model {
 public:
 	CurveModel(Curve* curve, float maxT, int sampleCount, glm::vec3 color = glm::vec3(1.0f, 1.0f, 0.0f));
 	void draw(GLuint instanceVbo, int instanceCount) override;

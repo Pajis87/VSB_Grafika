@@ -13,7 +13,7 @@ public:
 	DrawableObject(Model* model, Material* material);
 	DrawableObject(Model* model, Material* material, int id);
 
-	void setMaterial(Material* material); // TODO: I can just use the public attribute, no need for this method
+	void setMaterial(Material* material);
 	void setCamera(Camera* camera) const;
 
 	virtual void draw();
@@ -22,7 +22,7 @@ public:
 	Material* material;
 protected:
 	virtual GLuint getInstanceVbo();
-	static GLuint getIdentityInstanceVbo();
+	static GLuint getSingleInstanceVbo();
 
 	Model* model;
 	int id = -1;

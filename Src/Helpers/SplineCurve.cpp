@@ -170,3 +170,11 @@ glm::vec3 SplineCurve::getValue(const float t) {
 
      return returnValue(t);
 }
+
+int SplineCurve::getSegmentCount() {
+     return segmentCount;
+}
+
+Continuity SplineCurve::getContinuity() const {
+     return continuity;
+}

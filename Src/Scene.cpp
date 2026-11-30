@@ -32,7 +32,7 @@ void Scene::removeObject(const DrawableObject* object) {
 	objects.erase(it);
 }
 
-void Scene::addCamera(Camera* camera) { // TODO: is this unused? remove!
+void Scene::addCamera(Camera* camera) {
 	cameras.push_back(camera);
 }
 
@@ -47,8 +47,7 @@ void Scene::addLight(Light* light) {
 
 Camera* Scene::getActiveCamera() const {
 	if (activeCamera == nullptr) {
-		printf("ERROR: No active camera"); // TODO: throw error
-		exit(EXIT_FAILURE);
+		throw std::invalid_argument("No active camera in scene");
 	}
 	return activeCamera;
 }
