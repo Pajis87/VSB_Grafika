@@ -6,7 +6,7 @@ SplineCurve::SplineCurve(const int segmentCount, std::vector<TransformComponent*
      this->segmentCount = segmentCount;
      this->continuity = continuity;
      if (pointTransforms.size() != segmentCount * 3 + 1) {
-          throw std::invalid_argument("Spline curve has to be constructed from 3k+1 points"); // TODO: edit all exception to include caller
+          throw std::invalid_argument("Spline curve has to be constructed from 3k+1 points");
      }
      for (int i = 0; i < pointTransforms.size(); i++) {
           pointTransforms.at(i)->attach(this);
@@ -35,24 +35,21 @@ glm::vec3 SplineCurve::returnDerivative(float t) const {
 glm::vec3 SplineCurve::getConstrainedPoint(const int pointIndex) const {
      const glm::vec3 point = pointTransforms.at(pointIndex)->getPosition();
 
-     // Only the first inner control point of segments k >= 1 is constrained
      if (continuity == Continuity::C0 || pointIndex < 4 || pointIndex % 3 != 1) {
           return point;
      }
 
      const glm::vec3 joint = pointTransforms.at(pointIndex - 1)->getPosition();
      const glm::vec3 previous = pointTransforms.at(pointIndex - 2)->getPosition();
-     const glm::vec3 incoming = joint - previous; // tangent of previous segment at t = 1 is 3 * incoming
+     const glm::vec3 incoming = joint - previous;
 
      if (continuity == Continuity::C1) {
-          // P(3k+1) - P(3k) == P(3k) - P(3k-1)  =>  equal first derivatives
           return joint + incoming;
      }
 
-     // G1: keep the user's handle length, only align its direction with the incoming tangent
      const float incomingLength = glm::length(incoming);
      if (incomingLength < 1e-6f) {
-          return point; // incoming tangent undefined, nothing to align with
+          return point;
      }
      float outgoingLength = glm::length(point - joint);
      if (outgoingLength < 1e-6f) {
@@ -98,7 +95,6 @@ void SplineCurve::onPointMoved(const int pointIndex, const glm::vec3 delta) {
      const int lastIndex = static_cast<int>(pointTransforms.size()) - 1;
 
      if (pointIndex % 3 == 0) {
-          // Joint moved: drag both handles along, the tangents stay unchanged
           if (pointIndex > 0) {
                setPointPosition(pointIndex - 1, pointTransforms.at(pointIndex - 1)->getPosition() + delta);
           }
@@ -108,12 +104,11 @@ void SplineCurve::onPointMoved(const int pointIndex, const glm::vec3 delta) {
           return;
      }
 
-     // Handle moved: 3k+1 belongs to joint 3k (opposite 3k-1), 3k-1 belongs to joint 3k (opposite 3k+1)
      const bool isOutgoing = pointIndex % 3 == 1;
      const int jointIndex = isOutgoing ? pointIndex - 1 : pointIndex + 1;
      const int oppositeIndex = isOutgoing ? pointIndex - 2 : pointIndex + 2;
      if (jointIndex == 0 || jointIndex == lastIndex) {
-          return; // curve end points have no opposite handle
+          return;
      }
 
      const glm::vec3 joint = pointTransforms.at(jointIndex)->getPosition();
@@ -124,10 +119,9 @@ void SplineCurve::onPointMoved(const int pointIndex, const glm::vec3 delta) {
           return;
      }
 
-     // G1: point the opposite handle the other way, keep its own length
      const float handleLength = glm::length(handle);
      if (handleLength < 1e-6f) {
-          return; // direction undefined
+          return;
      }
      float oppositeLength = glm::length(pointTransforms.at(oppositeIndex)->getPosition() - joint);
      if (oppositeLength < 1e-6f) {
@@ -145,7 +139,7 @@ void SplineCurve::updateObserver() {
           const glm::vec3 position = pointTransforms.at(i)->getPosition();
           if (position != cachedPositions.at(i)) {
                onPointMoved(i, position - cachedPositions.at(i));
-               break; // each notification comes from a single moved point
+               break;
           }
      }
      isUpdating = false;

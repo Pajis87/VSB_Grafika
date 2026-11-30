@@ -3,7 +3,7 @@
 #ifndef COMPOSITE_TRANSFORM_H
 #define COMPOSITE_TRANSFORM_H
 
-#include "includer.h"
+#include "../../includer.h"
 #include "TransformComponent.h"
 
 class TransformComposite : public TransformComponent {

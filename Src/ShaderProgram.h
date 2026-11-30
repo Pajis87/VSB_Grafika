@@ -4,7 +4,7 @@
 #define SHADER_PROGRAM_H
 
 #include "includer.h"
-#include "../Helpers/Observer.h"
+#include "Helpers/Observer.h"
 #include "Camera.h"
 
 class ShaderProgram : public Observer {

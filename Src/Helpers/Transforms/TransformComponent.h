@@ -3,8 +3,8 @@
 #ifndef TRANSFORM_COMPONENT_H
 #define TRANSFORM_COMPONENT_H
 
-#include "includer.h"
-#include "Helpers/Subject.h"
+#include "../../includer.h"
+#include "../Subject.h"
 
 class TransformComposite;
 

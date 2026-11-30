@@ -2,11 +2,11 @@
 
 #include "ObjectManager.h"
 
-#include "Car.h"
-#include "Clock.h"
-#include "Earth.h"
-#include "Moon.h"
-#include "Sun.h"
+#include "../CustomObjects/Car.h"
+#include "../CustomObjects/Clock.h"
+#include "../CustomObjects/Earth.h"
+#include "../CustomObjects/Moon.h"
+#include "../CustomObjects/Sun.h"
 #include "../CurveModel.h"
 #include "../InstancedDrawableObject.h"
 #include "../CustomObjects/Firefly.h"
@@ -494,7 +494,7 @@ void ObjectManager::setupObjects() {
 		carCurveTransforms.push_back(new Translate(trackJoints[k] + trackHandles[k]));
 		carCurveTransforms.push_back(new Translate(trackJoints[next] - trackHandles[next]));
 	}
-	carCurveTransforms.push_back(new Translate(trackJoints[0])); // close the loop
+	carCurveTransforms.push_back(new Translate(trackJoints[0]));
 
 
 	for (int i = 0; i < static_cast<int>(carCurveTransforms.size()); i++) {

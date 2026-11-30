@@ -4,7 +4,7 @@
 #define SPLINE_CURVE_H
 
 #include "Curve.h"
-#include "TransformComponent.h"
+#include "Transforms/TransformComponent.h"
 #include "../includer.h"
 
 
@@ -27,8 +27,8 @@ class SplineCurve: public Curve, Observer {
 protected:
     int segmentCount;
     Continuity continuity;
-    std::vector<glm::vec3> cachedPositions = std::vector<glm::vec3>(); // positions at last update, used to find the moved point
-    bool isUpdating = false; // guards against reacting to notifications caused by our own adjustments
+    std::vector<glm::vec3> cachedPositions = std::vector<glm::vec3>();
+    bool isUpdating = false;
     glm::mat4 basePolynomials = glm::mat4(
         glm::vec4(-1.0f,  3.0f, -3.0f, 1.0f),
         glm::vec4( 3.0f, -6.0f,  3.0f, 0.0f),

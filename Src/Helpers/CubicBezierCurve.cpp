@@ -25,7 +25,7 @@ void CubicBezierCurve::buildPointsMatrix() {
     }
 }
 
-CubicBezierCurve::CubicBezierCurve(std::vector<TransformComponent*> pointTransforms) { // TODO: might be better to just have 4 parameters, maybe not, since it acts as SplineCurve now
+CubicBezierCurve::CubicBezierCurve(std::vector<TransformComponent*> pointTransforms) {
     if (pointTransforms.size() != 4) {
         throw std::invalid_argument("Cubic bezier curve has to be constructed from 4 points");
     }
@@ -52,6 +52,6 @@ void CubicBezierCurve::setByIndex(const int index, TransformComponent* pointTran
     if (index < 0 || index >= 4) {
         throw std::invalid_argument("Index can only be range 0-3.");
     }
-    pointTransforms[index] = pointTransform; // TODO: remove and add observer
+    pointTransforms[index] = pointTransform;
     buildPointsMatrix();
 }

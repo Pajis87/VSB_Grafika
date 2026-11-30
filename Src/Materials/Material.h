@@ -3,7 +3,7 @@
 #ifndef MATERIAL_H
 #define MATERIAL_H
 
-#include "Texture.h"
+#include "../Texture.h"
 #include "../includer.h"
 #include "../ShaderProgram.h"
 

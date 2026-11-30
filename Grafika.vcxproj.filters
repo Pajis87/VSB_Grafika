@@ -1,250 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClInclude Include="Assets\models\bush.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\clock.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\gift.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\earth.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\grass.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\login.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\moon.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\sphere.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\sun.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\superman.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\tree.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\tree2.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\shrek.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\eb408.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\skybox.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\whiteboard.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\chair.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\table.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\rocket.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\light.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\stage.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Assets\models\tree3.h">
-      <Filter>Assets\Models</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Application.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Camera.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\config.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\DrawableObject.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\includer.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Light.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Model.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\NoTransform.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Observer.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Rotate.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Scale.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Scene.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\SceneObject.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\ShaderProgram.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Subject.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\TransformComponent.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\TransformComposite.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Translate.h">
-      <Filter>Src</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Managers\MaterialManager.h">
-      <Filter>Src\Managers</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Managers\ModelManager.h">
-      <Filter>Src\Managers</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Managers\ObjectManager.h">
-      <Filter>Src\Managers</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Managers\SceneManager.h">
-      <Filter>Src\Managers</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Managers\ShaderProgramManager.h">
-      <Filter>Src\Managers</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\CustomObjects\Clock.h">
-      <Filter>Src\CustomObjects</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\CustomObjects\Earth.h">
-      <Filter>Src\CustomObjects</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\CustomObjects\Firefly.h">
-      <Filter>Src\CustomObjects</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\CustomObjects\Moon.h">
-      <Filter>Src\CustomObjects</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\CustomObjects\MovingSuperman.h">
-      <Filter>Src\CustomObjects</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\CustomObjects\Reflector.h">
-      <Filter>Src\CustomObjects</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\CustomObjects\Sun.h">
-      <Filter>Src\CustomObjects</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\CustomObjects\Superman.h">
-      <Filter>Src\CustomObjects</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\CustomObjects\Triangle.h">
-      <Filter>Src\CustomObjects</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\CustomObjects\TriangleSwitched.h">
-      <Filter>Src\CustomObjects</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Materials\Material.h">
-      <Filter>Src\Materials</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Materials\SkyBoxMaterial.h">
-      <Filter>Src\Materials</Filter>
-    </ClInclude>
-    <ClInclude Include="Src\Materials\TexturedMaterial.h">
-      <Filter>Src\Materials</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Assets\shaders\ambient.frag">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\ambient.vert">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\basic.frag">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\basic.vert">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\blinnphong.frag">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\blinnphong.vert">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\bush.vert">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\diffuse.frag">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\clock.vert">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\diffuse.vert">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\gray.frag">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\green.frag">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\phong.frag">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\phong.vert">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\textured.frag">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\textured.vert">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\tree.vert">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\tree2.vert">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\skybox.vert">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\skybox.frag">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\textured_phong.frag">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-    <None Include="Assets\shaders\textured_phong.vert">
-      <Filter>Assets\Shaders</Filter>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <Filter Include="Assets">
       <UniqueIdentifier>{78a97e9b-0982-4f6e-8a2e-9a858b3fbe01}</UniqueIdentifier>
     </Filter>
@@ -275,32 +31,14 @@
     <Filter Include="Src\Materials">
       <UniqueIdentifier>{e7c243a5-5a31-41b4-8c18-0379dfc144fa}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Src\Helpers">
+      <UniqueIdentifier>{154fd398-79eb-4f8c-bac0-9f4effa53831}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Helpers\Transforms">
+      <UniqueIdentifier>{7a9dc64e-8c35-4571-8a8f-d9928d0fd60e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="Assets\textures\wooden_floor.jpg">
-      <Filter>Assets\Textures</Filter>
-    </Image>
-    <Image Include="Assets\textures\shrek.png">
-      <Filter>Assets\Textures</Filter>
-    </Image>
-    <Image Include="Assets\textures\eb408.png">
-      <Filter>Assets\Textures</Filter>
-    </Image>
-    <Image Include="Assets\textures\whiteboard.png">
-      <Filter>Assets\Textures</Filter>
-    </Image>
-    <Image Include="Assets\textures\chair.png">
-      <Filter>Assets\Textures</Filter>
-    </Image>
-    <Image Include="Assets\textures\table.png">
-      <Filter>Assets\Textures</Filter>
-    </Image>
-    <Image Include="Assets\textures\ground.jpg">
-      <Filter>Assets\Textures</Filter>
-    </Image>
-    <Image Include="Assets\textures\tree3.png">
-      <Filter>Assets\Textures</Filter>
-    </Image>
     <Image Include="Assets\textures\skybox\negx.jpg">
       <Filter>Assets\Textures\skybox</Filter>
     </Image>
@@ -337,6 +75,33 @@
     <Image Include="Assets\textures\skybox_dark\skybox-rift-444-pz.png">
       <Filter>Assets\Textures\skybox_dark</Filter>
     </Image>
+    <Image Include="Assets\textures\eb408.png">
+      <Filter>Assets\Textures</Filter>
+    </Image>
+    <Image Include="Assets\textures\ground.jpg">
+      <Filter>Assets\Textures</Filter>
+    </Image>
+    <Image Include="Assets\textures\chair.png">
+      <Filter>Assets\Textures</Filter>
+    </Image>
+    <Image Include="Assets\textures\janttto.png">
+      <Filter>Assets\Textures</Filter>
+    </Image>
+    <Image Include="Assets\textures\shrek.png">
+      <Filter>Assets\Textures</Filter>
+    </Image>
+    <Image Include="Assets\textures\table.png">
+      <Filter>Assets\Textures</Filter>
+    </Image>
+    <Image Include="Assets\textures\tree3.png">
+      <Filter>Assets\Textures</Filter>
+    </Image>
+    <Image Include="Assets\textures\whiteboard.png">
+      <Filter>Assets\Textures</Filter>
+    </Image>
+    <Image Include="Assets\textures\wooden_floor.jpg">
+      <Filter>Assets\Textures</Filter>
+    </Image>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Src\Application.cpp">
@@ -345,10 +110,16 @@
     <ClCompile Include="Src\Camera.cpp">
       <Filter>Src</Filter>
     </ClCompile>
+    <ClCompile Include="Src\CurveModel.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
     <ClCompile Include="Src\DrawableObject.cpp">
       <Filter>Src</Filter>
     </ClCompile>
     <ClCompile Include="Src\glad.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\InstancedDrawableObject.cpp">
       <Filter>Src</Filter>
     </ClCompile>
     <ClCompile Include="Src\Light.cpp">
@@ -360,15 +131,6 @@
     <ClCompile Include="Src\Model.cpp">
       <Filter>Src</Filter>
     </ClCompile>
-    <ClCompile Include="Src\NoTransform.cpp">
-      <Filter>Src</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Rotate.cpp">
-      <Filter>Src</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Scale.cpp">
-      <Filter>Src</Filter>
-    </ClCompile>
     <ClCompile Include="Src\Scene.cpp">
       <Filter>Src</Filter>
     </ClCompile>
@@ -378,17 +140,14 @@
     <ClCompile Include="Src\ShaderProgram.cpp">
       <Filter>Src</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Subject.cpp">
+    <ClCompile Include="Src\Texture.cpp">
       <Filter>Src</Filter>
     </ClCompile>
-    <ClCompile Include="Src\TransformComponent.cpp">
-      <Filter>Src</Filter>
+    <ClCompile Include="Src\Materials\Material.cpp">
+      <Filter>Src\Materials</Filter>
     </ClCompile>
-    <ClCompile Include="Src\TransformComposite.cpp">
-      <Filter>Src</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Translate.cpp">
-      <Filter>Src</Filter>
+    <ClCompile Include="Src\Materials\SkyBoxMaterial.cpp">
+      <Filter>Src\Materials</Filter>
     </ClCompile>
     <ClCompile Include="Src\Managers\MaterialManager.cpp">
       <Filter>Src\Managers</Filter>
@@ -404,6 +163,12 @@
     </ClCompile>
     <ClCompile Include="Src\Managers\ShaderProgramManager.cpp">
       <Filter>Src\Managers</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Managers\TextureManager.cpp">
+      <Filter>Src\Managers</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\CustomObjects\Car.cpp">
+      <Filter>Src\CustomObjects</Filter>
     </ClCompile>
     <ClCompile Include="Src\CustomObjects\Clock.cpp">
       <Filter>Src\CustomObjects</Filter>
@@ -435,14 +200,318 @@
     <ClCompile Include="Src\CustomObjects\TriangleSwtiched.cpp">
       <Filter>Src\CustomObjects</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Materials\Material.cpp">
-      <Filter>Src\Materials</Filter>
+    <ClCompile Include="Src\CustomObjects\Wheel.cpp">
+      <Filter>Src\CustomObjects</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Materials\SkyBoxMaterial.cpp">
-      <Filter>Src\Materials</Filter>
+    <ClCompile Include="Src\Helpers\CubicBezierCurve.cpp">
+      <Filter>Src\Helpers</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Materials\TexturedMaterial.cpp">
-      <Filter>Src\Materials</Filter>
+    <ClCompile Include="Src\Helpers\Curve.cpp">
+      <Filter>Src\Helpers</Filter>
     </ClCompile>
+    <ClCompile Include="Src\Helpers\SplineCurve.cpp">
+      <Filter>Src\Helpers</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Helpers\Subject.cpp">
+      <Filter>Src\Helpers</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Helpers\Transforms\NoTransform.cpp">
+      <Filter>Src\Helpers\Transforms</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Helpers\Transforms\Rotate.cpp">
+      <Filter>Src\Helpers\Transforms</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Helpers\Transforms\Scale.cpp">
+      <Filter>Src\Helpers\Transforms</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Helpers\Transforms\TransformComponent.cpp">
+      <Filter>Src\Helpers\Transforms</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Helpers\Transforms\TransformComposite.cpp">
+      <Filter>Src\Helpers\Transforms</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Helpers\Transforms\Translate.cpp">
+      <Filter>Src\Helpers\Transforms</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Src\Application.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Camera.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\config.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CurveModel.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\DrawableObject.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\includer.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\InstancedDrawableObject.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Light.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Model.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Scene.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\SceneObject.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\ShaderProgram.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Texture.h">
+      <Filter>Src</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Materials\Material.h">
+      <Filter>Src\Materials</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Materials\SkyBoxMaterial.h">
+      <Filter>Src\Materials</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Managers\MaterialManager.h">
+      <Filter>Src\Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Managers\ModelManager.h">
+      <Filter>Src\Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Managers\ObjectManager.h">
+      <Filter>Src\Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Managers\SceneManager.h">
+      <Filter>Src\Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Managers\ShaderProgramManager.h">
+      <Filter>Src\Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Managers\TextureManager.h">
+      <Filter>Src\Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Car.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Clock.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Earth.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Firefly.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Moon.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\MovingSuperman.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Reflector.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Sun.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Superman.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Triangle.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\TriangleSwitched.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\CustomObjects\Wheel.h">
+      <Filter>Src\CustomObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\bush.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\clock.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\earth.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\eb408.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\gift.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\grass.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\chair.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\light.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\login.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\moon.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\porshe911.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\porsheBackLights.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\porsheLights.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\porsheWheel.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\rocket.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\shrek.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\skybox.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\sphere.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\stage.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\sun.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\superman.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\table.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\tree.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\tree2.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\tree3.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Assets\models\whiteboard.h">
+      <Filter>Assets\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Helpers\CubicBezierCurve.h">
+      <Filter>Src\Helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Helpers\Curve.h">
+      <Filter>Src\Helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Helpers\Observer.h">
+      <Filter>Src\Helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Helpers\SplineCurve.h">
+      <Filter>Src\Helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Helpers\Subject.h">
+      <Filter>Src\Helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Helpers\Transforms\NoTransform.h">
+      <Filter>Src\Helpers\Transforms</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Helpers\Transforms\Rotate.h">
+      <Filter>Src\Helpers\Transforms</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Helpers\Transforms\Scale.h">
+      <Filter>Src\Helpers\Transforms</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Helpers\Transforms\TransformComponent.h">
+      <Filter>Src\Helpers\Transforms</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Helpers\Transforms\TransformComposite.h">
+      <Filter>Src\Helpers\Transforms</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Helpers\Transforms\Translate.h">
+      <Filter>Src\Helpers\Transforms</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Assets\shaders\ambient.frag">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\ambient.vert">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\blinn_phong_texture.frag">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\blinn_phong_vertex_color.frag">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\blinnphong.frag">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\blinnphong.vert">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\bush.vert">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\clock.vert">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\diffuse.frag">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\diffuse.vert">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\gray.frag">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\pos_color.vert">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\pos_color_normal.vert">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\pos_normal_uv.vert">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\skybox.frag">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\skybox.vert">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\solid_color.frag">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\textured.frag">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\textured.vert">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\tree.vert">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\tree2.vert">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="Assets\shaders\vertex_color.frag">
+      <Filter>Assets\Shaders</Filter>
+    </None>
   </ItemGroup>
 </Project>

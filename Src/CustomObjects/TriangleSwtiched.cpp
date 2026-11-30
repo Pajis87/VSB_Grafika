@@ -2,7 +2,7 @@
 
 #include "../Helpers/Transforms/TransformComposite.h"
 #include "TriangleSwitched.h"
-#include "Application.h"
+#include "../Application.h"
 #include "../Helpers/Transforms/Translate.h"
 
 

@@ -1,7 +1,7 @@
 // This file was created by Pavel Brazda - BRA0241
 
 #include "Car.h"
-#include "Application.h"
+#include "../Application.h"
 
 #include "../Helpers/Transforms/Scale.h"
 #include "../Helpers/Transforms/TransformComposite.h"

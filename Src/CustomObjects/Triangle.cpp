@@ -1,7 +1,7 @@
 // This file was created by Pavel Brazda - BRA0241
 
 #include "Triangle.h"
-#include "Application.h"
+#include "../Application.h"
 
 #include "../Helpers/Transforms/TransformComposite.h"
 #include "../Helpers/Transforms/Rotate.h"

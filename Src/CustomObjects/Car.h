@@ -4,7 +4,7 @@
 #define CAR_H
 
 #include "../DrawableObject.h"
-#include "Helpers/SplineCurve.h"
+#include "../Helpers/SplineCurve.h"
 
 class Car : public DrawableObject {
 public:

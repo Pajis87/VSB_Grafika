@@ -3,7 +3,7 @@
 #ifndef CURVE_H
 #define CURVE_H
 
-#include "TransformComponent.h"
+#include "Transforms/TransformComponent.h"
 #include "../includer.h"
 
 

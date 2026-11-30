@@ -4,7 +4,7 @@
 #define FIREFLY_H
 
 #include "../DrawableObject.h"
-#include "Helpers/CubicBezierCurve.h"
+#include "../Helpers/CubicBezierCurve.h"
 
 class Firefly : public DrawableObject {
 public:
